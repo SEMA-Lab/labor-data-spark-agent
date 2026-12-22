@@ -1,0 +1,2 @@
+# The data tables go through Git LFS
+dataset/**/*.parquet filter=lfs diff=lfs merge=lfs -text

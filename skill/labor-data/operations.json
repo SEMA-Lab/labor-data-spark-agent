@@ -1,0 +1,262 @@
+{
+  "version": 1,
+  "script": "scripts/labor.py",
+  "operations": {
+    "tables": {
+      "description": "List the labor tables: what one row is, row counts, and what each table answers. Call this first when unsure which table to use.",
+      "function": "list_tables",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "args": [],
+      "kwargs": {},
+      "reads": [],
+      "writes": [],
+      "dependencies": [],
+      "tool": "op_labor_data_tables"
+    },
+    "columns": {
+      "description": "Show the columns of one labor table: name, type, meaning, and what each code number means (for example which number is female). Call it before writing a query. Codes differ between tables.",
+      "function": "columns",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "table": {
+            "type": "string",
+            "enum": [
+              "rais_jobs",
+              "rais_establishments",
+              "caged_movements",
+              "caged_late",
+              "caged_deleted",
+              "states",
+              "cnae_sections"
+            ],
+            "description": "Table name."
+          },
+          "search": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Optional words to keep only matching columns, for example \"sex race pay\"."
+          }
+        },
+        "required": [
+          "table"
+        ],
+        "additionalProperties": false
+      },
+      "args": [
+        {
+          "parameter": "table"
+        }
+      ],
+      "kwargs": {
+        "search": {
+          "parameter": "search"
+        }
+      },
+      "reads": [],
+      "writes": [],
+      "dependencies": [],
+      "tool": "op_labor_data_columns"
+    },
+    "query": {
+      "description": "Run one read-only DuckDB SELECT over the labor tables. Tables: rais_jobs, rais_establishments, caged_movements, caged_late, caged_deleted, states, cnae_sections. The result comes as table_markdown, with the meaning of each code beside it; notes warn about a likely mistake.",
+      "function": "query",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "sql": {
+            "type": "string",
+            "minLength": 1,
+            "description": "One SELECT statement. Aggregate with COUNT, SUM, AVG, MEDIAN and GROUP BY; never select raw rows without LIMIT."
+          },
+          "output": {
+            "type": "string",
+            "minLength": 1,
+            "suffix": ".json",
+            "description": "Optional. A .json path in the workspace to save the full result, for example work/answer.json."
+          },
+          "replace": {
+            "type": "boolean",
+            "description": "Set true to overwrite an existing output file."
+          },
+          "include_zero_pay": {
+            "type": "boolean",
+            "description": "Usually omit. Set true only when the question asks to keep records with zero pay in an average or median."
+          }
+        },
+        "required": [
+          "sql"
+        ],
+        "additionalProperties": false
+      },
+      "args": [
+        {
+          "parameter": "sql"
+        }
+      ],
+      "kwargs": {
+        "output": {
+          "parameter": "output"
+        },
+        "include_zero_pay": {
+          "parameter": "include_zero_pay",
+          "default": false
+        }
+      },
+      "reads": [],
+      "writes": [
+        "output"
+      ],
+      "dependencies": [],
+      "result_file": "output",
+      "summary_fields": [
+        "columns",
+        "row_count",
+        "elapsed_seconds",
+        "engine",
+        "sql",
+        "notes",
+        "table_markdown",
+        "note",
+        "totals",
+        "answer_format"
+      ],
+      "tool": "op_labor_data_query"
+    },
+    "tabulate": {
+      "description": "Python check without SQL: count rows, or sum/avg/median/min/max one numeric column of one labor table, optionally by group and with filters. Returns table_markdown with each group, its value, percent_of_total and the meaning of its code. Use it to confirm a query result with a second, independent path.",
+      "function": "tabulate",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "table": {
+            "type": "string",
+            "enum": [
+              "rais_jobs",
+              "rais_establishments",
+              "caged_movements",
+              "caged_late",
+              "caged_deleted"
+            ],
+            "description": "Table name."
+          },
+          "measure": {
+            "type": "string",
+            "enum": [
+              "count",
+              "sum",
+              "avg",
+              "median",
+              "min",
+              "max"
+            ],
+            "default": "count",
+            "description": "What to compute. count counts rows."
+          },
+          "column": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Numeric column for sum, avg, median, min, max. Omit for count."
+          },
+          "group_by": {
+            "type": "array",
+            "maxItems": 3,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Columns to break the result down by. Omit for one total."
+          },
+          "where": {
+            "type": "array",
+            "maxItems": 8,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Conditions that must all hold, one per item: \"active_dec31 = 1\", \"age >= 18\", \"state_code in (33, 35)\", \"wage > 0\"."
+          },
+          "top": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200,
+            "description": "Keep only the first groups, largest value first."
+          },
+          "output": {
+            "type": "string",
+            "minLength": 1,
+            "suffix": ".json",
+            "description": "Optional. A .json path in the workspace to save the full result."
+          },
+          "replace": {
+            "type": "boolean",
+            "description": "Set true to overwrite an existing output file."
+          },
+          "include_zero_pay": {
+            "type": "boolean",
+            "description": "Usually omit. Set true only when the question asks to keep records with zero pay in an average or median."
+          }
+        },
+        "required": [
+          "table"
+        ],
+        "additionalProperties": false
+      },
+      "args": [
+        {
+          "parameter": "table"
+        }
+      ],
+      "kwargs": {
+        "measure": {
+          "parameter": "measure",
+          "default": "count"
+        },
+        "column": {
+          "parameter": "column"
+        },
+        "group_by": {
+          "parameter": "group_by"
+        },
+        "where": {
+          "parameter": "where"
+        },
+        "top": {
+          "parameter": "top"
+        },
+        "output": {
+          "parameter": "output"
+        },
+        "include_zero_pay": {
+          "parameter": "include_zero_pay",
+          "default": false
+        }
+      },
+      "reads": [],
+      "writes": [
+        "output"
+      ],
+      "dependencies": [],
+      "result_file": "output",
+      "summary_fields": [
+        "columns",
+        "row_count",
+        "elapsed_seconds",
+        "engine",
+        "table",
+        "where",
+        "total",
+        "groups_total",
+        "table_markdown",
+        "note",
+        "totals",
+        "answer_format"
+      ],
+      "tool": "op_labor_data_tabulate"
+    }
+  }
+}

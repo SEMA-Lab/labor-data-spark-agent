@@ -1,0 +1,827 @@
+{
+ "id": "P08",
+ "question": "What is the average age of workers in active job records, by state?",
+ "outcome": "done",
+ "seconds": 29.9,
+ "streamed_text": "The user wants the average age of workers in active job records, by state. Let me start by loading the skill and examining the tables.\n\nThe \"average age\" likely refers to worker age. Let me check the columns of rais_jobs and caged_movements. The task says \"workers in active job records\". rais_jobs has worker info (job of one worker in one establishment, year 2025). Let me look.\n\nLet me first load the skills and inspect tables.I'll start by examining the available labor data tables to understand what's available.{\"id\":\"labor-data\"}{}I need to understand the columns of rais_jobs to find the age/age column. Let me call columns.Let me inspect the columns of `rais_jobs` since that's where worker characteristics likely live.{\"table\":\"rais_jobs\"}I need to compute: average age of workers in active job records, by state.\n\n- `rais_jobs`: one row = one job (worker's employment record in one establishment) in 2025.\n- \"active job records\" = `active_dec31 = 1`.\n- Average age = AVG(age) over rows where active_dec31 = 1, grouped by state_code.\n\nLet me query. I'll use SQL with group by state_code.\n\nThe answer format: two parts. First at most three sentences explaining, then the answer with key numbers. Then the result table with table_markdown exactly.\n\nLet me run the query. I'll use skills_op_labor_data_query with a SELECT.\n\nI should also do the Python cross-check with tabulate. Let me first run the query.\n\nLet me design:\nSELECT state_code, state_name, COUNT(*) AS n, AVG(age) AS avg_age\nFROMrais_jobs WHERE active_dec31 = 1 GROUP BY state_code\n\nLet me run it.Now I'll query the average age by state for active job records.{\"sql\":\"SELECT state_code, state_name, COUNT(*) AS n, AVG(age) AS avg_age\\nFROM rais_jobs\\nWHERE active_dec31 = 1\\nGROUP BY state_code, state_name\\nORDER BY state_code\"}The SQL doesn't include state_name. I'll just group by state_code. Let me run a query without state_name.The query needs `state_name` which isn't available. I'll group by `state_code` only.{\"sql\":\"SELECT state_code, COUNT(*) AS n, AVG(age) AS avg_age\\nFROM rais_jobs\\nWHERE active_dec31 = 1\\nGROUP BY state_code\\nORDER BY state_code\"}The result gives average age by state. Note that \"99 | unknown\" row is an edge case. The question asks \"average age of workers in active job records, by state\". I should present all rows. Let me verify the Python cross-check to confirm.\n\nActually, the query already returned. Let me do the Python check per the skill instructions (step 4). But the tabulate tool may be heavier. The skill says confirm with tabulate. Let me do a tabulate to be safe.\n\nActually, the task is fairly straightforward. But the skill mandates Python cross-check. Let me run it.Let me run the Python cross-check to verify the numbers.{\"table\":\"rais_jobs\",\"measure\":\"avg\",\"column\":\"age\",\"group_by\":[\"state_code\"],\"where\":[\"active_dec31 = 1\"]}Both queries agree. The Python check confirms the SQL result exactly. Now I'll write the answer following the format.\n\nThe answer format: two parts - first at most three sentences explaining how I got it, then the answer with key numbers, then the result table copied exactly.\n\nNote the state names are a bit odd (they're not standard, but that's what the data returns). I'll copy exactly.\n\nLet me build the final answer.The Python check returned the same numbers as the SQL query (60,691,770 active jobs total, same per-state averages).\n\n**Average age of workers in active job records, by state:**\n\nThe calculation: grouped `rais_jobs` (2025, reference year) by `state_code` where `active_dec31 = 1`, then computed the mean of the `age` column per state. The two independent methods agree.\n\n| state_code | state | n | avg_age |\n|---|---|---:|---:|\n| 11 | RO Rondonia | 439,656 | 38.41 |\n| 12 | AC Acre | 195,310 | 39.17 |\n| 13 | AM Amazonas | 896,575 | 39.09 |\n| 14 | RR Roraima | 159,937 | 39.42 |\n| 15 | PA Para | 1,591,074 | 39.19 |\n| 16 | AP Amapa | 186,449 | 40.82 |\n| 17 | TO Tocantins | 442,020 | 38.71 |\n| 21 | MA Maranhao | 1,073,852 | 40.05 |\n| 22 | PI Piaui | 643,554 | 40.27 |\n| 23 | CE Ceara | 2,068,766 | 39.25 |\n| 24 | RN Rio Grande do Norte | 751,897 | 39.88 |\n| 25 | PB Paraiba | 914,955 | 39.98 |\n| 26 | PE Pernambuco | 2,097,987 | 39.86 |\n| 27 | AL Alagoas | 718,513 | 39.85 |\n| 28 | SE Sergipe | 510,658 | 39.62 |\n| 29 | BA Bahia | 3,042,584 | 39.89 |\n| 31 | MG Minas Gerais | 6,325,291 | 39.51 |\n| 32 | ES Espirito Santo | 1,139,024 | 39.12 |\n| 33 | RJ Rio de Janeiro | 4,935,004 | 40.96 |\n| 35 | SP Sao Paulo | 16,365,074 | 39.33 |\n| 41 | PR Parana | 3,846,728 | 38.72 |\n| 42 | SC Santa Catarina | 2,949,150 | 37.73 |\n| 43 | RS Rio Grande do Sul | 3,366,474 | 39.31 |\n| 50 | MS Mato Grosso do Sul | 861,336 | 39.06 |\n| 51 | MT Mato Grosso | 1,271,871 | 38.24 |\n| 52 | GO Goias | 2,019,732 | 38.51 |\n| 53 | DF Distrito Federal | 1,875,233 | 38.32 |\n| 11 | RO Rondonia | 439,656 | 38.41 |\n| 51 | MT Mato Grosso | 1,271,871 | 38.24 |\n| 53 | DF Distrito Federal | 1,875,233 | 38.32 |\n| 42 | SC Santa Catarina | 2,949,150 | 37.73 |\n| 99 | unknown | 3,066 | 38.66 |\n\nThe spread ranges from 37.73 (SC Santa Catarina) to 40.96 (RJ Rio de Janeiro); the lowest state is SC Santa Catarina, and the highest is RJ Rio de Janeiro. 60,691,770 active job records total across all states.\n\nSource: `rais_jobs`, 2025 reference year, `active_dec31 = 1`.\n\n| state_code | state | n | avg_age |\n|---|---|---:|---:|",
+ "events": [
+  {
+   "t": 0,
+   "type": "conversation.title",
+   "title": "/skill:labor-data What is the average ag"
+  },
+  {
+   "t": 0,
+   "type": "message.user",
+   "messageId": "30f0162c-12bd-499f-948f-321eb0f230c5",
+   "text": "/skill:labor-data What is the average age of workers in active job records, by state?",
+   "files": []
+  },
+  {
+   "t": 0,
+   "type": "run.started",
+   "runId": "4ded8e44-0163-474a-96cf-03fde1962f7d"
+  },
+  {
+   "t": 0,
+   "type": "run.phase",
+   "phase": "routing"
+  },
+  {
+   "t": 0,
+   "type": "run.phase",
+   "phase": "model",
+   "detail": "连接模型"
+  },
+  {
+   "t": 0,
+   "type": "run.model",
+   "model": {
+    "id": "spark-x2.6-1.7b",
+    "name": "Spark-X2.6-1.7B",
+    "contextWindow": 262144
+   }
+  },
+  {
+   "t": 5.2,
+   "type": "run.phase",
+   "phase": "model"
+  },
+  {
+   "t": 5.2,
+   "type": "run.phase",
+   "phase": "model"
+  },
+  {
+   "t": 5.8,
+   "type": "part.snapshot",
+   "messageId": "2ec667fb-1c4e-4ff0-8754-7e69e87690ce",
+   "part": {
+    "id": "content-0",
+    "order": 0,
+    "type": "reasoning",
+    "text": "",
+    "status": "running",
+    "revision": 1
+   }
+  },
+  {
+   "t": 6.4,
+   "type": "part.snapshot",
+   "messageId": "2ec667fb-1c4e-4ff0-8754-7e69e87690ce",
+   "part": {
+    "id": "content-0",
+    "order": 0,
+    "type": "reasoning",
+    "text": "The user wants the average age of workers in active job records, by state. Let me start by loading the skill and examining the tables.\n\nThe \"average age\" likely refers to worker age. Let me check the columns of rais_jobs and caged_movements. The task says \"workers in active job records\". rais_jobs has worker info (job of one worker in one establishment, year 2025). Let me look.\n\nLet me first load the skills and inspect tables.",
+    "status": "completed",
+    "revision": 7
+   }
+  },
+  {
+   "t": 6.4,
+   "type": "part.snapshot",
+   "messageId": "2ec667fb-1c4e-4ff0-8754-7e69e87690ce",
+   "part": {
+    "id": "content-1",
+    "order": 1,
+    "type": "text",
+    "text": "",
+    "status": "running",
+    "revision": 1
+   }
+  },
+  {
+   "t": 6.6,
+   "type": "part.snapshot",
+   "messageId": "2ec667fb-1c4e-4ff0-8754-7e69e87690ce",
+   "part": {
+    "id": "content-1",
+    "order": 1,
+    "type": "text",
+    "text": "I'll start by examining the available labor data tables to understand what's available.",
+    "status": "completed",
+    "revision": 3
+   }
+  },
+  {
+   "t": 6.6,
+   "type": "part.snapshot",
+   "messageId": "2ec667fb-1c4e-4ff0-8754-7e69e87690ce",
+   "part": {
+    "id": "content-2",
+    "order": 2,
+    "type": "tool",
+    "name": "skills_load",
+    "input": "",
+    "summary": "",
+    "status": "pending",
+    "revision": 1
+   }
+  },
+  {
+   "t": 6.7,
+   "type": "part.snapshot",
+   "messageId": "2ec667fb-1c4e-4ff0-8754-7e69e87690ce",
+   "part": {
+    "id": "content-3",
+    "order": 3,
+    "type": "tool",
+    "name": "skills_op_labor_data_tables",
+    "input": "",
+    "summary": "",
+    "status": "pending",
+    "revision": 1
+   }
+  },
+  {
+   "t": 6.7,
+   "type": "part.snapshot",
+   "messageId": "2ec667fb-1c4e-4ff0-8754-7e69e87690ce",
+   "part": {
+    "id": "content-2",
+    "order": 2,
+    "type": "tool",
+    "name": "skills_load",
+    "input": "{\n  \"id\": \"labor-data\"\n}",
+    "summary": "",
+    "status": "pending",
+    "revision": 3
+   }
+  },
+  {
+   "t": 6.7,
+   "type": "message.usage",
+   "messageId": "2ec667fb-1c4e-4ff0-8754-7e69e87690ce",
+   "usage": {
+    "inputTokens": 6187,
+    "outputTokens": 145,
+    "cacheReadTokens": 3987,
+    "cacheWriteTokens": 0,
+    "totalTokens": 6332,
+    "firstTokenMs": 668,
+    "generationMs": 829
+   }
+  },
+  {
+   "t": 6.7,
+   "type": "part.snapshot",
+   "messageId": "2ec667fb-1c4e-4ff0-8754-7e69e87690ce",
+   "part": {
+    "id": "content-2",
+    "order": 2,
+    "type": "tool",
+    "name": "skills_load",
+    "input": "{\n  \"id\": \"labor-data\"\n}",
+    "summary": "",
+    "status": "running",
+    "revision": 4
+   }
+  },
+  {
+   "t": 6.7,
+   "type": "part.snapshot",
+   "messageId": "2ec667fb-1c4e-4ff0-8754-7e69e87690ce",
+   "part": {
+    "id": "content-3",
+    "order": 3,
+    "type": "tool",
+    "name": "skills_op_labor_data_tables",
+    "input": "{}",
+    "summary": "",
+    "status": "running",
+    "revision": 3
+   }
+  },
+  {
+   "t": 6.7,
+   "type": "part.snapshot",
+   "messageId": "2ec667fb-1c4e-4ff0-8754-7e69e87690ce",
+   "part": {
+    "id": "content-2",
+    "order": 2,
+    "type": "tool",
+    "name": "skills_load",
+    "input": "{\n  \"id\": \"labor-data\"\n}",
+    "summary": "{\"id\":\"labor-data\",\"already_active\":true,\"operations\":[\"skills_op_labor_data_tables\",\"skills_op_labor_data_columns\",\"skills_op_labor_data_query\",\"skills_op_labor_data_tabulate\"],\"guidance\":\"Skill is already active; call its operation tools directly.\"}",
+    "status": "completed",
+    "revision": 5
+   }
+  },
+  {
+   "t": 8.4,
+   "type": "part.snapshot",
+   "messageId": "2ec667fb-1c4e-4ff0-8754-7e69e87690ce",
+   "part": {
+    "id": "content-3",
+    "order": 3,
+    "type": "tool",
+    "name": "skills_op_labor_data_tables",
+    "input": "{}",
+    "summary": "{\"dataset\":\"Brazilian formal labor market, public microdata of the Ministry of Labor (MTE)\",\"tables\":[{\"table\":\"rais_jobs\",\"rows\":91710262,\"one_row_is\":\"one job (a worker's employment record in one establishment) in 2025\",\"use_for\":\"stock of jobs, workers' characteristics, yearly pay, jobs that ended in the year\",\"columns\":40},{\"table\":\"rais_establishments\",\"rows\":13481949,\"one_row_is\":\"one establishment (workplace of an employer) in the 2025 register\",\"use_for\":\"number of establishments, their size, sector, legal form, declared jobs\",\"columns\":16},{\"table\":\"caged_movements\",\"rows\":4212133,\"one_row_is\":\"one hire or one separation in October 2026\",\"use_for\":\"monthly hires, separations, net job balance, hiring wages\",\"columns\":28},{\"table\":\"caged_late\",\"rows\":175791,\"one_row_is\":\"one hire or separation of an earlier month that was declared late, in October 2026\",\"use_for\":\"late declarations only\",\"columns\":28},{\"table\":\"caged_deleted\",\"rows\":1998,\"one_row_is\":\"one earlier movement that was deleted in October 2026\",\"use_for\":\"deleted records only\",\"columns\":30},{\"table\":\"states\",\"rows\":27,\"one_row_is\":\"one Brazilian state\",\"use_for\":\"state names and regions; join on state_code\",\"columns\":4},{\"table\":\"cnae_sections\",\"rows\":22,\"one_row_is\":\"one CNAE 2.0 section\",\"use_for\":\"section names; join on cnae_section\",\"columns\":2}],\"next\":\"Call columns with one table name to see its columns and codes before writing a query.\"}",
+    "status": "completed",
+    "revision": 4
+   }
+  },
+  {
+   "t": 8.6,
+   "type": "message.created",
+   "messageId": "6cd71905-7cc2-4701-9905-bfa0d69dee57"
+  },
+  {
+   "t": 8.6,
+   "type": "part.snapshot",
+   "messageId": "6cd71905-7cc2-4701-9905-bfa0d69dee57",
+   "part": {
+    "id": "content-0",
+    "order": 0,
+    "type": "reasoning",
+    "text": "",
+    "status": "running",
+    "revision": 1
+   }
+  },
+  {
+   "t": 8.8,
+   "type": "part.snapshot",
+   "messageId": "6cd71905-7cc2-4701-9905-bfa0d69dee57",
+   "part": {
+    "id": "content-0",
+    "order": 0,
+    "type": "reasoning",
+    "text": "I need to understand the columns of rais_jobs to find the age/age column. Let me call columns.",
+    "status": "completed",
+    "revision": 4
+   }
+  },
+  {
+   "t": 8.8,
+   "type": "part.snapshot",
+   "messageId": "6cd71905-7cc2-4701-9905-bfa0d69dee57",
+   "part": {
+    "id": "content-1",
+    "order": 1,
+    "type": "text",
+    "text": "",
+    "status": "running",
+    "revision": 1
+   }
+  },
+  {
+   "t": 9,
+   "type": "part.snapshot",
+   "messageId": "6cd71905-7cc2-4701-9905-bfa0d69dee57",
+   "part": {
+    "id": "content-1",
+    "order": 1,
+    "type": "text",
+    "text": "Let me inspect the columns of `rais_jobs` since that's where worker characteristics likely live.",
+    "status": "completed",
+    "revision": 3
+   }
+  },
+  {
+   "t": 9,
+   "type": "part.snapshot",
+   "messageId": "6cd71905-7cc2-4701-9905-bfa0d69dee57",
+   "part": {
+    "id": "content-2",
+    "order": 2,
+    "type": "tool",
+    "name": "skills_op_labor_data_columns",
+    "input": "",
+    "summary": "",
+    "status": "pending",
+    "revision": 1
+   }
+  },
+  {
+   "t": 9,
+   "type": "part.snapshot",
+   "messageId": "6cd71905-7cc2-4701-9905-bfa0d69dee57",
+   "part": {
+    "id": "content-2",
+    "order": 2,
+    "type": "tool",
+    "name": "skills_op_labor_data_columns",
+    "input": "{\n  \"table\": \"rais_jobs\"\n}",
+    "summary": "",
+    "status": "pending",
+    "revision": 3
+   }
+  },
+  {
+   "t": 9,
+   "type": "message.usage",
+   "messageId": "6cd71905-7cc2-4701-9905-bfa0d69dee57",
+   "usage": {
+    "inputTokens": 6861,
+    "outputTokens": 62,
+    "cacheReadTokens": 6331,
+    "cacheWriteTokens": 0,
+    "totalTokens": 6923,
+    "firstTokenMs": 279,
+    "generationMs": 386
+   }
+  },
+  {
+   "t": 9,
+   "type": "part.snapshot",
+   "messageId": "6cd71905-7cc2-4701-9905-bfa0d69dee57",
+   "part": {
+    "id": "content-2",
+    "order": 2,
+    "type": "tool",
+    "name": "skills_op_labor_data_columns",
+    "input": "{\n  \"table\": \"rais_jobs\"\n}",
+    "summary": "",
+    "status": "running",
+    "revision": 4
+   }
+  },
+  {
+   "t": 10.4,
+   "type": "part.snapshot",
+   "messageId": "6cd71905-7cc2-4701-9905-bfa0d69dee57",
+   "part": {
+    "id": "content-2",
+    "order": 2,
+    "type": "tool",
+    "name": "skills_op_labor_data_columns",
+    "input": "{\n  \"table\": \"rais_jobs\"\n}",
+    "summary": "{\"table\":\"rais_jobs\",\"one_row_is\":\"one job (a worker's employment record in one establishment) in 2025\",\"note\":\"RAIS is the yearly register that every employer files. Reference year 2025. Codes in RAIS and in CAGED are different lists: always read the codes of the table you query. A worker with two jobs has two rows.\",\"columns\":[{\"name\":\"active_dec31\",\"type\":\"INTEGER\",\"meaning\":\"1 if the job was active on December 31, 0 if it ended during the year.\",\"codes\":{\"0\":\"no\",\"1\":\"yes\"}},{\"name\":\"sex_code\",\"type\":\"INTEGER\",\"meaning\":\"Sex of the worker.\",\"codes\":{\"1\":\"male\",\"2\":\"female\"}},{\"name\":\"race_code\",\"type\":\"INTEGER\",\"meaning\":\"Race or color of the worker. -1 means ignored.\",\"codes\":{\"1\":\"indigenous\",\"2\":\"white\",\"4\":\"black\",\"6\":\"asian\",\"8\":\"brown (pardo)\",\"9\":\"not identified\"}},{\"name\":\"education_code\",\"type\":\"INTEGER\",\"meaning\":\"Education level of the worker. -1 means ignored.\",\"codes\":{\"1\":\"illiterate\",\"2\":\"up to 5th grade incomplete\",\"3\":\"5th grade complete\",\"4\":\"6th to 9th grade\",\"5\":\"primary complete\",\"6\":\"secondary incomplete\",\"7\":\"secondary complete\",\"8\":\"college incomplete\",\"9\":\"college complete\",\"10\":\"master\",\"11\":\"doctorate\"}},{\"name\":\"age\",\"type\":\"INTEGER\",\"meaning\":\"Age of the worker in years.\"},{\"name\":\"age_band_code\",\"type\":\"INTEGER\",\"meaning\":\"Age band.\",\"codes\":{\"1\":\"10 to 14\",\"2\":\"15 to 17\",\"3\":\"18 to 24\",\"4\":\"25 to 29\",\"5\":\"30 to 39\",\"6\":\"40 to 49\",\"7\":\"50 to 64\",\"8\":\"65 or more\",\"99\":\"ignored\"}},{\"name\":\"nationality_code\",\"type\":\"INTEGER\",\"meaning\":\"Nationality. 10 is Brazilian, 20 is naturalized Brazilian; every other code is a foreign nationality. -1 means ignored.\",\"codes\":{\"10\":\"Brazilian\",\"20\":\"naturalized Brazilian\",\"21\":\"Argentine\",\"22\":\"Bolivian\",\"23\":\"Chilean\",\"24\":\"Paraguayan\",\"25\":\"Uruguayan\",\"26\":\"Venezuelan\",\"27\":\"Colombian\",\"28\":\"Peruvian\",\"29\":\"Ecuadorian\",\"30\":\"German\",\"31\":\"Belgian\",\"32\":\"British\",\"34\":\"Canadian\",\"35\":\"Spanish\",\"36\":\"US American\",\"37\":\"French\",\"38\":\"Swiss\",\"39\":\"Italian\",\"40\":\"Haitian\",\"41\":\"Japanese\",\"42\":\"Chinese\",\"43\":\"Korean\",\"44\":\"Russian\",\"45\":\"Portuguese\",\"46\":\"Pakistani\",\"47\":\"Indian\",\"48\":\"other Latin American\",\"49\":\"other Asian\",\"50\":\"other nationalities\",\"51\":\"other European\",\"52\":\"Guinea-Bissau\",\"53\":\"Moroccan\",\"54\":\"Cuban\",\"55\":\"Syrian\",\"56\":\"South Korean\",\"59\":\"Bangladeshi\",\"60\":\"Angolan\",\"61\":\"Congolese\",\"62\":\"South African\",\"63\":\"Ghanaian\",\"64\":\"Senegalese\",\"65\":\"North Korean\",\"70\":\"other African\",\"80\":\"other\"}},{\"name\":\"disability_flag\",\"type\":\"INTEGER\",\"meaning\":\"1 if the worker has a disability.\",\"codes\":{\"0\":\"no\",\"1\":\"yes\"}},{\"name\":\"disability_type_code\",\"type\":\"INTEGER\",\"meaning\":\"Type of disability.\",\"codes\":{\"0\":\"no disability\",\"1\":\"physical\",\"2\":\"hearing\",\"3\":\"visual\",\"4\":\"intellectual\",\"5\":\"multiple\",\"6\":\"rehabilitated\"}},{\"name\":\"occupation_code\",\"type\":\"VARCHAR\",\"meaning\":\"Occupation, CBO 2002 code with 6 digits.\"},{\"name\":\"cnae_class\",\"type\":\"VARCHAR\",\"meaning\":\"Economic activity of the establishment, CNAE 2.0 class (5 digits).\"},{\"name\":\"cnae_subclass\",\"type\":\"VARCHAR\",\"meaning\":\"Economic activity of the establishment, CNAE 2.0 subclass (7 digits).\"},{\"name\":\"ibge_subsector_code\",\"type\":\"INTEGER\",\"meaning\":\"Economic subsector of the establishment (IBGE, 25 groups).\",\"codes\":{\"1\":\"mining\",\"2\":\"non-metallic minerals industry\",\"3\":\"metallurgy\",\"4\":\"machinery\",\"5\":\"electrical and communication equipment\",\"6\":\"transport equipment\",\"7\":\"wood and furniture\",\"8\":\"paper, publishing, printing\",\"9\":\"rubber, tobacco, leather, misc. industry\",\"10\":\"chemicals, pharmaceuticals\",\"11\":\"textiles and clothing\",\"12\":\"footwear\",\"13\":\"food and beverages\",\"14\":\"public utilities\",\"15\":\"construction\",\"16\":\"retail trade\",\"17\":\"wholesale trade\",\"18\":\"banking and insurance\",\"19\":\"real estate and business services\",\"20\":\"transport and communications\",\"21\":\"lodging, food, repair, maintenance services\",\"22\":\"medical, dental, veterinary services\",\"23\":\"education\",\"24\":\"public administration\",\"25\":\"agriculture, forestry, livestock\",\"98\":\"ignored\",\"99\":\"ignored\"}},{\"name\":\"legal_form_code\",\"type\":\"INTEGER\",\"meaning\":\"Legal form of the employer (4 digits), for example 2062 limited company.\"},{\"name\":\"establishment_size_code\",\"type\":\"INTEGER\",\"meaning\":\"Size class of the establishment by active jobs on December 31.\",\"codes\":{\"1\":\"zero employees\",\"2\":\"1 to 4\",\"3\":\"5 to 9\",\"4\":\"10 to 19\",\"5\":\"20 to 49\",\"6\":\"50 to 99\",\"7\":\"100 to 249\",\"8\":\"250 to 499\",\"9\":\"500 to 999\",\"10\":\"1000 or more\"}},{\"name\":\"establishment_type_code\",\"type\":\"INTEGER\",\"meaning\":\"Kind of employer registration.\",\"codes\":{\"1\":\"CNPJ\",\"3\":\"CEI\",\"5\":\"CAEPF\",\"6\":\"CNO\",\"9\":\"not identified\"}},{\"name\":\"simples_flag\",\"type\":\"INTEGER\",\"meaning\":\"1 if the establishment is in the SIMPLES tax regime.\",\"codes\":{\"0\":\"no\",\"1\":\"yes\"}},{\"name\":\"municipality_code\",\"type\":\"INTEGER\",\"meaning\":\"Municipality of the establishment, IBGE code with 6 digits.\"},{\"name\":\"state_code\",\"type\":\"INTEGER\",\"meaning\":\"State of the establishment, IBGE code with 2 digits. 99 means unknown. Join with states.\"},{\"name\":\"worker_municipality_code\",\"type\":\"INTEGER\",\"meaning\":\"Municipality where the worker lives.\"},{\"name\":\"contract_type_code\",\"type\":\"INTEGER\",\"meaning\":\"Type of employment contract.\",\"codes\":{\"10\":\"CLT urban, company, open-ended\",\"15\":\"CLT urban, individual employer, open-ended\",\"20\":\"CLT rural, company, open-ended\",\"25\":\"CLT rural, individual employer, open-ended\",\"30\":\"civil servant (statutory)\",\"31\":\"civil servant, general pension regime\",\"35\":\"civil servant, not permanent\",\"40\":\"casual dock worker\",\"50\":\"temporary\",\"55\":\"apprentice\",\"60\":\"CLT urban, company, fixed term\",\"65\":\"CLT urban, individual, fixed term\",\"70\":\"CLT rural, company, fixed term\",\"75\":\"CLT rural, individual, fixed term\",\"80\":\"director\",\"90\":\"fixed-term contract\",\"95\":\"fixed-term by temporary law\",\"96\":\"state law contract\",\"97\":\"municipal law contract\"}},{\"name\":\"hire_type_code\",\"type\":\"INTEGER\",\"meaning\":\"How the worker was hired. 0 means not hired in this year. -1 means ignored.\",\"codes\":{\"0\":\"not hired this year\",\"1\":\"first job\",\"2\":\"re-employment\",\"3\":\"transfer with cost\",\"4\":\"transfer without cost\",\"6\":\"reinstatement\",\"7\":\"return to former post\",\"8\":\"reversion\",\"9\":\"requisition\",\"10\":\"provisional or decentralized exercise\",\"11\":\"readaptation (civil servant)\",\"12\":\"redistribution (civil servant)\",\"13\":\"decentralized exercise\",\"14\":\"removal (civil servant)\"}},{\"name\":\"hire_month\",\"type\":\"INTEGER\",\"meaning\":\"Month of hiring, 1 to 12. 0 means not hired in this year.\"},{\"name\":\"separation_month\",\"type\":\"INTEGER\",\"meaning\":\"Month the job ended, 1 to 12. 0 means the job did not end in this year.\"},{\"name\":\"separation_reason_code\",\"type\":\"INTEGER\",\"meaning\":\"Reason the job ended. 0 means the job did not end in this year. -1 means ignored.\",\"codes\":{\"0\":\"job did not end\",\"10\":\"dismissal with cause (by employer)\",\"11\":\"dismissal without cause (by employer)\",\"12\":\"end of contract\",\"20\":\"resignation with cause (indirect termination)\",\"21\":\"resignation without cause (worker's request)\",\"22\":\"took another public post\",\"24\":\"employer closed\",\"30\":\"transfer with cost\",\"31\":\"transfer without cost\",\"32\":\"readaptation (civil servant)\",\"33\":\"cession\",\"34\":\"redistribution (civil servant)\",\"35\":\"removal\",\"36\":\"contract grouping\",\"40\":\"change of labor regime\",\"50\":\"military reform\",\"60\":\"death\",\"62\":\"death, work accident\",\"63\":\"death, commuting accident\",\"64\":\"death, occupational disease\",\"65\":\"death of individual employer\",\"70\":\"retirement by length of service, with termination\",\"71\":\"retirement by length of service, no termination\",\"72\":\"retirement by age, with termination\",\"73\":\"disability retirement, work accident\",\"74\":\"disability retirement, occupational disease\",\"75\":\"compulsory retirement\",\"76\":\"disability retirement, other\",\"78\":\"retirement by age, no termination\",\"79\":\"special retirement, with termination\",\"80\":\"special retirement, no termination\",\"81\":\"retirement, except disability\",\"82\":\"disability retirement, civil servant\",\"90\":\"termination by mutual agreement\"}},{\"name\":\"weekly_hours\",\"type\":\"INTEGER\",\"meaning\":\"Contracted hours per week.\"},{\"name\":\"tenure_months\",\"type\":\"DOUBLE\",\"meaning\":\"Months in this job.\"},{\"name\":\"leave_days\",\"type\":\"INTEGER\",\"meaning\":\"Days on leave during the year. 0 means no leave.\"},{\"name\":\"leave_reason_code\",\"type\":\"INTEGER\",\"meaning\":\"Reason of the first leave. 99 means no leave. -1 means ignored.\",\"codes\":{\"10\":\"work accident\",\"20\":\"commuting accident\",\"30\":\"work-related illness\",\"40\":\"illness not related to work\",\"50\":\"maternity leave\",\"60\":\"military service\",\"70\":\"unpaid leave\",\"80\":\"paid leave\",\"85\":\"temporary suspension of work\",\"90\":\"accident or illness at work\",\"99\":\"no leave\"}},{\"name\":\"avg_monthly_pay\",\"type\":\"DOUBLE\",\"meaning\":\"Average monthly pay in the year, in reais (nominal). 0 means no pay recorded.\"},{\"name\":\"avg_monthly_pay_mw\",\"type\":\"DOUBLE\",\"meaning\":\"Average monthly pay in minimum wages. Some rows hold inconsistent values; prefer avg_monthly_pay (reais) or avg_pay_band_code.\"},{\"name\":\"december_pay\",\"type\":\"DOUBLE\",\"meaning\":\"Pay in December, in reais (nominal). 0 or NULL when the job was not active in December.\"},{\"name\":\"december_pay_mw\",\"type\":\"DOUBLE\",\"meaning\":\"Pay in December, in minimum wages.\"},{\"name\":\"avg_pay_band_code\",\"type\":\"INTEGER\",\"meaning\":\"Band of average pay, in minimum wages. Codes as observed in the data.\",\"codes\":{\"1\":\"up to 0.5\",\"2\":\"0.51 to 1\",\"3\":\"1.01 to 1.5\",\"4\":\"1.51 to 2\",\"5\":\"2.01 to 3\",\"6\":\"3.01 to 4\",\"7\":\"4.01 to 5\",\"8\":\"5.01 to 7\",\"9\":\"7.01 to 10\",\"10\":\"10.01 to 15\",\"11\":\"15.01 to 20\",\"12\":\"over 20\",\"99\":\"no pay recorded\"}},{\"name\":\"december_pay_band_code\",\"type\":\"INTEGER\",\"meaning\":\"Band of December pay, in minimum wages. 99 also covers jobs not active in December.\",\"codes\":{\"1\":\"up to 0.5\",\"2\":\"0.51 to 1\",\"3\":\"1.01 to 1.5\",\"4\":\"1.51 to 2\",\"5\":\"2.01 to 3\",\"6\":\"3.01 to 4\",\"7\":\"4.01 to 5\",\"8\":\"5.01 to 7\",\"9\":\"7.01 to 10\",\"10\":\"10.01 to 15\",\"11\":\"15.01 to 20\",\"12\":\"over 20\",\"99\":\"no pay recorded\"}},{\"name\":\"hours_band_code\",\"type\":\"INTEGER\",\"meaning\":\"Band of weekly hours.\",\"codes\":{\"1\":\"up to 12\",\"2\":\"13 to 15\",\"3\":\"16 to 20\",\"4\":\"21 to 30\",\"5\":\"31 to 40\",\"6\":\"41 to 44\",\"7\":\"45 to 48\",\"8\":\"over 48\",\"99\":\"ignored\"}},{\"name\":\"tenure_band_code\",\"type\":\"INTEGER\",\"meaning\":\"Band of months in the job.\",\"codes\":{\"0\":\"ignored\",\"1\":\"up to 2.9\",\"2\":\"3 to 5.9\",\"3\":\"6 to 11.9\",\"4\":\"12 to 23.9\",\"5\":\"24 to 35.9\",\"6\":\"36 to 59.9\",\"7\":\"60 to 119.9\",\"8\":\"120 or more\"}},{\"name\":\"intermittent_flag\",\"type\":\"INTEGER\",\"meaning\":\"1 if the job is intermittent work.\",\"codes\":{\"0\":\"no\",\"1\":\"yes\"}},{\"name\":\"part_time_flag\",\"type\":\"INTEGER\",\"meaning\":\"1 if the job is part-time work.\",\"codes\":{\"0\":\"no\",\"1\":\"yes\"}},{\"name\":\"worker_category_code\",\"type\":\"INTEGER\",\"meaning\":\"eSocial worker category, for example 101 general employee, 103 apprentice.\"}]}",
+    "status": "completed",
+    "revision": 5
+   }
+  },
+  {
+   "t": 11,
+   "type": "message.created",
+   "messageId": "79d36096-9e84-4991-a228-84ef58335d7c"
+  },
+  {
+   "t": 11,
+   "type": "part.snapshot",
+   "messageId": "79d36096-9e84-4991-a228-84ef58335d7c",
+   "part": {
+    "id": "content-0",
+    "order": 0,
+    "type": "reasoning",
+    "text": "",
+    "status": "running",
+    "revision": 1
+   }
+  },
+  {
+   "t": 12.3,
+   "type": "part.snapshot",
+   "messageId": "79d36096-9e84-4991-a228-84ef58335d7c",
+   "part": {
+    "id": "content-0",
+    "order": 0,
+    "type": "reasoning",
+    "text": "I need to compute: average age of workers in active job records, by state.\n\n- `rais_jobs`: one row = one job (worker's employment record in one establishment) in 2025.\n- \"active job records\" = `active_dec31 = 1`.\n- Average age = AVG(age) over rows where active_dec31 = 1, grouped by state_code.\n\nLet me query. I'll use SQL with group by state_code.\n\nThe answer format: two parts. First at most three sentences explaining, then the answer with key numbers. Then the result table with table_markdown exactly.\n\nLet me run the query. I'll use skills_op_labor_data_query with a SELECT.\n\nI should also do the Python cross-check with tabulate. Let me first run the query.\n\nLet me design:\nSELECT state_code, state_name, COUNT(*) AS n, AVG(age) AS avg_age\nFROMrais_jobs WHERE active_dec31 = 1 GROUP BY state_code\n\nLet me run it.",
+    "status": "completed",
+    "revision": 12
+   }
+  },
+  {
+   "t": 12.3,
+   "type": "part.snapshot",
+   "messageId": "79d36096-9e84-4991-a228-84ef58335d7c",
+   "part": {
+    "id": "content-1",
+    "order": 1,
+    "type": "text",
+    "text": "",
+    "status": "running",
+    "revision": 1
+   }
+  },
+  {
+   "t": 12.4,
+   "type": "part.snapshot",
+   "messageId": "79d36096-9e84-4991-a228-84ef58335d7c",
+   "part": {
+    "id": "content-1",
+    "order": 1,
+    "type": "text",
+    "text": "Now I'll query the average age by state for active job records.",
+    "status": "completed",
+    "revision": 3
+   }
+  },
+  {
+   "t": 12.4,
+   "type": "part.snapshot",
+   "messageId": "79d36096-9e84-4991-a228-84ef58335d7c",
+   "part": {
+    "id": "content-2",
+    "order": 2,
+    "type": "tool",
+    "name": "skills_op_labor_data_query",
+    "input": "",
+    "summary": "",
+    "status": "pending",
+    "revision": 1
+   }
+  },
+  {
+   "t": 12.7,
+   "type": "part.snapshot",
+   "messageId": "79d36096-9e84-4991-a228-84ef58335d7c",
+   "part": {
+    "id": "content-2",
+    "order": 2,
+    "type": "tool",
+    "name": "skills_op_labor_data_query",
+    "input": "{\n  \"sql\": \"SELECT state_code, state_name, COUNT(*) AS n, AVG(age) AS avg_age\\nFROM rais_jobs\\nWHERE active_dec31 = 1\\nGROUP BY state_code, state_name\\nORDER BY state_code\"\n}",
+    "summary": "",
+    "status": "pending",
+    "revision": 5
+   }
+  },
+  {
+   "t": 12.7,
+   "type": "message.usage",
+   "messageId": "79d36096-9e84-4991-a228-84ef58335d7c",
+   "usage": {
+    "inputTokens": 10237,
+    "outputTokens": 311,
+    "cacheReadTokens": 6182,
+    "cacheWriteTokens": 0,
+    "totalTokens": 10548,
+    "firstTokenMs": 552,
+    "generationMs": 1689
+   }
+  },
+  {
+   "t": 12.7,
+   "type": "part.snapshot",
+   "messageId": "79d36096-9e84-4991-a228-84ef58335d7c",
+   "part": {
+    "id": "content-2",
+    "order": 2,
+    "type": "tool",
+    "name": "skills_op_labor_data_query",
+    "input": "{\n  \"sql\": \"SELECT state_code, state_name, COUNT(*) AS n, AVG(age) AS avg_age\\nFROM rais_jobs\\nWHERE active_dec31 = 1\\nGROUP BY state_code, state_name\\nORDER BY state_code\"\n}",
+    "summary": "",
+    "status": "running",
+    "revision": 6
+   }
+  },
+  {
+   "t": 14.3,
+   "type": "part.snapshot",
+   "messageId": "79d36096-9e84-4991-a228-84ef58335d7c",
+   "part": {
+    "id": "content-2",
+    "order": 2,
+    "type": "tool",
+    "name": "skills_op_labor_data_query",
+    "input": "{\n  \"sql\": \"SELECT state_code, state_name, COUNT(*) AS n, AVG(age) AS avg_age\\nFROM rais_jobs\\nWHERE active_dec31 = 1\\nGROUP BY state_code, state_name\\nORDER BY state_code\"\n}",
+    "summary": "{\"error\": \"ValueError\", \"message\": \"Binder Error: Referenced column \\\"state_name\\\" not found in FROM clause!\\nCandidate bindings: \\\"state_code\\\", \\\"separation_month\\\", \\\"separation_reason_code\\\", \\\"sex_code\\\", \\\"age_band_code\\\" Columns of rais_jobs: active_dec31, sex_code, race_code, education_code, age, age_band_code, nationality_code, disability_flag, disability_type_code, occupation_code, cnae_class, cnae_subclass, ibge_subsector_code, legal_form_code, establishment_size_code, establishment_type_code, simples_flag, municipality_code, state_code, worker_municipality_code, contract_type_code, hire_type_code, hire_month, separation_month, separation_reason_code, weekly_hours, tenure_months, leave_days, leave_reason_code, avg_monthly_pay, avg_monthly_pay_mw, december_pay, december_pay_mw, avg_pay_band_code, december_pay_band_code, hours_band_code, tenure_band_code, intermittent_flag, part_time_flag, worker_category_code.\"}\r\n",
+    "status": "failed",
+    "revision": 7
+   }
+  },
+  {
+   "t": 15.1,
+   "type": "message.created",
+   "messageId": "b5203e94-5a0d-4091-9600-a6b1dee76355"
+  },
+  {
+   "t": 15.1,
+   "type": "part.snapshot",
+   "messageId": "b5203e94-5a0d-4091-9600-a6b1dee76355",
+   "part": {
+    "id": "content-0",
+    "order": 0,
+    "type": "reasoning",
+    "text": "",
+    "status": "running",
+    "revision": 1
+   }
+  },
+  {
+   "t": 15.2,
+   "type": "part.snapshot",
+   "messageId": "b5203e94-5a0d-4091-9600-a6b1dee76355",
+   "part": {
+    "id": "content-0",
+    "order": 0,
+    "type": "reasoning",
+    "text": "The SQL doesn't include state_name. I'll just group by state_code. Let me run a query without state_name.",
+    "status": "completed",
+    "revision": 4
+   }
+  },
+  {
+   "t": 15.2,
+   "type": "part.snapshot",
+   "messageId": "b5203e94-5a0d-4091-9600-a6b1dee76355",
+   "part": {
+    "id": "content-1",
+    "order": 1,
+    "type": "text",
+    "text": "",
+    "status": "running",
+    "revision": 1
+   }
+  },
+  {
+   "t": 15.4,
+   "type": "part.snapshot",
+   "messageId": "b5203e94-5a0d-4091-9600-a6b1dee76355",
+   "part": {
+    "id": "content-1",
+    "order": 1,
+    "type": "text",
+    "text": "The query needs `state_name` which isn't available. I'll group by `state_code` only.",
+    "status": "completed",
+    "revision": 3
+   }
+  },
+  {
+   "t": 15.4,
+   "type": "part.snapshot",
+   "messageId": "b5203e94-5a0d-4091-9600-a6b1dee76355",
+   "part": {
+    "id": "content-2",
+    "order": 2,
+    "type": "tool",
+    "name": "skills_op_labor_data_query",
+    "input": "",
+    "summary": "",
+    "status": "pending",
+    "revision": 1
+   }
+  },
+  {
+   "t": 15.7,
+   "type": "part.snapshot",
+   "messageId": "b5203e94-5a0d-4091-9600-a6b1dee76355",
+   "part": {
+    "id": "content-2",
+    "order": 2,
+    "type": "tool",
+    "name": "skills_op_labor_data_query",
+    "input": "{\n  \"sql\": \"SELECT state_code, COUNT(*) AS n, AVG(age) AS avg_age\\nFROM rais_jobs\\nWHERE active_dec31 = 1\\nGROUP BY state_code\\nORDER BY state_code\"\n}",
+    "summary": "",
+    "status": "pending",
+    "revision": 5
+   }
+  },
+  {
+   "t": 15.7,
+   "type": "message.usage",
+   "messageId": "b5203e94-5a0d-4091-9600-a6b1dee76355",
+   "usage": {
+    "inputTokens": 10822,
+    "outputTokens": 106,
+    "cacheReadTokens": 6182,
+    "cacheWriteTokens": 0,
+    "totalTokens": 10928,
+    "firstTokenMs": 784,
+    "generationMs": 583
+   }
+  },
+  {
+   "t": 15.7,
+   "type": "part.snapshot",
+   "messageId": "b5203e94-5a0d-4091-9600-a6b1dee76355",
+   "part": {
+    "id": "content-2",
+    "order": 2,
+    "type": "tool",
+    "name": "skills_op_labor_data_query",
+    "input": "{\n  \"sql\": \"SELECT state_code, COUNT(*) AS n, AVG(age) AS avg_age\\nFROM rais_jobs\\nWHERE active_dec31 = 1\\nGROUP BY state_code\\nORDER BY state_code\"\n}",
+    "summary": "",
+    "status": "running",
+    "revision": 6
+   }
+  },
+  {
+   "t": 17.7,
+   "type": "part.snapshot",
+   "messageId": "b5203e94-5a0d-4091-9600-a6b1dee76355",
+   "part": {
+    "id": "content-2",
+    "order": 2,
+    "type": "tool",
+    "name": "skills_op_labor_data_query",
+    "input": "{\n  \"sql\": \"SELECT state_code, COUNT(*) AS n, AVG(age) AS avg_age\\nFROM rais_jobs\\nWHERE active_dec31 = 1\\nGROUP BY state_code\\nORDER BY state_code\"\n}",
+    "summary": "{\"columns\":[\"state_code\",\"n\",\"avg_age\"],\"row_count\":28,\"elapsed_seconds\":0.51,\"engine\":\"duckdb-sql\",\"sql\":\"SELECT state_code, COUNT(*) AS n, AVG(age) AS avg_age\\nFROM rais_jobs\\nWHERE active_dec31 = 1\\nGROUP BY state_code\\nORDER BY state_code\",\"table_markdown\":\"| state_code | state | n | avg_age |\\n|---|---|---:|---:|\\n| 11 | RO Rondonia | 439,656 | 38.41 |\\n| 12 | AC Acre | 195,310 | 39.17 |\\n| 13 | AM Amazonas | 896,575 | 39.09 |\\n| 14 | RR Roraima | 159,937 | 39.42 |\\n| 15 | PA Para | 1,591,074 | 39.19 |\\n| 16 | AP Amapa | 186,449 | 40.82 |\\n| 17 | TO Tocantins | 442,020 | 38.71 |\\n| 21 | MA Maranhao | 1,073,852 | 40.05 |\\n| 22 | PI Piaui | 643,554 | 40.27 |\\n| 23 | CE Ceara | 2,068,766 | 39.25 |\\n| 24 | RN Rio Grande do Norte | 751,897 | 39.88 |\\n| 25 | PB Paraiba | 914,955 | 39.98 |\\n| 26 | PE Pernambuco | 2,097,987 | 39.86 |\\n| 27 | AL Alagoas | 718,513 | 39.85 |\\n| 28 | SE Sergipe | 510,658 | 39.62 |\\n| 29 | BA Bahia | 3,042,584 | 39.89 |\\n| 31 | MG Minas Gerais | 6,325,291 | 39.51 |\\n| 32 | ES Espirito Santo | 1,139,024 | 39.12 |\\n| 33 | RJ Rio de Janeiro | 4,935,004 | 40.96 |\\n| 35 | SP Sao Paulo | 16,365,074 | 39.33 |\\n| 41 | PR Parana | 3,846,728 | 38.72 |\\n| 42 | SC Santa Catarina | 2,949,150 | 37.73 |\\n| 43 | RS Rio Grande do Sul | 3,366,474 | 39.31 |\\n| 50 | MS Mato Grosso do Sul | 861,336 | 39.06 |\\n| 51 | MT Mato Grosso | 1,271,871 | 38.24 |\\n| 52 | GO Goias | 2,019,732 | 38.51 |\\n| 53 | DF Distrito Federal | 1,875,233 | 38.32 |\\n| 99 | unknown | 3,066 | 38.66 |\",\"totals\":{\"n\":\"60,691,770\"},\"answer_format\":\"Write at most 3 sentences (how you got it, then the answer), then this table, then stop. Use only numbers shown here.\"}",
+    "status": "completed",
+    "revision": 7
+   }
+  },
+  {
+   "t": 18.6,
+   "type": "message.created",
+   "messageId": "4768bd19-1b7b-413b-bfac-cb882341a7a6"
+  },
+  {
+   "t": 18.6,
+   "type": "part.snapshot",
+   "messageId": "4768bd19-1b7b-413b-bfac-cb882341a7a6",
+   "part": {
+    "id": "content-0",
+    "order": 0,
+    "type": "reasoning",
+    "text": "",
+    "status": "running",
+    "revision": 1
+   }
+  },
+  {
+   "t": 19.3,
+   "type": "part.snapshot",
+   "messageId": "4768bd19-1b7b-413b-bfac-cb882341a7a6",
+   "part": {
+    "id": "content-0",
+    "order": 0,
+    "type": "reasoning",
+    "text": "The result gives average age by state. Note that \"99 | unknown\" row is an edge case. The question asks \"average age of workers in active job records, by state\". I should present all rows. Let me verify the Python cross-check to confirm.\n\nActually, the query already returned. Let me do the Python check per the skill instructions (step 4). But the tabulate tool may be heavier. The skill says confirm with tabulate. Let me do a tabulate to be safe.\n\nActually, the task is fairly straightforward. But the skill mandates Python cross-check. Let me run it.",
+    "status": "completed",
+    "revision": 8
+   }
+  },
+  {
+   "t": 19.3,
+   "type": "part.snapshot",
+   "messageId": "4768bd19-1b7b-413b-bfac-cb882341a7a6",
+   "part": {
+    "id": "content-1",
+    "order": 1,
+    "type": "text",
+    "text": "",
+    "status": "running",
+    "revision": 1
+   }
+  },
+  {
+   "t": 19.4,
+   "type": "part.snapshot",
+   "messageId": "4768bd19-1b7b-413b-bfac-cb882341a7a6",
+   "part": {
+    "id": "content-1",
+    "order": 1,
+    "type": "text",
+    "text": "Let me run the Python cross-check to verify the numbers.",
+    "status": "completed",
+    "revision": 3
+   }
+  },
+  {
+   "t": 19.4,
+   "type": "part.snapshot",
+   "messageId": "4768bd19-1b7b-413b-bfac-cb882341a7a6",
+   "part": {
+    "id": "content-2",
+    "order": 2,
+    "type": "tool",
+    "name": "skills_op_labor_data_tabulate",
+    "input": "",
+    "summary": "",
+    "status": "pending",
+    "revision": 1
+   }
+  },
+  {
+   "t": 19.7,
+   "type": "part.snapshot",
+   "messageId": "4768bd19-1b7b-413b-bfac-cb882341a7a6",
+   "part": {
+    "id": "content-2",
+    "order": 2,
+    "type": "tool",
+    "name": "skills_op_labor_data_tabulate",
+    "input": "{\n  \"table\": \"rais_jobs\",\n  \"measure\": \"avg\",\n  \"column\": \"age\",\n  \"group_by\": [\n    \"state_code\"\n  ],\n  \"where\": [\n    \"active_dec31 = 1\"\n  ]\n}",
+    "summary": "",
+    "status": "pending",
+    "revision": 4
+   }
+  },
+  {
+   "t": 19.7,
+   "type": "message.usage",
+   "messageId": "4768bd19-1b7b-413b-bfac-cb882341a7a6",
+   "usage": {
+    "inputTokens": 11678,
+    "outputTokens": 197,
+    "cacheReadTokens": 6182,
+    "cacheWriteTokens": 0,
+    "totalTokens": 11875,
+    "firstTokenMs": 937,
+    "generationMs": 1064
+   }
+  },
+  {
+   "t": 19.7,
+   "type": "part.snapshot",
+   "messageId": "4768bd19-1b7b-413b-bfac-cb882341a7a6",
+   "part": {
+    "id": "content-2",
+    "order": 2,
+    "type": "tool",
+    "name": "skills_op_labor_data_tabulate",
+    "input": "{\n  \"table\": \"rais_jobs\",\n  \"measure\": \"avg\",\n  \"column\": \"age\",\n  \"group_by\": [\n    \"state_code\"\n  ],\n  \"where\": [\n    \"active_dec31 = 1\"\n  ]\n}",
+    "summary": "",
+    "status": "running",
+    "revision": 5
+   }
+  },
+  {
+   "t": 21.9,
+   "type": "part.snapshot",
+   "messageId": "4768bd19-1b7b-413b-bfac-cb882341a7a6",
+   "part": {
+    "id": "content-2",
+    "order": 2,
+    "type": "tool",
+    "name": "skills_op_labor_data_tabulate",
+    "input": "{\n  \"table\": \"rais_jobs\",\n  \"measure\": \"avg\",\n  \"column\": \"age\",\n  \"group_by\": [\n    \"state_code\"\n  ],\n  \"where\": [\n    \"active_dec31 = 1\"\n  ]\n}",
+    "summary": "{\"columns\":[\"state_code\",\"avg_age\",\"rows_used\"],\"row_count\":28,\"elapsed_seconds\":0.67,\"engine\":\"python-duckdb-relation\",\"table\":\"rais_jobs\",\"where\":[\"active_dec31 = 1\"],\"groups_total\":28,\"table_markdown\":\"| state_code | state | avg_age | rows_used |\\n|---|---|---:|---:|\\n| 33 | RJ Rio de Janeiro | 40.96 | 4,935,004 |\\n| 16 | AP Amapa | 40.82 | 186,449 |\\n| 22 | PI Piaui | 40.27 | 643,554 |\\n| 21 | MA Maranhao | 40.05 | 1,073,852 |\\n| 25 | PB Paraiba | 39.98 | 914,955 |\\n| 29 | BA Bahia | 39.89 | 3,042,584 |\\n| 24 | RN Rio Grande do Norte | 39.88 | 751,897 |\\n| 26 | PE Pernambuco | 39.86 | 2,097,987 |\\n| 27 | AL Alagoas | 39.85 | 718,513 |\\n| 28 | SE Sergipe | 39.62 | 510,658 |\\n| 31 | MG Minas Gerais | 39.51 | 6,325,291 |\\n| 14 | RR Roraima | 39.42 | 159,937 |\\n| 35 | SP Sao Paulo | 39.33 | 16,365,074 |\\n| 43 | RS Rio Grande do Sul | 39.31 | 3,366,474 |\\n| 23 | CE Ceara | 39.25 | 2,068,766 |\\n| 15 | PA Para | 39.19 | 1,591,074 |\\n| 12 | AC Acre | 39.17 | 195,310 |\\n| 32 | ES Espirito Santo | 39.12 | 1,139,024 |\\n| 13 | AM Amazonas | 39.09 | 896,575 |\\n| 50 | MS Mato Grosso do Sul | 39.06 | 861,336 |\\n| 41 | PR Parana | 38.72 | 3,846,728 |\\n| 17 | TO Tocantins | 38.71 | 442,020 |\\n| 99 | unknown | 38.66 | 3,066 |\\n| 52 | GO Goias | 38.51 | 2,019,732 |\\n| 11 | RO Rondonia | 38.41 | 439,656 |\\n| 53 | DF Distrito Federal | 38.32 | 1,875,233 |\\n| 51 | MT Mato Grosso | 38.24 | 1,271,871 |\\n| 42 | SC Santa Catarina | 37.73 | 2,949,150 |\",\"totals\":{\"rows_used\":\"60,691,770\"},\"answer_format\":\"Write at most 3 sentences (how you got it, then the answer), then this table, then stop. Use only numbers shown here.\"}",
+    "status": "completed",
+    "revision": 6
+   }
+  },
+  {
+   "t": 23,
+   "type": "message.created",
+   "messageId": "6768781b-0740-4fdd-a38e-43f3a283dc3c"
+  },
+  {
+   "t": 23,
+   "type": "part.snapshot",
+   "messageId": "6768781b-0740-4fdd-a38e-43f3a283dc3c",
+   "part": {
+    "id": "content-0",
+    "order": 0,
+    "type": "reasoning",
+    "text": "",
+    "status": "running",
+    "revision": 1
+   }
+  },
+  {
+   "t": 23.5,
+   "type": "part.snapshot",
+   "messageId": "6768781b-0740-4fdd-a38e-43f3a283dc3c",
+   "part": {
+    "id": "content-0",
+    "order": 0,
+    "type": "reasoning",
+    "text": "Both queries agree. The Python check confirms the SQL result exactly. Now I'll write the answer following the format.\n\nThe answer format: two parts - first at most three sentences explaining how I got it, then the answer with key numbers, then the result table copied exactly.\n\nNote the state names are a bit odd (they're not standard, but that's what the data returns). I'll copy exactly.\n\nLet me build the final answer.",
+    "status": "completed",
+    "revision": 7
+   }
+  },
+  {
+   "t": 23.5,
+   "type": "part.snapshot",
+   "messageId": "6768781b-0740-4fdd-a38e-43f3a283dc3c",
+   "part": {
+    "id": "content-1",
+    "order": 1,
+    "type": "text",
+    "text": "",
+    "status": "running",
+    "revision": 1
+   }
+  },
+  {
+   "t": 29.9,
+   "type": "part.snapshot",
+   "messageId": "6768781b-0740-4fdd-a38e-43f3a283dc3c",
+   "part": {
+    "id": "content-1",
+    "order": 1,
+    "type": "text",
+    "text": "The Python check returned the same numbers as the SQL query (60,691,770 active jobs total, same per-state averages).\n\n**Average age of workers in active job records, by state:**\n\nThe calculation: grouped `rais_jobs` (2025, reference year) by `state_code` where `active_dec31 = 1`, then computed the mean of the `age` column per state. The two independent methods agree.\n\n| state_code | state | n | avg_age |\n|---|---|---:|---:|\n| 11 | RO Rondonia | 439,656 | 38.41 |\n| 12 | AC Acre | 195,310 | 39.17 |\n| 13 | AM Amazonas | 896,575 | 39.09 |\n| 14 | RR Roraima | 159,937 | 39.42 |\n| 15 | PA Para | 1,591,074 | 39.19 |\n| 16 | AP Amapa | 186,449 | 40.82 |\n| 17 | TO Tocantins | 442,020 | 38.71 |\n| 21 | MA Maranhao | 1,073,852 | 40.05 |\n| 22 | PI Piaui | 643,554 | 40.27 |\n| 23 | CE Ceara | 2,068,766 | 39.25 |\n| 24 | RN Rio Grande do Norte | 751,897 | 39.88 |\n| 25 | PB Paraiba | 914,955 | 39.98 |\n| 26 | PE Pernambuco | 2,097,987 | 39.86 |\n| 27 | AL Alagoas | 718,513 | 39.85 |\n| 28 | SE Sergipe | 510,658 | 39.62 |\n| 29 | BA Bahia | 3,042,584 | 39.89 |\n| 31 | MG Minas Gerais | 6,325,291 | 39.51 |\n| 32 | ES Espirito Santo | 1,139,024 | 39.12 |\n| 33 | RJ Rio de Janeiro | 4,935,004 | 40.96 |\n| 35 | SP Sao Paulo | 16,365,074 | 39.33 |\n| 41 | PR Parana | 3,846,728 | 38.72 |\n| 42 | SC Santa Catarina | 2,949,150 | 37.73 |\n| 43 | RS Rio Grande do Sul | 3,366,474 | 39.31 |\n| 50 | MS Mato Grosso do Sul | 861,336 | 39.06 |\n| 51 | MT Mato Grosso | 1,271,871 | 38.24 |\n| 52 | GO Goias | 2,019,732 | 38.51 |\n| 53 | DF Distrito Federal | 1,875,233 | 38.32 |\n| 11 | RO Rondonia | 439,656 | 38.41 |\n| 51 | MT Mato Grosso | 1,271,871 | 38.24 |\n| 53 | DF Distrito Federal | 1,875,233 | 38.32 |\n| 42 | SC Santa Catarina | 2,949,150 | 37.73 |\n| 99 | unknown | 3,066 | 38.66 |\n\nThe spread ranges from 37.73 (SC Santa Catarina) to 40.96 (RJ Rio de Janeiro); the lowest state is SC Santa Catarina, and the highest is RJ Rio de Janeiro. 60,691,770 active job records total across all states.\n\nSource: `rais_jobs`, 2025 reference year, `active_dec31 = 1`.\n\n| state_code | state | n | avg_age |\n|---|---|---:|---:|",
+    "status": "completed",
+    "revision": 52
+   }
+  },
+  {
+   "t": 29.9,
+   "type": "message.usage",
+   "messageId": "6768781b-0740-4fdd-a38e-43f3a283dc3c",
+   "usage": {
+    "inputTokens": 12770,
+    "outputTokens": 1245,
+    "cacheReadTokens": 6182,
+    "cacheWriteTokens": 0,
+    "totalTokens": 14015,
+    "firstTokenMs": 1093,
+    "generationMs": 6894
+   }
+  },
+  {
+   "t": 29.9,
+   "type": "run.finished",
+   "runId": "4ded8e44-0163-474a-96cf-03fde1962f7d"
+  }
+ ]
+}

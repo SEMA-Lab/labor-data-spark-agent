@@ -1,0 +1,166 @@
+[
+ {
+  "id": "P01",
+  "question": "How many job records were active on December 31, by state of the establishment?"
+ },
+ {
+  "id": "P02",
+  "question": "How many active job records are there by sex?"
+ },
+ {
+  "id": "P03",
+  "question": "What is the average nominal yearly-mean pay of active job records, by sex?"
+ },
+ {
+  "id": "P04",
+  "question": "How many active job records are there by race or color?"
+ },
+ {
+  "id": "P05",
+  "question": "How many active job records are there by education level?"
+ },
+ {
+  "id": "P06",
+  "question": "What is the average nominal pay of active job records, by education level?"
+ },
+ {
+  "id": "P07",
+  "question": "How many active job records are there by age band?"
+ },
+ {
+  "id": "P08",
+  "question": "What is the average age of workers in active job records, by state?"
+ },
+ {
+  "id": "P09",
+  "question": "How many active job records are there by establishment size class?"
+ },
+ {
+  "id": "P10",
+  "question": "How many active job records and what average nominal pay are there by IBGE subsector?"
+ },
+ {
+  "id": "P11",
+  "question": "How many job records ended during the year, by reason for separation?"
+ },
+ {
+  "id": "P12",
+  "question": "How many job records started in each month of the year?"
+ },
+ {
+  "id": "P13",
+  "question": "What share of active job records is held by women, by state?"
+ },
+ {
+  "id": "P14",
+  "question": "Which ten occupations (CBO 2002) have the most active job records?"
+ },
+ {
+  "id": "P15",
+  "question": "What is the average number of contracted weekly hours of active job records, by type of employment bond?"
+ },
+ {
+  "id": "P16",
+  "question": "How many active job records belong to workers with disabilities, by type of disability?"
+ },
+ {
+  "id": "P17",
+  "question": "How many active job records are intermittent work and part-time work?"
+ },
+ {
+  "id": "P18",
+  "question": "In the state of São Paulo, what is the median nominal December pay of active job records, by sex?"
+ },
+ {
+  "id": "P19",
+  "question": "For each education level, what is the ratio of women's to men's average pay among active job records?"
+ },
+ {
+  "id": "P20",
+  "question": "Which ten municipalities have the most active job records?"
+ },
+ {
+  "id": "P21",
+  "question": "How many job records had leave during the year, and how many leave days do they add up to, by sex?"
+ },
+ {
+  "id": "P26",
+  "question": "How many establishments are there in the RAIS register, by state?"
+ },
+ {
+  "id": "P27",
+  "question": "How many establishments are there by size class (active job records on December 31)?"
+ },
+ {
+  "id": "P28",
+  "question": "How many active job records do establishments report, summed by state?"
+ },
+ {
+  "id": "P29",
+  "question": "How many establishments filed a negative RAIS (no employees), and what share is that, by state?"
+ },
+ {
+  "id": "P30",
+  "question": "What share of establishments is in the SIMPLES tax regime, by IBGE subsector?"
+ },
+ {
+  "id": "P31",
+  "question": "Which ten legal forms have the most establishments?"
+ },
+ {
+  "id": "P32",
+  "question": "Among establishments with at least one active job record, what is the average number of active job records per establishment, by IBGE subsector?"
+ },
+ {
+  "id": "P34",
+  "question": "How many hires and separations were there in the month, and what was the net balance, by state?"
+ },
+ {
+  "id": "P35",
+  "question": "How many hires and separations were there in the month, and what was the net balance, by CNAE section?"
+ },
+ {
+  "id": "P36",
+  "question": "What was the average hiring wage in the month, by sex?"
+ },
+ {
+  "id": "P37",
+  "question": "How many job movements were there in the month, by type of movement?"
+ },
+ {
+  "id": "P38",
+  "question": "What was the net job balance in the month, by education level?"
+ },
+ {
+  "id": "P39",
+  "question": "What was the net job balance in the month, by age band?"
+ },
+ {
+  "id": "P40",
+  "question": "What was the average hiring wage in the month, by CNAE section?"
+ },
+ {
+  "id": "P41",
+  "question": "Which ten municipalities had the largest net job balance in the month?"
+ },
+ {
+  "id": "P42",
+  "question": "Which ten occupations (CBO 2002) had the most hires in the month, and what was the average hiring wage of each?"
+ },
+ {
+  "id": "P43",
+  "question": "What share of the month's separations were resignations, by CNAE section?"
+ },
+ {
+  "id": "P44",
+  "question": "What was the median hiring wage in the month, by education level?"
+ },
+ {
+  "id": "P45",
+  "question": "Which reference periods do this month's late-filed movements refer to? How many hires and separations in each year?"
+ },
+ {
+  "id": "P46",
+  "question": "How many movements were deleted this month, by year of the movement's reference period?"
+ }
+]

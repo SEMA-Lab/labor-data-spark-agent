@@ -1,0 +1,10 @@
+# downloaded or extracted locally, never committed (the built tables in dataset/ are tracked with Git LFS)
+provenance/raw/
+provenance/extracted/
+*.7z
+*.COMT
+*.gguf
+skill/labor-data/data_dir.txt
+__pycache__/
+node_modules/
+out/
