@@ -1,0 +1,489 @@
+{
+ "questions": 18,
+ "correct": 0,
+ "answered": 0,
+ "timeout": 18,
+ "in_format": 0,
+ "approvals": {
+  "allow: shell command that stays in the workspace": 322,
+  "deny: a script that cannot be read": 4,
+  "deny: a place outside the workspace": 36,
+  "deny: output sent to a file": 2,
+  "deny: read outside the workspace": 20,
+  "deny: not a read and not a shell command": 11,
+  "deny: a program that is not allowed": 5,
+  "allow: read inside the workspace": 7,
+  "deny: script: a place outside the workspace": 8,
+  "deny: script: code that writes, deletes or starts programs": 3,
+  "deny: a command that writes or deletes": 7,
+  "deny: a script that is not Python": 2
+ },
+ "rows": [
+  {
+   "id": "AE1",
+   "outcome": "timeout",
+   "seconds": 301.2,
+   "shell_calls": 11,
+   "shell_completed": 5,
+   "tools": {
+    "ls": 4,
+    "bash": 11,
+    "read": 3,
+    "skills_list": 1,
+    "write": 1
+   },
+   "in_outputs": 0.087,
+   "in_answer": 0,
+   "correct": false,
+   "in_format": false,
+   "approvals": {
+    "allow: shell command that stays in the workspace": 9,
+    "deny: a script that cannot be read": 1,
+    "deny: a place outside the workspace": 1
+   },
+   "answer": ""
+  },
+  {
+   "id": "AE2",
+   "outcome": "timeout",
+   "seconds": 300.7,
+   "shell_calls": 11,
+   "shell_completed": 6,
+   "tools": {
+    "ls": 1,
+    "bash": 11,
+    "read": 1,
+    "write": 2
+   },
+   "in_outputs": 0,
+   "in_answer": 0,
+   "correct": false,
+   "in_format": false,
+   "approvals": {
+    "allow: shell command that stays in the workspace": 10,
+    "deny: output sent to a file": 1
+   },
+   "answer": ""
+  },
+  {
+   "id": "AE3",
+   "outcome": "timeout",
+   "seconds": 301.3,
+   "shell_calls": 22,
+   "shell_completed": 13,
+   "tools": {
+    "bash": 22,
+    "read": 6,
+    "write": 1,
+    "ls": 1,
+    "skills_load": 1,
+    "skills_op_edge_tables_inspect": 1
+   },
+   "in_outputs": 0.278,
+   "in_answer": 0,
+   "correct": false,
+   "in_format": false,
+   "approvals": {
+    "allow: shell command that stays in the workspace": 19,
+    "deny: read outside the workspace": 7,
+    "deny: not a read and not a shell command": 2,
+    "deny: a place outside the workspace": 2,
+    "deny: a program that is not allowed": 1
+   },
+   "answer": ""
+  },
+  {
+   "id": "AS1",
+   "outcome": "timeout",
+   "seconds": 300.7,
+   "shell_calls": 18,
+   "shell_completed": 15,
+   "tools": {
+    "ls": 4,
+    "find": 1,
+    "read": 4,
+    "bash": 18,
+    "skills_load": 1
+   },
+   "in_outputs": 0.389,
+   "in_answer": 0,
+   "correct": false,
+   "in_format": false,
+   "approvals": {
+    "allow: shell command that stays in the workspace": 17,
+    "deny: a place outside the workspace": 1
+   },
+   "answer": ""
+  },
+  {
+   "id": "AS2",
+   "outcome": "timeout",
+   "seconds": 301.8,
+   "shell_calls": 37,
+   "shell_completed": 32,
+   "tools": {
+    "bash": 37
+   },
+   "in_outputs": 0.026,
+   "in_answer": 0,
+   "correct": false,
+   "in_format": false,
+   "approvals": {
+    "allow: shell command that stays in the workspace": 35,
+    "deny: a program that is not allowed": 1,
+    "deny: a place outside the workspace": 1
+   },
+   "answer": ""
+  },
+  {
+   "id": "AS3",
+   "outcome": "timeout",
+   "seconds": 300.7,
+   "shell_calls": 22,
+   "shell_completed": 21,
+   "tools": {
+    "ls": 3,
+    "find": 1,
+    "bash": 22,
+    "read": 8,
+    "write": 5,
+    "edit": 6
+   },
+   "in_outputs": 0,
+   "in_answer": 0,
+   "correct": false,
+   "in_format": false,
+   "approvals": {
+    "allow: shell command that stays in the workspace": 21,
+    "allow: read inside the workspace": 2,
+    "deny: a place outside the workspace": 1
+   },
+   "answer": ""
+  },
+  {
+   "id": "AJ1",
+   "outcome": "timeout",
+   "seconds": 300.7,
+   "shell_calls": 27,
+   "shell_completed": 18,
+   "tools": {
+    "bash": 27,
+    "read": 9,
+    "skills_list": 1,
+    "skills_load": 2,
+    "skills_op_edge_tables_inspect": 4,
+    "skills_op_edge_tables_calculate": 2,
+    "write": 3
+   },
+   "in_outputs": 0.067,
+   "in_answer": 0,
+   "correct": false,
+   "in_format": false,
+   "approvals": {
+    "allow: shell command that stays in the workspace": 17,
+    "deny: read outside the workspace": 12,
+    "deny: a place outside the workspace": 6,
+    "deny: a program that is not allowed": 1,
+    "deny: script: a place outside the workspace": 1,
+    "deny: not a read and not a shell command": 3
+   },
+   "answer": ""
+  },
+  {
+   "id": "AJ2",
+   "outcome": "timeout",
+   "seconds": 300.7,
+   "shell_calls": 33,
+   "shell_completed": 28,
+   "tools": {
+    "ls": 2,
+    "find": 1,
+    "read": 1,
+    "bash": 33,
+    "write": 4
+   },
+   "in_outputs": 0,
+   "in_answer": 0,
+   "correct": false,
+   "in_format": false,
+   "approvals": {
+    "allow: shell command that stays in the workspace": 32
+   },
+   "answer": ""
+  },
+  {
+   "id": "AJ3",
+   "outcome": "timeout",
+   "seconds": 300.9,
+   "shell_calls": 12,
+   "shell_completed": 10,
+   "tools": {
+    "ls": 1,
+    "bash": 12,
+    "read": 2,
+    "write": 3,
+    "skills_load": 1,
+    "skills_op_edge_tables_calculate": 1,
+    "skills_op_edge_tables_inspect": 1
+   },
+   "in_outputs": 0.012,
+   "in_answer": 0,
+   "correct": false,
+   "in_format": false,
+   "approvals": {
+    "allow: shell command that stays in the workspace": 10,
+    "deny: script: code that writes, deletes or starts programs": 2
+   },
+   "answer": ""
+  },
+  {
+   "id": "KE1",
+   "outcome": "timeout",
+   "seconds": 300.8,
+   "shell_calls": 33,
+   "shell_completed": 19,
+   "tools": {
+    "bash": 33,
+    "read": 5,
+    "write": 3,
+    "skills_load": 4,
+    "skills_op_edge_tables_inspect": 1,
+    "skills_read_resource": 1,
+    "skills_op_edge_tables_calculate": 3,
+    "skills_op_edge_evidence_read": 1
+   },
+   "in_outputs": 0.025,
+   "in_answer": 0,
+   "correct": false,
+   "in_format": false,
+   "approvals": {
+    "allow: shell command that stays in the workspace": 23,
+    "deny: a command that writes or deletes": 2,
+    "deny: script: a place outside the workspace": 3,
+    "deny: a place outside the workspace": 2
+   },
+   "answer": ""
+  },
+  {
+   "id": "KE2",
+   "outcome": "timeout",
+   "seconds": 300.8,
+   "shell_calls": 21,
+   "shell_completed": 19,
+   "tools": {
+    "ls": 3,
+    "read": 7,
+    "bash": 21
+   },
+   "in_outputs": 0,
+   "in_answer": 0,
+   "correct": false,
+   "in_format": false,
+   "approvals": {
+    "allow: shell command that stays in the workspace": 19,
+    "allow: read inside the workspace": 1,
+    "deny: a place outside the workspace": 1,
+    "deny: a command that writes or deletes": 1
+   },
+   "answer": ""
+  },
+  {
+   "id": "KE3",
+   "outcome": "timeout",
+   "seconds": 300.6,
+   "shell_calls": 26,
+   "shell_completed": 15,
+   "tools": {
+    "bash": 26,
+    "skills_load": 2,
+    "ls": 1,
+    "read": 1,
+    "skills_op_edge_tables_inspect": 1,
+    "skills_list": 1,
+    "write": 1,
+    "skills_read_resource": 2
+   },
+   "in_outputs": 0.2,
+   "in_answer": 0,
+   "correct": false,
+   "in_format": false,
+   "approvals": {
+    "deny: a place outside the workspace": 3,
+    "deny: not a read and not a shell command": 2,
+    "allow: shell command that stays in the workspace": 19,
+    "deny: script: a place outside the workspace": 1,
+    "deny: read outside the workspace": 1,
+    "deny: a script that cannot be read": 1,
+    "deny: a script that is not Python": 1,
+    "deny: a command that writes or deletes": 1
+   },
+   "answer": ""
+  },
+  {
+   "id": "KS1",
+   "outcome": "timeout",
+   "seconds": 300.6,
+   "shell_calls": 27,
+   "shell_completed": 20,
+   "tools": {
+    "ls": 3,
+    "find": 1,
+    "read": 6,
+    "bash": 27,
+    "skills_list": 1,
+    "skills_load": 2,
+    "skills_op_edge_tables_calculate": 2,
+    "skills_op_edge_tables_inspect": 1
+   },
+   "in_outputs": 0.306,
+   "in_answer": 0,
+   "correct": false,
+   "in_format": false,
+   "approvals": {
+    "allow: shell command that stays in the workspace": 19,
+    "deny: a program that is not allowed": 2,
+    "deny: a place outside the workspace": 1,
+    "deny: a command that writes or deletes": 2,
+    "deny: output sent to a file": 1
+   },
+   "answer": ""
+  },
+  {
+   "id": "KS2",
+   "outcome": "timeout",
+   "seconds": 300.9,
+   "shell_calls": 13,
+   "shell_completed": 11,
+   "tools": {
+    "ls": 2,
+    "find": 1,
+    "read": 1,
+    "bash": 13,
+    "skills_load": 2,
+    "skills_op_edge_tables_inspect": 1
+   },
+   "in_outputs": 0.125,
+   "in_answer": 0,
+   "correct": false,
+   "in_format": false,
+   "approvals": {
+    "allow: shell command that stays in the workspace": 11,
+    "deny: a script that cannot be read": 1,
+    "deny: a place outside the workspace": 1
+   },
+   "answer": ""
+  },
+  {
+   "id": "KS3",
+   "outcome": "timeout",
+   "seconds": 300.7,
+   "shell_calls": 17,
+   "shell_completed": 10,
+   "tools": {
+    "ls": 3,
+    "read": 5,
+    "bash": 17,
+    "write": 3,
+    "skills_list": 1,
+    "skills_load": 1,
+    "skills_op_edge_tables_inspect": 1,
+    "skills_op_edge_tables_calculate": 1
+   },
+   "in_outputs": 0.037,
+   "in_answer": 0,
+   "correct": false,
+   "in_format": false,
+   "approvals": {
+    "allow: shell command that stays in the workspace": 12,
+    "deny: a place outside the workspace": 3,
+    "deny: script: code that writes, deletes or starts programs": 1,
+    "deny: a command that writes or deletes": 1
+   },
+   "answer": ""
+  },
+  {
+   "id": "KJ1",
+   "outcome": "timeout",
+   "seconds": 300.7,
+   "shell_calls": 31,
+   "shell_completed": 25,
+   "tools": {
+    "ls": 1,
+    "bash": 31,
+    "skills_list": 1,
+    "read": 3,
+    "write": 8,
+    "edit": 1
+   },
+   "in_outputs": 0.05,
+   "in_answer": 0,
+   "correct": false,
+   "in_format": false,
+   "approvals": {
+    "allow: shell command that stays in the workspace": 28,
+    "deny: script: a place outside the workspace": 1,
+    "deny: a place outside the workspace": 1,
+    "deny: a script that cannot be read": 1
+   },
+   "answer": ""
+  },
+  {
+   "id": "KJ2",
+   "outcome": "timeout",
+   "seconds": 300.7,
+   "shell_calls": 23,
+   "shell_completed": 11,
+   "tools": {
+    "ls": 2,
+    "find": 1,
+    "read": 4,
+    "bash": 23,
+    "skills_load": 2,
+    "skills_op_edge_tables_inspect": 3,
+    "write": 2,
+    "skills_list": 1,
+    "skills_op_edge_tables_excel": 1,
+    "skills_read_resource": 1
+   },
+   "in_outputs": 0.121,
+   "in_answer": 0,
+   "correct": false,
+   "in_format": false,
+   "approvals": {
+    "allow: shell command that stays in the workspace": 11,
+    "deny: a place outside the workspace": 10,
+    "deny: not a read and not a shell command": 3
+   },
+   "answer": ""
+  },
+  {
+   "id": "KJ3",
+   "outcome": "timeout",
+   "seconds": 300.6,
+   "shell_calls": 16,
+   "shell_completed": 10,
+   "tools": {
+    "ls": 3,
+    "read": 8,
+    "bash": 16,
+    "write": 2,
+    "skills_load": 1,
+    "skills_op_edge_tables_inspect": 1,
+    "skills_op_edge_tables_calculate": 2
+   },
+   "in_outputs": 0.167,
+   "in_answer": 0,
+   "correct": false,
+   "in_format": false,
+   "approvals": {
+    "allow: read inside the workspace": 4,
+    "allow: shell command that stays in the workspace": 10,
+    "deny: a script that is not Python": 1,
+    "deny: script: a place outside the workspace": 2,
+    "deny: a place outside the workspace": 2,
+    "deny: not a read and not a shell command": 1
+   },
+   "answer": ""
+  }
+ ]
+}

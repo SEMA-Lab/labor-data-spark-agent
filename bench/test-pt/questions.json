@@ -1,0 +1,74 @@
+[
+ {
+  "id": "AE1",
+  "question": "Há quanto tempo foram preenchidos os empregos formais de hoje? Considerando apenas os vínculos ativos em 31 de dezembro de 2025, chame de vínculo recente aquele cuja faixa de meses no vínculo é até 2,9 meses (1), 3 a 5,9 meses (2) ou 6 a 11,9 meses (3). Deixe os vínculos com tempo ignorado (0) fora tanto da contagem de vínculos recentes quanto do total. Para cada subsetor econômico que aparece entre os vínculos ativos com tempo não ignorado, mantendo o subsetor registrado como ignorado (98) como linha própria, mostre o subsetor, o número de vínculos ativos com tempo não ignorado, o número de vínculos recentes e a participação dos vínculos recentes. Uma linha por subsetor, ordenada pela participação da maior para a menor; desempate pelo número do subsetor, o menor primeiro."
+ },
+ {
+  "id": "AE2",
+  "question": "Quanto das perdas de emprego de cada UF em outubro de 2026 foram demissões sem justa causa pelo empregador? Considerando apenas as movimentações que são desligamentos em outubro de 2026, e deixando de fora as movimentações com UF desconhecida (99), calcule para cada UF o número de desligamentos, o número de demissões sem justa causa (31) e a participação das demissões. Mostre a sigla da UF, o nome da UF, as duas contagens e a participação. Uma linha por UF que aparece entre esses desligamentos, ordenada pela participação da maior para a menor; desempate pelo identificador de dois dígitos da UF, o menor primeiro."
+ },
+ {
+  "id": "AE3",
+  "question": "Qual é a composição entre vínculos celetistas e estatutários em estabelecimentos de tamanhos diferentes? Considerando apenas os estabelecimentos do registro anual de 2025 que declararam pelo menos um vínculo ativo em 31 de dezembro, e deixando de fora a faixa de tamanho zero empregados (1), agrupe os estabelecimentos por faixa de tamanho. Para cada faixa de tamanho que aparece, mostre a faixa de tamanho, o número de estabelecimentos, o número médio de vínculos celetistas (CLT) por estabelecimento e o número médio de vínculos de servidores (estatutários) por estabelecimento. Uma linha por faixa de tamanho, ordenada pelo número da faixa do menor para o maior."
+ },
+ {
+  "id": "AS1",
+  "question": "Considerando apenas os vínculos que estavam ativos em 31 de dezembro de 2025, agrupe os vínculos por faixa etária. Para cada faixa etária que tem pelo menos um vínculo ativo de trabalhador com deficiência, mostre o número da faixa etária, o número de vínculos ativos, o número de vínculos ativos de trabalhadores com deficiência, a participação das pessoas com deficiência nos vínculos ativos dessa faixa etária, o número de vínculos ativos de pessoas com deficiência que são de tempo parcial e a participação do tempo parcial dentro dos vínculos ativos de pessoas com deficiência dessa faixa etária. Mantenha a faixa etária registrada como ignorada (99) como linha própria, se ela se qualificar. Uma linha por faixa etária qualificada, ordenada pelo número da faixa etária do menor para o maior; desempate pelo número da faixa etária, o menor primeiro."
+ },
+ {
+  "id": "AS2",
+  "question": "Considerando apenas as admissões registradas em outubro de 2026, para cada seção econômica que tem pelo menos uma admissão de aprendiz com salário mensal registrado positivo, mostre a letra da seção, o nome da seção, o número de admissões de aprendizes (contando toda admissão de aprendiz, inclusive as de salário registrado zero) e o salário mensal médio das admissões de aprendizes, deixando as admissões de aprendizes com salário registrado zero fora da média. Mantenha a seção registrada como não identificada (Z) como linha própria, se ela se qualificar. Uma linha por seção qualificada, ordenada pelo número de admissões de aprendizes do maior para o menor; desempate pela letra da seção em ordem alfabética."
+ },
+ {
+  "id": "AS3",
+  "question": "Considerando apenas os estabelecimentos do registro anual de 2025 que têm 100 ou mais vínculos ativos em 31 de dezembro (faixas de tamanho 7 = 100 a 249, 8 = 250 a 499, 9 = 500 a 999 e 10 = 1.000 ou mais), e deixando de fora os estabelecimentos cuja UF não é identificada (99), agrupe pela região da UF. Para cada região que tem pelo menos um desses estabelecimentos, mostre o nome da região, o número de estabelecimentos grandes, o número deles que são optantes do SIMPLES e a participação do SIMPLES (número de optantes do SIMPLES dividido pelo número de estabelecimentos grandes). Uma linha por região, ordenada pela participação do SIMPLES da maior para a menor; desempate pelo nome da região em ordem alfabética."
+ },
+ {
+  "id": "AJ1",
+  "question": "Quais são as dez UFs com a maior remuneração média dos empregos formais? Considerando apenas os vínculos que estavam ativos em 31 de dezembro de 2025, e deixando de fora os vínculos cuja UF do estabelecimento não é identificada (código 99), calcule para cada UF a remuneração nominal média no ano de seus vínculos ativos, deixando os vínculos com remuneração zero fora da média. Classifique as dez UFs com a maior média e mostre a sigla de duas letras da UF, o nome da UF, o número de vínculos ativos com remuneração registrada, a remuneração média e a razão entre a média da UF e a média nacional de todos os vínculos ativos com remuneração registrada (a média nacional calculada sobre o mesmo conjunto, excluindo a UF 99). Ordene pela remuneração média da maior para a menor; desempate pelo código da UF, o menor primeiro. Exatamente dez linhas."
+ },
+ {
+  "id": "AJ2",
+  "question": "Qual região brasileira ganhou mais empregos em outubro de 2026? Considerando todas as admissões e todos os desligamentos registrados nesse mês e deixando de fora as movimentações cuja região não é identificada (código 99), mostre para cada região o nome da região, o número de admissões, o número de desligamentos, o saldo de empregos (admissões menos desligamentos) e o salário mensal médio das admissões, deixando as admissões com salário registrado zero fora dessa média. Uma linha por região, ordenada pelo saldo de empregos do maior para o menor; desempate pelo nome da região, em ordem alfabética."
+ },
+ {
+  "id": "AJ3",
+  "question": "Quais UFs funcionam com mais locais de trabalho, e com os menores? Considerando apenas os estabelecimentos do registro anual de 2025 que declararam pelo menos um vínculo ativo em 31 de dezembro de 2025, e deixando de fora os estabelecimentos cuja UF não é identificada (código 99), para cada UF mostre a sigla de duas letras da UF, o nome da UF, o número desses estabelecimentos, o número total de vínculos ativos que eles declararam e o número desses estabelecimentos por 1.000 vínculos ativos. Uma linha por UF que aparece entre esses estabelecimentos, ordenada pelos estabelecimentos por 1.000 vínculos ativos do maior para o menor; desempate pelo código da UF, o menor primeiro."
+ },
+ {
+  "id": "KE1",
+  "question": "Quão comum é a baixa remuneração em cada UF? Considerando apenas os vínculos ativos em 31 de dezembro de 2025, e usando a faixa de remuneração média no ano em salários mínimos de cada vínculo, chame de baixa remuneração o vínculo cuja faixa é até 0,5 salário mínimo (código 1) ou 0,51 a 1 salário mínimo (código 2). Deixe os vínculos sem remuneração registrada (faixa 99) fora tanto da contagem de baixa remuneração quanto do total. Para cada UF do estabelecimento mostre a sigla de duas letras da UF, o nome da UF, o número de vínculos ativos de baixa remuneração, o número de vínculos ativos com faixa de remuneração de 1 a 12 e a participação da baixa remuneração nesses vínculos. Uma linha por UF, ordenada pela participação da maior para a menor; desempate pelo código da UF, o menor código primeiro."
+ },
+ {
+  "id": "KE2",
+  "question": "Os trabalhadores que entraram receberam salário diferente dos que saíram? Usando todas as admissões e todos os desligamentos registrados em outubro de 2026, calcule para cada seção da CNAE o salário mensal médio das admissões e o salário mensal médio dos desligamentos, deixando as movimentações com salário registrado zero fora de cada média, mais a diferença entre os dois (admissões menos desligamentos). Mantenha a seção registrada como não identificada (Z) como linha própria. Mostre a letra da seção, o nome da seção, o salário médio das admissões, o salário médio dos desligamentos e a diferença. Uma linha por seção, ordenada pela diferença da maior para a menor; desempate pela letra da seção, em ordem alfabética."
+ },
+ {
+  "id": "KE3",
+  "question": "Quais são as dez UFs que concentraram as movimentações excluídas em outubro de 2026? Considerando todas as movimentações excluídas nesse mês, mostre as dez UFs com mais exclusões: a sigla de duas letras da UF, o nome da UF, o número de movimentações excluídas e a participação dessa UF em todas as movimentações excluídas no mês no país. Ordene pelo número de exclusões do maior para o menor; desempate pelo código da UF, o menor código primeiro. Exatamente dez linhas."
+ },
+ {
+  "id": "KS1",
+  "question": "Quão comuns são os contratos de aprendizagem em cada idade? Considerando apenas os vínculos ativos em 31 de dezembro de 2025, agrupe os vínculos pela faixa etária do trabalhador. Para cada faixa etária mostre o número de vínculos ativos, o número deles sob contrato de aprendizagem (tipo de vínculo 55) e a participação dos aprendizes nos vínculos ativos da faixa. Mantenha a faixa etária registrada como ignorada (código 99) como linha própria. Mostre o código da faixa etária, o rótulo da faixa etária, as duas contagens e a participação. Uma linha por faixa etária, ordenada pelo código da faixa etária do menor para o maior."
+ },
+ {
+  "id": "KS2",
+  "question": "Mulheres e homens entram com o mesmo salário dentro de cada grupo de raça ou cor? Considerando apenas as admissões registradas em outubro de 2026, para cada grupo de raça ou cor calcule o salário mensal médio de admissão das mulheres e o salário mensal médio de admissão dos homens, deixando as admissões com salário registrado zero fora das duas médias, mais a razão entre a média das mulheres e a média dos homens. Mantenha os grupos registrados como não informado (código 6) e não identificado (código 9) como linhas próprias. Mostre o código de raça ou cor, o seu rótulo, as duas médias e a razão. Uma linha por grupo, ordenada pelo código de raça ou cor do menor para o maior."
+ },
+ {
+  "id": "KS3",
+  "question": "Quanto do emprego formal de cada UF está em locais de trabalho muito grandes? Somando os vínculos ativos em 31 de dezembro declarados por todos os estabelecimentos do registro anual de 2025, para cada UF mostre o total desses vínculos, o total deles que está em estabelecimentos da maior faixa de tamanho (1.000 ou mais empregados, código de faixa de tamanho 10) e a participação dessa faixa nos vínculos da UF. Mostre a sigla de duas letras da UF, o nome da UF, os dois totais e a participação. Uma linha por UF, ordenada pela participação da maior para a menor; desempate pelo código da UF, o menor código primeiro."
+ },
+ {
+  "id": "KJ1",
+  "question": "Quais são as ocupações mais bem pagas do Brasil? Considerando apenas os vínculos ativos em 31 de dezembro de 2025, e mantendo apenas as ocupações (CBO 2002, códigos de seis dígitos) que têm pelo menos 1.000 desses vínculos ativos, classifique as ocupações pela remuneração nominal média, em que a remuneração é a remuneração média mensal no ano. Deixe os vínculos com remuneração zero fora da média, mas conte todos os vínculos ativos da ocupação na contagem de vínculos. Mostre o código da ocupação, o número de vínculos ativos e a remuneração média. Exatamente dez linhas, ordenadas pela remuneração média da maior para a menor; desempate pelo código da ocupação, o menor código primeiro."
+ },
+ {
+  "id": "KJ2",
+  "question": "Onde os trabalhadores mais velhos estão sendo admitidos? Considerando apenas as admissões registradas em outubro de 2026, para cada seção da CNAE mostre o número de admissões, o número dessas admissões que foram de trabalhadores com 50 anos ou mais e a participação dos trabalhadores mais velhos nas admissões da seção. Mantenha a seção registrada como não identificada (Z) como linha própria. Mostre a letra da seção, o nome da seção, as duas contagens e a participação. Uma linha por seção, ordenada pela participação da maior para a menor; desempate pela letra da seção, em ordem alfabética."
+ },
+ {
+  "id": "KJ3",
+  "question": "Quais são os dez municípios com mais locais de trabalho que estavam de fato funcionando? Considerando apenas os estabelecimentos do registro anual de 2025 que estiveram em atividade em algum momento do ano, mostre os dez municípios com mais estabelecimentos desse tipo: o código IBGE de seis dígitos do município, o número desses estabelecimentos e a participação do município em todos os estabelecimentos em atividade no país. Ordene pelo número de estabelecimentos do maior para o menor; desempate pelo código do município, o menor código primeiro. Exatamente dez linhas."
+ }
+]

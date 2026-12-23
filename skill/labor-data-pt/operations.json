@@ -1,0 +1,231 @@
+{
+ "version": 1,
+ "script": "scripts/labor.py",
+ "operations": {
+  "tables": {
+   "description": "Lista as tabelas de trabalho: o que é uma linha, número de linhas e o que cada tabela responde. Chame primeiro quando houver dúvida sobre qual tabela usar.",
+   "function": "list_tables",
+   "parameters": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+   },
+   "args": [],
+   "kwargs": {},
+   "reads": [],
+   "writes": [],
+   "dependencies": [],
+   "tool": "op_labor_data_pt_tables"
+  },
+  "columns": {
+   "description": "Mostra as colunas de uma tabela de trabalho: nome, tipo, significado e o que cada número de código significa (por exemplo, qual número é feminino). Chame antes de escrever uma consulta. Os códigos mudam de tabela para tabela.",
+   "function": "columns",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "table": {
+      "type": "string",
+      "enum": [
+       "rais_jobs",
+       "rais_establishments",
+       "caged_movements",
+       "caged_late",
+       "caged_deleted",
+       "states",
+       "cnae_sections"
+      ],
+      "description": "Nome da tabela."
+     },
+     "search": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Opcional. Palavras para manter só as colunas que combinam, por exemplo \"sexo raça remuneração\"."
+     }
+    },
+    "required": [
+     "table"
+    ],
+    "additionalProperties": false
+   },
+   "args": [
+    {
+     "parameter": "table"
+    }
+   ],
+   "kwargs": {
+    "search": {
+     "parameter": "search"
+    }
+   },
+   "reads": [],
+   "writes": [],
+   "dependencies": [],
+   "tool": "op_labor_data_pt_columns"
+  },
+  "query": {
+   "description": "Roda um SELECT DuckDB somente de leitura sobre as tabelas de trabalho. Tabelas: rais_jobs, rais_establishments, caged_movements, caged_late, caged_deleted, states, cnae_sections. O resultado vem em table_markdown, com o significado de cada código ao lado; notes avisa de um erro provável.",
+   "function": "query",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "sql": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Um comando SELECT. Agregue com COUNT, SUM, AVG, MEDIAN e GROUP BY; nunca selecione linhas brutas sem LIMIT."
+     },
+     "output": {
+      "type": "string",
+      "minLength": 1,
+      "suffix": ".json",
+      "description": "Opcional. Um caminho .json na área de trabalho para salvar o resultado completo, por exemplo work/resposta.json."
+     },
+     "replace": {
+      "type": "boolean",
+      "description": "Use true para sobrescrever um arquivo de saída existente."
+     },
+     "include_zero_pay": {
+      "type": "boolean",
+      "description": "Normalmente omita. Use true somente quando a pergunta pedir para manter registros com remuneração zero em uma média ou mediana."
+     }
+    },
+    "required": [
+     "sql"
+    ],
+    "additionalProperties": false
+   },
+   "args": [
+    {
+     "parameter": "sql"
+    }
+   ],
+   "kwargs": {
+    "output": {
+     "parameter": "output"
+    },
+    "include_zero_pay": {
+     "parameter": "include_zero_pay",
+     "default": false
+    }
+   },
+   "reads": [],
+   "writes": [
+    "output"
+   ],
+   "dependencies": [],
+   "result_file": "output",
+   "summary_fields": [
+    "columns",
+    "row_count",
+    "elapsed_seconds",
+    "engine",
+    "sql",
+    "notes",
+    "table_markdown",
+    "note",
+    "totals",
+    "answer_format"
+   ],
+   "tool": "op_labor_data_pt_query"
+  },
+  "chart": {
+   "description": "Somente quando o usuário pedir um gráfico. Roda um SELECT somente de leitura, desenha o gráfico com Python e grava dois arquivos: a imagem (.png) e um .csv com exatamente as linhas que foram desenhadas. Primeira coluna do SELECT: o rótulo de cada barra ou ponto. Colunas seguintes: de um a três números calculados.",
+   "function": "chart",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "sql": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Um SELECT com 1 a 40 linhas: primeiro o grupo, depois os números calculados. Exemplo: SELECT state_code, COUNT(*) AS jobs FROM rais_jobs WHERE active_dec31 = 1 GROUP BY 1 ORDER BY 2 DESC LIMIT 10"
+     },
+     "image": {
+      "type": "string",
+      "minLength": 1,
+      "suffix": ".png",
+      "description": "Onde salvar a imagem na área de trabalho, por exemplo work/vinculos_por_uf.png."
+     },
+     "data": {
+      "type": "string",
+      "minLength": 1,
+      "suffix": ".csv",
+      "description": "Onde salvar os dados por trás do gráfico, por exemplo work/vinculos_por_uf.csv."
+     },
+     "kind": {
+      "type": "string",
+      "enum": [
+       "bar",
+       "line"
+      ],
+      "default": "bar",
+      "description": "bar compara grupos. line é para uma sequência ordenada, como meses ou idade."
+     },
+     "title": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Título escrito no gráfico."
+     },
+     "replace": {
+      "type": "boolean",
+      "description": "Use true para sobrescrever arquivos existentes."
+     },
+     "include_zero_pay": {
+      "type": "boolean",
+      "description": "Normalmente omita. Use true somente quando a pergunta pedir para manter registros com remuneração zero em uma média ou mediana."
+     }
+    },
+    "required": [
+     "sql",
+     "image",
+     "data"
+    ],
+    "additionalProperties": false
+   },
+   "args": [
+    {
+     "parameter": "sql"
+    },
+    {
+     "parameter": "image"
+    },
+    {
+     "parameter": "data"
+    }
+   ],
+   "kwargs": {
+    "kind": {
+     "parameter": "kind",
+     "default": "bar"
+    },
+    "title": {
+     "parameter": "title"
+    },
+    "include_zero_pay": {
+     "parameter": "include_zero_pay",
+     "default": false
+    }
+   },
+   "reads": [],
+   "writes": [
+    "image",
+    "data"
+   ],
+   "dependencies": [],
+   "summary_fields": [
+    "columns",
+    "row_count",
+    "elapsed_seconds",
+    "engine",
+    "sql",
+    "notes",
+    "table_markdown",
+    "totals",
+    "chart",
+    "csv",
+    "kind",
+    "series",
+    "answer_format"
+   ],
+   "tool": "op_labor_data_pt_chart"
+  }
+ }
+}

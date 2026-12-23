@@ -1,0 +1,142 @@
+[
+ {
+  "id": "G01",
+  "agreement": "same",
+  "degenerate": false,
+  "author_rows": 2,
+  "annotator_rows": 2
+ },
+ {
+  "id": "G02",
+  "agreement": "same",
+  "degenerate": false,
+  "author_rows": 9,
+  "annotator_rows": 9
+ },
+ {
+  "id": "G03",
+  "agreement": "same",
+  "degenerate": false,
+  "author_rows": 25,
+  "annotator_rows": 25
+ },
+ {
+  "id": "G04",
+  "agreement": "same",
+  "degenerate": false,
+  "author_rows": 10,
+  "annotator_rows": 10
+ },
+ {
+  "id": "G05",
+  "agreement": "same",
+  "degenerate": false,
+  "author_rows": 1,
+  "annotator_rows": 1
+ },
+ {
+  "id": "G06",
+  "agreement": "same",
+  "degenerate": false,
+  "author_rows": 3,
+  "annotator_rows": 3
+ },
+ {
+  "id": "G07",
+  "agreement": "same",
+  "degenerate": false,
+  "author_rows": 10,
+  "annotator_rows": 10
+ },
+ {
+  "id": "G08",
+  "agreement": "same",
+  "degenerate": false,
+  "author_rows": 2,
+  "annotator_rows": 2
+ },
+ {
+  "id": "G09",
+  "agreement": "same",
+  "degenerate": false,
+  "author_rows": 30,
+  "annotator_rows": 30
+ },
+ {
+  "id": "G10",
+  "agreement": "same",
+  "degenerate": false,
+  "author_rows": 2,
+  "annotator_rows": 2
+ },
+ {
+  "id": "K01",
+  "agreement": "same",
+  "degenerate": false,
+  "author_rows": 8,
+  "annotator_rows": 8
+ },
+ {
+  "id": "K02",
+  "agreement": "same",
+  "degenerate": false,
+  "author_rows": 27,
+  "annotator_rows": 27
+ },
+ {
+  "id": "K03",
+  "agreement": "same",
+  "degenerate": false,
+  "author_rows": 30,
+  "annotator_rows": 30
+ },
+ {
+  "id": "K04",
+  "agreement": "same",
+  "degenerate": false,
+  "author_rows": 5,
+  "annotator_rows": 5
+ },
+ {
+  "id": "K05",
+  "agreement": "same",
+  "degenerate": false,
+  "author_rows": 10,
+  "annotator_rows": 10
+ },
+ {
+  "id": "K07",
+  "agreement": "same",
+  "degenerate": false,
+  "author_rows": 25,
+  "annotator_rows": 25
+ },
+ {
+  "id": "K08",
+  "agreement": "same-core",
+  "degenerate": false,
+  "author_rows": 2,
+  "annotator_rows": 2
+ },
+ {
+  "id": "K10",
+  "agreement": "same",
+  "degenerate": false,
+  "author_rows": 19,
+  "annotator_rows": 19
+ },
+ {
+  "id": "K11",
+  "agreement": "same",
+  "degenerate": false,
+  "author_rows": 25,
+  "annotator_rows": 25
+ },
+ {
+  "id": "K13",
+  "agreement": "same",
+  "degenerate": false,
+  "author_rows": 5,
+  "annotator_rows": 5
+ }
+]

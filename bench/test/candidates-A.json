@@ -1,0 +1,98 @@
+[
+ {
+  "id": "AE1",
+  "persona": "economist",
+  "question_author": "agnes-3.0-pro",
+  "table": "rais_jobs",
+  "question": "How recently were today's formal jobs filled? Considering only job records active on December 31, 2025, call a record short tenure when its months-in-the-job band is up to 2.9 months (1), 3 to 5.9 months (2), or 6 to 11.9 months (3). Leave records with ignored tenure (0) out of both the short-tenure count and the total. For each economic subsector that appears among active records with non-ignored tenure, keeping the subsector recorded as ignored (98) as its own row, show the subsector, the number of active records with non-ignored tenure, the number of short-tenure records, and the short-tenure share. One row per subsector, ordered by the share from highest to lowest; break ties by subsector number, smaller first.",
+  "operation": "short_tenure_share_by_subsector"
+ },
+ {
+  "id": "AE2",
+  "persona": "economist",
+  "question_author": "agnes-3.0-pro",
+  "table": "caged_movements",
+  "question": "How much of each state's October 2026 job losses were employer dismissals without cause? Considering only movements that are separations in October 2026, and leaving out movements with an unknown state (99), compute for each state the number of separations, the number of dismissals without cause (31), and the dismissal share. Show the state abbreviation, state name, the two counts, and the share. One row per state that appears among these separations, ordered by the share from highest to lowest; break ties by the state's two-digit identifier, smaller first.",
+  "operation": "dismissal_share_by_state"
+ },
+ {
+  "id": "AE3",
+  "persona": "economist",
+  "question_author": "agnes-3.0-pro",
+  "table": "rais_establishments",
+  "question": "What is the mix of private-law and statutory jobs in establishments of different size? Considering only establishments in the 2025 yearly register that reported at least one job active on December 31, and leaving out the zero-employees size class (1), group establishments by size class. For each size class that appears, show the size class, the number of establishments, the average number of private-law (CLT) jobs per establishment, and the average number of civil-servant (statutory) jobs per establishment. One row per size class, ordered by size class number from smallest to largest.",
+  "operation": "average_jobs_by_establishment_size"
+ },
+ {
+  "id": "AE4",
+  "persona": "economist",
+  "question_author": "agnes-3.0-pro",
+  "table": "caged_late",
+  "question": "Which months made up most of the late-declared hiring backlog? Considering only hires among movements of earlier months that were declared late in October 2026, rank the ten reference months with the most such hires. For each month, show the six-digit year-month, the number of late-declared hires, and that month's share of all late-declared hires. Order by the number of hires from largest to smallest; break ties by the year-month, earlier first. Exactly ten rows.",
+  "operation": "top_late_hire_months"
+ },
+ {
+  "id": "AS1",
+  "persona": "sociologist",
+  "question_author": "agnes-3.0-pro",
+  "table": "rais_jobs",
+  "question": "Considering only job records that were active on December 31, 2025, group the records by age band. For each age band that has at least one active job record held by a worker with a disability, show the age-band number, the number of active job records, the number of active job records held by workers with a disability, the disability share of active records in that age band, the number of disabled active job records that are part-time, and the part-time share within disabled active job records in that age band. Keep the age band recorded as ignored (99) as its own row if it qualifies. One row per qualifying age band, ordered by age-band number from smallest to largest; break ties by age-band number, smaller first.",
+  "operation": "disability and part-time shares by age band"
+ },
+ {
+  "id": "AS2",
+  "persona": "sociologist",
+  "question_author": "agnes-3.0-pro",
+  "table": "caged_movements",
+  "question": "Considering only hires recorded in October 2026, for each economic section that has at least one hire of an apprentice with a positive recorded monthly wage, show the section letter, the section name, the number of apprentice hires (counting every apprentice hire, including those with zero recorded wage), and the average monthly wage of apprentice hires, leaving apprentice hires with zero recorded wage out of the average. Keep the section recorded as not identified (Z) as its own row if it qualifies. One row per qualifying section, ordered by the number of apprentice hires from largest to smallest; break ties by section letter alphabetically.",
+  "operation": "apprentice hires and wages by economic section"
+ },
+ {
+  "id": "AS3",
+  "persona": "sociologist",
+  "question_author": "agnes-3.0-pro",
+  "table": "rais_establishments",
+  "question": "Considering only establishments in the 2025 yearly register that have 100 or more jobs active on December 31 (size classes 7 = 100 to 249, 8 = 250 to 499, 9 = 500 to 999 and 10 = 1,000 or more), and leaving out establishments whose state is not identified (99), group by state region. For each region that has at least one such establishment, show the region name, the number of large establishments, the number of them in the SIMPLES tax regime, and the SIMPLES share (number in SIMPLES divided by number of large establishments). One row per region, ordered by the SIMPLES share from highest to lowest; break ties by region name alphabetically.",
+  "operation": "SIMPLES share among large establishments by region"
+ },
+ {
+  "id": "AS4",
+  "persona": "sociologist",
+  "question_author": "agnes-3.0-pro",
+  "table": "caged_late",
+  "question": "Considering only hires of earlier months that were declared late in October 2026, group the late hires by race or color. For each race-or-color group that appears, show the race-or-color number (1 = white, 2 = black, 3 = brown, 4 = Asian, 5 = indigenous, 6 = not informed, 9 = not identified), the number of late hires, the number of late hires with no recorded monthly wage (wage equal to zero), and the share of late hires in the group that have no recorded monthly wage. Keep the groups recorded as not informed (6) and not identified (9) as their own rows. One row per group, ordered by the no-wage share from highest to lowest; break ties by race-or-color number, smaller first.",
+  "operation": "no-wage share among late hires by race or color"
+ },
+ {
+  "id": "AJ1",
+  "persona": "journalist",
+  "question_author": "agnes-3.0-pro",
+  "table": "rais_jobs",
+  "question": "Which ten states have the highest average pay of formal jobs? Considering only job records that were active on December 31, 2025, and leaving out records whose state of the establishment is not identified (code 99), compute for each state the average nominal pay over the year of its active records, leaving records with zero pay out of the average. Rank the ten states with the highest average and show the state's two-letter abbreviation, the state's name, the number of active records with pay recorded, the average pay, and the ratio of that state's average to the national average of all active records with pay recorded (the national average computed over the same set, excluding state 99). Order by average pay from highest to lowest; break ties by state code, smaller first. Exactly ten rows.",
+  "operation": "top-10 states by average pay with ratio to national average"
+ },
+ {
+  "id": "AJ2",
+  "persona": "journalist",
+  "question_author": "agnes-3.0-pro",
+  "table": "caged_movements",
+  "question": "Which Brazilian region gained the most jobs in October 2026? Considering every hire and separation recorded in that month and leaving out movements whose region is not identified (code 99), show for each region the region's name, the number of hires, the number of separations, the net job balance (hires minus separations), and the average monthly wage of the hires, leaving hires with zero recorded wage out of that average. One row per region, ordered by the net job balance from largest to smallest; break ties by region name, alphabetically.",
+  "operation": "hires, separations, net balance and average hiring wage by region"
+ },
+ {
+  "id": "AJ3",
+  "persona": "journalist",
+  "question_author": "agnes-3.0-pro",
+  "table": "rais_establishments",
+  "question": "Which states run on the most, and smallest, workplaces? Considering only the establishments of the 2025 yearly register that declared at least one job active on December 31, 2025, and leaving out establishments whose state is not identified (code 99), for each state show the state's two-letter abbreviation, the state's name, the number of such establishments, the total number of active jobs they declared, and the number of these establishments per 1,000 active jobs. One row per state that appears among these establishments, ordered by establishments per 1,000 active jobs from highest to lowest; break ties by state code, smaller first.",
+  "operation": "establishments per 1,000 active jobs by state"
+ },
+ {
+  "id": "AJ4",
+  "persona": "journalist",
+  "question_author": "agnes-3.0-pro",
+  "table": "caged_deleted",
+  "question": "Which sectors delete the youngest and the oldest workers? Considering every movement deleted in October 2026, for each economic section that appears among the deleted movements show the section letter, the section name, the number of deleted movements, and the median age of the workers whose movements were deleted. One row per section, ordered by the median age from highest to lowest; break ties by section letter, alphabetically.",
+  "operation": "median age of deleted movements by CNAE section"
+ }
+]

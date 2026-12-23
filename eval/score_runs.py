@@ -51,7 +51,7 @@ def score(reference, run):
     all_parts = parts(run)
     tools = [p for p in all_parts if p.get("type") == "tool"]
     labor = [p for p in tools if "labor_data" in p.get("name", "")]
-    computed = numbers(" ".join(str(p.get("summary", "")) + str(p.get("output", "")) for p in labor if "query" in p["name"] or "tabulate" in p["name"]))
+    computed = numbers(" ".join(str(p.get("summary", "")) + str(p.get("output", "")) for p in labor if "query" in p["name"] or "tabulate" in p["name"] or "chart" in p["name"]))
     texts = [p.get("text") or "" for p in all_parts if p.get("type") == "text" and (p.get("text") or "").strip()]
     text = texts[-1] if texts else ""   # the final answer is the last text part; earlier ones are narration
     sentences, table_rows, lists = shape(text)
@@ -71,7 +71,7 @@ def score(reference, run):
     return {"id": reference["id"], "question": run["question"], "outcome": run["outcome"], "run_error": error, "seconds": run["seconds"],
             "tool_calls": [p["name"].replace("skills_op_labor_data_", "") for p in tools],
             "tool_errors": sum(1 for p in tools if p.get("status") == "error" or '"error"' in str(p.get("summary", ""))[:40]),
-            "used_sql": any("query" in p["name"] for p in labor), "used_python": any("tabulate" in p["name"] for p in labor),
+            "used_sql": any("query" in p["name"] for p in labor), "queries": sum("query" in p["name"] for p in labor),
             "computed_by_column": by_column, "one_column_complete": any(v >= 0.99 for v in by_column.values()),
             "computed": None if c is None else round(c, 3), "reported": None if r is None else round(r, 3),
             "verdict": "no answer" if not text.strip() else "correct" if c is not None and c >= 0.99 and r >= 0.99 else
@@ -86,7 +86,7 @@ if __name__ == "__main__":
     for row in rows:
         tally[row["verdict"]] = tally.get(row["verdict"], 0) + 1
         print(row["id"], f'{row["seconds"]:6.1f}s', f'computed={row["computed"]}', f'reported={row["reported"]}', row["verdict"], f'| {row["sentences"]} sent, {row["table_rows"]} rows, format {"ok" if row["in_format"] else "NO"}', "|", ",".join(row["tool_calls"]), "| errors", row["tool_errors"], row["run_error"] or "")
-    print(len(rows), "runs", tally, "| both paths used:", sum(r["used_sql"] and r["used_python"] for r in rows), "| at least one reference column complete:", sum(r["one_column_complete"] for r in rows), "| in format:", sum(r["in_format"] for r in rows),
+    print(len(rows), "runs", tally, "| answered with one query:", sum(r["queries"] == 1 for r in rows), "| at least one reference column complete:", sum(r["one_column_complete"] for r in rows), "| in format:", sum(r["in_format"] for r in rows),
           "| correct and in format:", sum(r["in_format"] and r["verdict"] == "correct" for r in rows), "| median seconds:", sorted(r["seconds"] for r in rows)[len(rows) // 2] if rows else None)
     if len(sys.argv) > 3:
-        Path(sys.argv[3]).write_text(json.dumps({"runs": len(rows), "tally": tally, "both_paths": sum(r["used_sql"] and r["used_python"] for r in rows), "one_column_complete": sum(r["one_column_complete"] for r in rows), "in_format": sum(r["in_format"] for r in rows), "correct_and_in_format": sum(r["in_format"] and r["verdict"] == "correct" for r in rows), "rows": rows}, ensure_ascii=False, indent=1), encoding="utf-8")
+        Path(sys.argv[3]).write_text(json.dumps({"runs": len(rows), "tally": tally, "one_query": sum(r["queries"] == 1 for r in rows), "one_column_complete": sum(r["one_column_complete"] for r in rows), "in_format": sum(r["in_format"] for r in rows), "correct_and_in_format": sum(r["in_format"] and r["verdict"] == "correct" for r in rows), "rows": rows}, ensure_ascii=False, indent=1), encoding="utf-8")

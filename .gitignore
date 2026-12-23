@@ -5,6 +5,7 @@ provenance/extracted/
 *.COMT
 *.gguf
 skill/labor-data/data_dir.txt
+skill/labor-data-pt/data_dir.txt
 __pycache__/
 node_modules/
 out/

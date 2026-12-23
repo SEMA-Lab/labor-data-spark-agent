@@ -1,0 +1,3103 @@
+[
+ {
+  "id": "G01",
+  "model": "kimi-k3",
+  "steps": [
+   {
+    "tool": "list_tables",
+    "arguments": {},
+    "error": null
+   },
+   {
+    "tool": "columns",
+    "arguments": {
+     "table": "rais_jobs"
+    },
+    "error": null
+   },
+   {
+    "tool": "query",
+    "arguments": {
+     "sql": "SELECT disability_flag, COUNT(*) AS n\nFROM rais_jobs\nWHERE active_dec31 = 1\nGROUP BY disability_flag\nORDER BY disability_flag;"
+    },
+    "error": null
+   },
+   {
+    "tool": "query",
+    "arguments": {
+     "sql": "SELECT\n    disability_flag,\n    CASE disability_flag WHEN 0 THEN 'no disability' WHEN 1 THEN 'disability' END AS disability_meaning,\n    COUNT(*) AS record_count,\n    AVG(avg_monthly_pay) AS avg_monthly_pay_reais\nFROM rais_jobs\nWHERE active_dec31 = 1\n  AND avg_monthly_pay <> 0\nGROUP BY disability_flag\nORDER BY disability_flag;"
+    },
+    "error": null
+   },
+   {
+    "tool": "submit",
+    "arguments": {
+     "sql": "SELECT\n    disability_flag,\n    CASE disability_flag WHEN 0 THEN 'no disability' WHEN 1 THEN 'disability' END AS disability_meaning,\n    COUNT(*) AS record_count,\n    AVG(avg_monthly_pay) AS avg_monthly_pay_reais\nFROM rais_jobs\nWHERE active_dec31 = 1\n  AND avg_monthly_pay <> 0\nGROUP BY disability_flag\nORDER BY disability_flag;",
+     "answer": "Filtered rais_jobs to jobs active on December 31, 2025 (active_dec31 = 1), excluded records with zero average monthly pay, and grouped by disability_flag. Workers without a disability flag (0): 53,344,397 records, average monthly pay R$ 4,243.81. Workers flagged with a disability (1): 689,039 records, average monthly pay R$ 4,663.03 — on average about R$ 419 higher than the non-disability group."
+    },
+    "error": null
+   }
+  ],
+  "sql": "SELECT\n    disability_flag,\n    CASE disability_flag WHEN 0 THEN 'no disability' WHEN 1 THEN 'disability' END AS disability_meaning,\n    COUNT(*) AS record_count,\n    AVG(avg_monthly_pay) AS avg_monthly_pay_reais\nFROM rais_jobs\nWHERE active_dec31 = 1\n  AND avg_monthly_pay <> 0\nGROUP BY disability_flag\nORDER BY disability_flag;",
+  "answer": "Filtered rais_jobs to jobs active on December 31, 2025 (active_dec31 = 1), excluded records with zero average monthly pay, and grouped by disability_flag. Workers without a disability flag (0): 53,344,397 records, average monthly pay R$ 4,243.81. Workers flagged with a disability (1): 689,039 records, average monthly pay R$ 4,663.03 — on average about R$ 419 higher than the non-disability group.",
+  "columns": [
+   "disability_flag",
+   "disability_meaning",
+   "record_count",
+   "avg_monthly_pay_reais"
+  ],
+  "rows": [
+   [
+    0,
+    "no disability",
+    53344397,
+    4243.813899
+   ],
+   [
+    1,
+    "disability",
+    689039,
+    4663.032464
+   ]
+  ],
+  "error": null,
+  "seconds": 33.9
+ },
+ {
+  "id": "G02",
+  "model": "kimi-k3",
+  "steps": [
+   {
+    "tool": "list_tables",
+    "arguments": {},
+    "error": null
+   },
+   {
+    "tool": "columns",
+    "arguments": {
+     "table": "rais_jobs"
+    },
+    "error": null
+   },
+   {
+    "tool": "query",
+    "arguments": {
+     "sql": "SELECT\n    establishment_size_code AS size_class_code,\n    CASE establishment_size_code\n        WHEN 1 THEN 'zero employees'\n        WHEN 2 THEN '1 to 4 employees'\n        WHEN 3 THEN '5 to 9 employees'\n        WHEN 4 THEN '10 to 19 employees'\n        WHEN 5 THEN '20 to 49 employees'\n        WHEN 6 THEN '50 to 99 employees'\n        WHEN 7 THEN '100 to 249 employees'\n        WHEN 8 THEN '250 to 499 employees'\n        WHEN 9 THEN '500 to 999 employees'\n        WHEN 10 THEN '1000 or more employees'\n    END AS size_class_meaning,\n    MEDIAN(december_pay) AS median_december_pay_reais\nFROM rais_jobs\nWHERE active_dec31 = 1\n  AND december_pay IS NOT NULL\n  AND december_pay > 0\nGROUP BY establishment_size_code\nORDER BY establishment_size_code;"
+    },
+    "error": null
+   },
+   {
+    "tool": "submit",
+    "arguments": {
+     "sql": "SELECT\n    establishment_size_code AS size_class_code,\n    CASE establishment_size_code\n        WHEN 1 THEN 'zero employees'\n        WHEN 2 THEN '1 to 4 employees'\n        WHEN 3 THEN '5 to 9 employees'\n        WHEN 4 THEN '10 to 19 employees'\n        WHEN 5 THEN '20 to 49 employees'\n        WHEN 6 THEN '50 to 99 employees'\n        WHEN 7 THEN '100 to 249 employees'\n        WHEN 8 THEN '250 to 499 employees'\n        WHEN 9 THEN '500 to 999 employees'\n        WHEN 10 THEN '1000 or more employees'\n    END AS size_class_meaning,\n    MEDIAN(december_pay) AS median_december_pay_reais\nFROM rais_jobs\nWHERE active_dec31 = 1\n  AND december_pay IS NOT NULL\n  AND december_pay > 0\nGROUP BY establishment_size_code\nORDER BY establishment_size_code;",
+     "answer": "Filtered rais_jobs to jobs active on Dec 31, 2025 (active_dec31 = 1) with December pay present and greater than zero, then took the median of december_pay per establishment_size_code, labeling each code with its meaning. Median December pay rises with size: 2081.20 (code 2, 1–4 employees), 2273.74 (3, 5–9), 2389.91 (4, 10–19), 2502.91 (5, 20–49), 2599.64 (6, 50–99), 2769.84 (7, 100–249), 3052.89 (8, 250–499), 3282.89 (9, 500–999), and 3873.89 reais (10, 1000 or more). Code 1 (zero employees) has no active jobs and so does not appear."
+    },
+    "error": null
+   }
+  ],
+  "sql": "SELECT\n    establishment_size_code AS size_class_code,\n    CASE establishment_size_code\n        WHEN 1 THEN 'zero employees'\n        WHEN 2 THEN '1 to 4 employees'\n        WHEN 3 THEN '5 to 9 employees'\n        WHEN 4 THEN '10 to 19 employees'\n        WHEN 5 THEN '20 to 49 employees'\n        WHEN 6 THEN '50 to 99 employees'\n        WHEN 7 THEN '100 to 249 employees'\n        WHEN 8 THEN '250 to 499 employees'\n        WHEN 9 THEN '500 to 999 employees'\n        WHEN 10 THEN '1000 or more employees'\n    END AS size_class_meaning,\n    MEDIAN(december_pay) AS median_december_pay_reais\nFROM rais_jobs\nWHERE active_dec31 = 1\n  AND december_pay IS NOT NULL\n  AND december_pay > 0\nGROUP BY establishment_size_code\nORDER BY establishment_size_code;",
+  "answer": "Filtered rais_jobs to jobs active on Dec 31, 2025 (active_dec31 = 1) with December pay present and greater than zero, then took the median of december_pay per establishment_size_code, labeling each code with its meaning. Median December pay rises with size: 2081.20 (code 2, 1–4 employees), 2273.74 (3, 5–9), 2389.91 (4, 10–19), 2502.91 (5, 20–49), 2599.64 (6, 50–99), 2769.84 (7, 100–249), 3052.89 (8, 250–499), 3282.89 (9, 500–999), and 3873.89 reais (10, 1000 or more). Code 1 (zero employees) has no active jobs and so does not appear.",
+  "columns": [
+   "size_class_code",
+   "size_class_meaning",
+   "median_december_pay_reais"
+  ],
+  "rows": [
+   [
+    2,
+    "1 to 4 employees",
+    2081.2
+   ],
+   [
+    3,
+    "5 to 9 employees",
+    2273.74
+   ],
+   [
+    4,
+    "10 to 19 employees",
+    2389.91
+   ],
+   [
+    5,
+    "20 to 49 employees",
+    2502.91
+   ],
+   [
+    6,
+    "50 to 99 employees",
+    2599.64
+   ],
+   [
+    7,
+    "100 to 249 employees",
+    2769.84
+   ],
+   [
+    8,
+    "250 to 499 employees",
+    3052.89
+   ],
+   [
+    9,
+    "500 to 999 employees",
+    3282.89
+   ],
+   [
+    10,
+    "1000 or more employees",
+    3873.89
+   ]
+  ],
+  "error": null,
+  "seconds": 37.9
+ },
+ {
+  "id": "G03",
+  "model": "kimi-k3",
+  "steps": [
+   {
+    "tool": "list_tables",
+    "arguments": {},
+    "error": null
+   },
+   {
+    "tool": "columns",
+    "arguments": {
+     "table": "rais_jobs"
+    },
+    "error": null
+   },
+   {
+    "tool": "query",
+    "arguments": {
+     "sql": "SELECT\n  ibge_subsector_code,\n  COUNT(*) AS total_records,\n  SUM(CASE WHEN hire_month BETWEEN 1 AND 12 THEN 1 ELSE 0 END) AS hires,\n  SUM(CASE WHEN active_dec31 = 0 THEN 1 ELSE 0 END) AS separations\nFROM rais_jobs\nGROUP BY ibge_subsector_code\nORDER BY ibge_subsector_code;"
+    },
+    "error": null
+   },
+   {
+    "tool": "query",
+    "arguments": {
+     "sql": "SELECT\n  MIN(hire_month) AS min_hire_month, MAX(hire_month) AS max_hire_month,\n  MIN(active_dec31) AS min_active, MAX(active_dec31) AS max_active\nFROM rais_jobs;"
+    },
+    "error": null
+   },
+   {
+    "tool": "query",
+    "arguments": {
+     "sql": "SELECT hire_month, COUNT(*) FROM rais_jobs GROUP BY hire_month ORDER BY hire_month;"
+    },
+    "error": null
+   },
+   {
+    "tool": "query",
+    "arguments": {
+     "sql": "SELECT\n  ibge_subsector_code AS subsector_code,\n  SUM(CASE WHEN hire_month BETWEEN 1 AND 12 THEN 1 ELSE 0 END) AS hires,\n  SUM(CASE WHEN active_dec31 = 0 THEN 1 ELSE 0 END) AS separations,\n  SUM(CASE WHEN hire_month BETWEEN 1 AND 12 THEN 1 ELSE 0 END)\n    - SUM(CASE WHEN active_dec31 = 0 THEN 1 ELSE 0 END) AS net_difference\nFROM rais_jobs\nWHERE ibge_subsector_code NOT IN (98, 99)\nGROUP BY ibge_subsector_code\nORDER BY net_difference DESC, subsector_code ASC;"
+    },
+    "error": null
+   },
+   {
+    "tool": "submit",
+    "arguments": {
+     "sql": "SELECT\n  ibge_subsector_code AS subsector_code,\n  SUM(CASE WHEN hire_month BETWEEN 1 AND 12 THEN 1 ELSE 0 END) AS hires,\n  SUM(CASE WHEN active_dec31 = 0 THEN 1 ELSE 0 END) AS separations,\n  SUM(CASE WHEN hire_month BETWEEN 1 AND 12 THEN 1 ELSE 0 END)\n    - SUM(CASE WHEN active_dec31 = 0 THEN 1 ELSE 0 END) AS net_difference\nFROM rais_jobs\nWHERE ibge_subsector_code NOT IN (98, 99)\nGROUP BY ibge_subsector_code\nORDER BY net_difference DESC, subsector_code ASC;",
+     "answer": "Using all 2025 job records in rais_jobs, I grouped by ibge_subsector_code (excluding codes 98 and 99, which the note marks as ignored subsectors). Hires are records with hire_month between 1 and 12, separations are records with active_dec31 = 0, and net_difference = hires − separations. Results are ordered by net difference descending, then subsector code ascending; the top subsector is 24 (public administration) with a net of 1,471,414, and three subsectors (5, 7, 12) show negative net differences."
+    },
+    "error": null
+   }
+  ],
+  "sql": "SELECT\n  ibge_subsector_code AS subsector_code,\n  SUM(CASE WHEN hire_month BETWEEN 1 AND 12 THEN 1 ELSE 0 END) AS hires,\n  SUM(CASE WHEN active_dec31 = 0 THEN 1 ELSE 0 END) AS separations,\n  SUM(CASE WHEN hire_month BETWEEN 1 AND 12 THEN 1 ELSE 0 END)\n    - SUM(CASE WHEN active_dec31 = 0 THEN 1 ELSE 0 END) AS net_difference\nFROM rais_jobs\nWHERE ibge_subsector_code NOT IN (98, 99)\nGROUP BY ibge_subsector_code\nORDER BY net_difference DESC, subsector_code ASC;",
+  "answer": "Using all 2025 job records in rais_jobs, I grouped by ibge_subsector_code (excluding codes 98 and 99, which the note marks as ignored subsectors). Hires are records with hire_month between 1 and 12, separations are records with active_dec31 = 0, and net_difference = hires − separations. Results are ordered by net difference descending, then subsector code ascending; the top subsector is 24 (public administration) with a net of 1,471,414, and three subsectors (5, 7, 12) show negative net differences.",
+  "columns": [
+   "subsector_code",
+   "hires",
+   "separations",
+   "net_difference"
+  ],
+  "rows": [
+   [
+    24,
+    3866755,
+    2395341,
+    1471414
+   ],
+   [
+    19,
+    6297312,
+    5961160,
+    336152
+   ],
+   [
+    23,
+    1285199,
+    1081254,
+    203945
+   ],
+   [
+    21,
+    3126754,
+    2938588,
+    188166
+   ],
+   [
+    16,
+    5713612,
+    5568802,
+    144810
+   ],
+   [
+    22,
+    1341646,
+    1209069,
+    132577
+   ],
+   [
+    20,
+    1776624,
+    1674346,
+    102278
+   ],
+   [
+    13,
+    1460417,
+    1375339,
+    85078
+   ],
+   [
+    15,
+    2943406,
+    2870731,
+    72675
+   ],
+   [
+    17,
+    1222572,
+    1173623,
+    48949
+   ],
+   [
+    25,
+    1313801,
+    1278369,
+    35432
+   ],
+   [
+    14,
+    207593,
+    181475,
+    26118
+   ],
+   [
+    4,
+    376639,
+    352146,
+    24493
+   ],
+   [
+    10,
+    479639,
+    462054,
+    17585
+   ],
+   [
+    6,
+    196713,
+    182033,
+    14680
+   ],
+   [
+    18,
+    368805,
+    355550,
+    13255
+   ],
+   [
+    1,
+    92839,
+    82969,
+    9870
+   ],
+   [
+    3,
+    403465,
+    396566,
+    6899
+   ],
+   [
+    8,
+    143287,
+    139504,
+    3783
+   ],
+   [
+    2,
+    194944,
+    191242,
+    3702
+   ],
+   [
+    9,
+    179930,
+    177989,
+    1941
+   ],
+   [
+    11,
+    444682,
+    444593,
+    89
+   ],
+   [
+    5,
+    131479,
+    131631,
+    -152
+   ],
+   [
+    7,
+    248398,
+    249054,
+    -656
+   ],
+   [
+    12,
+    141346,
+    145024,
+    -3678
+   ]
+  ],
+  "error": null,
+  "seconds": 80.0
+ },
+ {
+  "id": "G04",
+  "model": "kimi-k3",
+  "steps": [
+   {
+    "tool": "list_tables",
+    "arguments": {},
+    "error": null
+   },
+   {
+    "tool": "columns",
+    "arguments": {
+     "table": "rais_jobs"
+    },
+    "error": null
+   },
+   {
+    "tool": "query",
+    "arguments": {
+     "sql": "SELECT occupation_code,\n       COUNT(*) AS active_records_positive_pay,\n       AVG(avg_monthly_pay) AS avg_monthly_pay_reais\nFROM rais_jobs\nWHERE active_dec31 = 1\n  AND avg_monthly_pay > 0\nGROUP BY occupation_code\nHAVING COUNT(*) >= 5000\nORDER BY avg_monthly_pay_reais DESC, occupation_code ASC\nLIMIT 10;"
+    },
+    "error": null
+   },
+   {
+    "tool": "submit",
+    "arguments": {
+     "answer": "Filtered rais_jobs to jobs active on December 31, 2025 (active_dec31 = 1) with avg_monthly_pay > 0, grouped by the CBO 2002 occupation_code, kept only occupations with at least 5,000 such records, and computed the count and the average of avg_monthly_pay per occupation. Ordered by average pay descending with ties broken by occupation code ascending, limited to 10 rows. The top occupation is CBO 111325 with 12,230 records averaging about 73,912.99 reais per month, followed by 242235 (53,298.64) and 123305 (43,146.70).",
+     "sql": "SELECT occupation_code,\n       COUNT(*) AS active_records_positive_pay,\n       AVG(avg_monthly_pay) AS avg_monthly_pay_reais\nFROM rais_jobs\nWHERE active_dec31 = 1\n  AND avg_monthly_pay > 0\nGROUP BY occupation_code\nHAVING COUNT(*) >= 5000\nORDER BY avg_monthly_pay_reais DESC, occupation_code ASC\nLIMIT 10;"
+    },
+    "error": null
+   }
+  ],
+  "sql": "SELECT occupation_code,\n       COUNT(*) AS active_records_positive_pay,\n       AVG(avg_monthly_pay) AS avg_monthly_pay_reais\nFROM rais_jobs\nWHERE active_dec31 = 1\n  AND avg_monthly_pay > 0\nGROUP BY occupation_code\nHAVING COUNT(*) >= 5000\nORDER BY avg_monthly_pay_reais DESC, occupation_code ASC\nLIMIT 10;",
+  "answer": "Filtered rais_jobs to jobs active on December 31, 2025 (active_dec31 = 1) with avg_monthly_pay > 0, grouped by the CBO 2002 occupation_code, kept only occupations with at least 5,000 such records, and computed the count and the average of avg_monthly_pay per occupation. Ordered by average pay descending with ties broken by occupation code ascending, limited to 10 rows. The top occupation is CBO 111325 with 12,230 records averaging about 73,912.99 reais per month, followed by 242235 (53,298.64) and 123305 (43,146.70).",
+  "columns": [
+   "occupation_code",
+   "active_records_positive_pay",
+   "avg_monthly_pay_reais"
+  ],
+  "rows": [
+   [
+    "111325",
+    12230,
+    73912.987262
+   ],
+   [
+    "242235",
+    8458,
+    53298.641354
+   ],
+   [
+    "123305",
+    12731,
+    43146.704277
+   ],
+   [
+    "242405",
+    6370,
+    43001.422846
+   ],
+   [
+    "254105",
+    7973,
+    37873.419828
+   ],
+   [
+    "254405",
+    9990,
+    33092.02304
+   ],
+   [
+    "242305",
+    13380,
+    30751.06407
+   ],
+   [
+    "121010",
+    17987,
+    27881.669882
+   ],
+   [
+    "811310",
+    9980,
+    25572.522267
+   ],
+   [
+    "214420",
+    5918,
+    25277.976953
+   ]
+  ],
+  "error": null,
+  "seconds": 22.2
+ },
+ {
+  "id": "G05",
+  "model": "kimi-k3",
+  "steps": [
+   {
+    "tool": "list_tables",
+    "arguments": {},
+    "error": null
+   },
+   {
+    "tool": "columns",
+    "arguments": {
+     "table": "rais_jobs"
+    },
+    "error": null
+   },
+   {
+    "tool": "query",
+    "arguments": {
+     "sql": "WITH filtered AS (\n  SELECT tenure_band_code, avg_monthly_pay\n  FROM rais_jobs\n  WHERE active_dec31 = 1\n    AND avg_monthly_pay > 0\n    AND tenure_band_code IN (1, 8)\n)\nSELECT\n  COUNT(*) FILTER (tenure_band_code = 1) AS band1_count,\n  AVG(avg_monthly_pay) FILTER (tenure_band_code = 1) AS band1_avg_pay,\n  COUNT(*) FILTER (tenure_band_code = 8) AS band8_count,\n  AVG(avg_monthly_pay) FILTER (tenure_band_code = 8) AS band8_avg_pay,\n  AVG(avg_monthly_pay) FILTER (tenure_band_code = 8)\n    / AVG(avg_monthly_pay) FILTER (tenure_band_code = 1) AS band8_to_band1_ratio\nFROM filtered"
+    },
+    "error": null
+   },
+   {
+    "tool": "submit",
+    "arguments": {
+     "sql": "WITH filtered AS (\n  SELECT tenure_band_code, avg_monthly_pay\n  FROM rais_jobs\n  WHERE active_dec31 = 1\n    AND avg_monthly_pay > 0\n    AND tenure_band_code IN (1, 8)\n)\nSELECT\n  COUNT(*) FILTER (tenure_band_code = 1) AS band1_count,\n  AVG(avg_monthly_pay) FILTER (tenure_band_code = 1) AS band1_avg_pay,\n  COUNT(*) FILTER (tenure_band_code = 8) AS band8_count,\n  AVG(avg_monthly_pay) FILTER (tenure_band_code = 8) AS band8_avg_pay,\n  AVG(avg_monthly_pay) FILTER (tenure_band_code = 8)\n    / AVG(avg_monthly_pay) FILTER (tenure_band_code = 1) AS band8_to_band1_ratio\nFROM filtered",
+     "answer": "Filtering rais_jobs to jobs active on Dec 31, 2025 (active_dec31 = 1) with positive avg_monthly_pay, and grouping by tenure_band_code 1 (up to 2.9 months) and 8 (120+ months): band 1 has 4,740,601 records averaging R$2,415.45, band 8 has 9,281,959 records averaging R$7,345.99, and the band-8/band-1 average pay ratio is about 3.0412."
+    },
+    "error": null
+   }
+  ],
+  "sql": "WITH filtered AS (\n  SELECT tenure_band_code, avg_monthly_pay\n  FROM rais_jobs\n  WHERE active_dec31 = 1\n    AND avg_monthly_pay > 0\n    AND tenure_band_code IN (1, 8)\n)\nSELECT\n  COUNT(*) FILTER (tenure_band_code = 1) AS band1_count,\n  AVG(avg_monthly_pay) FILTER (tenure_band_code = 1) AS band1_avg_pay,\n  COUNT(*) FILTER (tenure_band_code = 8) AS band8_count,\n  AVG(avg_monthly_pay) FILTER (tenure_band_code = 8) AS band8_avg_pay,\n  AVG(avg_monthly_pay) FILTER (tenure_band_code = 8)\n    / AVG(avg_monthly_pay) FILTER (tenure_band_code = 1) AS band8_to_band1_ratio\nFROM filtered",
+  "answer": "Filtering rais_jobs to jobs active on Dec 31, 2025 (active_dec31 = 1) with positive avg_monthly_pay, and grouping by tenure_band_code 1 (up to 2.9 months) and 8 (120+ months): band 1 has 4,740,601 records averaging R$2,415.45, band 8 has 9,281,959 records averaging R$7,345.99, and the band-8/band-1 average pay ratio is about 3.0412.",
+  "columns": [
+   "band1_count",
+   "band1_avg_pay",
+   "band8_count",
+   "band8_avg_pay",
+   "band8_to_band1_ratio"
+  ],
+  "rows": [
+   [
+    4740601,
+    2415.450929,
+    9281959,
+    7345.986327,
+    3.041248
+   ]
+  ],
+  "error": null,
+  "seconds": 28.6
+ },
+ {
+  "id": "G06",
+  "model": "kimi-k3",
+  "steps": [
+   {
+    "tool": "list_tables",
+    "arguments": {},
+    "error": null
+   },
+   {
+    "tool": "columns",
+    "arguments": {
+     "table": "rais_establishments"
+    },
+    "error": null
+   },
+   {
+    "tool": "query",
+    "arguments": {
+     "sql": "SELECT\n    establishment_type_code AS registration_code,\n    CASE establishment_type_code\n        WHEN 1 THEN 'CNPJ'\n        WHEN 3 THEN 'CEI'\n        WHEN 5 THEN 'CAEPF'\n        WHEN 6 THEN 'CNO'\n        WHEN 9 THEN 'not identified'\n    END AS registration_kind,\n    COUNT(*) AS establishments,\n    AVG(active_jobs) AS avg_active_jobs\nFROM rais_establishments\nGROUP BY establishment_type_code\nORDER BY establishments DESC, registration_code ASC"
+    },
+    "error": null
+   },
+   {
+    "tool": "query",
+    "arguments": {
+     "sql": "SELECT DISTINCT establishment_type_code FROM rais_establishments ORDER BY establishment_type_code"
+    },
+    "error": null
+   },
+   {
+    "tool": "submit",
+    "arguments": {
+     "answer": "Grouped rais_establishments by establishment_type_code, counting rows and averaging active_jobs (AVG naturally includes zero-job establishments). Only three of the five listed kinds exist in the 2025 register: CNPJ (code 1) with 10,501,324 establishments averaging 5.533998 active jobs, CAEPF (code 5) with 2,799,020 establishments averaging 0.466817, and CNO (code 6) with 181,605 establishments averaging 3.028606. CEI (3) and not identified (9) have no establishments; results are ordered by establishment count descending.",
+     "sql": "SELECT\n    establishment_type_code AS registration_code,\n    CASE establishment_type_code\n        WHEN 1 THEN 'CNPJ'\n        WHEN 3 THEN 'CEI'\n        WHEN 5 THEN 'CAEPF'\n        WHEN 6 THEN 'CNO'\n        WHEN 9 THEN 'not identified'\n    END AS registration_kind,\n    COUNT(*) AS establishments,\n    AVG(active_jobs) AS avg_active_jobs\nFROM rais_establishments\nGROUP BY establishment_type_code\nORDER BY establishments DESC, registration_code ASC"
+    },
+    "error": null
+   }
+  ],
+  "sql": "SELECT\n    establishment_type_code AS registration_code,\n    CASE establishment_type_code\n        WHEN 1 THEN 'CNPJ'\n        WHEN 3 THEN 'CEI'\n        WHEN 5 THEN 'CAEPF'\n        WHEN 6 THEN 'CNO'\n        WHEN 9 THEN 'not identified'\n    END AS registration_kind,\n    COUNT(*) AS establishments,\n    AVG(active_jobs) AS avg_active_jobs\nFROM rais_establishments\nGROUP BY establishment_type_code\nORDER BY establishments DESC, registration_code ASC",
+  "answer": "Grouped rais_establishments by establishment_type_code, counting rows and averaging active_jobs (AVG naturally includes zero-job establishments). Only three of the five listed kinds exist in the 2025 register: CNPJ (code 1) with 10,501,324 establishments averaging 5.533998 active jobs, CAEPF (code 5) with 2,799,020 establishments averaging 0.466817, and CNO (code 6) with 181,605 establishments averaging 3.028606. CEI (3) and not identified (9) have no establishments; results are ordered by establishment count descending.",
+  "columns": [
+   "registration_code",
+   "registration_kind",
+   "establishments",
+   "avg_active_jobs"
+  ],
+  "rows": [
+   [
+    1,
+    "CNPJ",
+    10501324,
+    5.533998
+   ],
+   [
+    5,
+    "CAEPF",
+    2799020,
+    0.466817
+   ],
+   [
+    6,
+    "CNO",
+    181605,
+    3.028606
+   ]
+  ],
+  "error": null,
+  "seconds": 34.4
+ },
+ {
+  "id": "G07",
+  "model": "kimi-k3",
+  "steps": [
+   {
+    "tool": "list_tables",
+    "arguments": {},
+    "error": null
+   },
+   {
+    "tool": "columns",
+    "arguments": {
+     "table": "rais_establishments"
+    },
+    "error": null
+   },
+   {
+    "tool": "query",
+    "arguments": {
+     "sql": "SELECT municipality_code, COUNT(*) AS number_of_establishments\nFROM rais_establishments\nGROUP BY municipality_code\nORDER BY number_of_establishments DESC, municipality_code ASC\nLIMIT 10"
+    },
+    "error": null
+   },
+   {
+    "tool": "submit",
+    "arguments": {
+     "answer": "I counted all rows in rais_establishments per municipality_code (each record is one establishment, including negative-RAIS filings, so no filter was applied), then ordered by count descending and municipality code ascending, limited to 10. The top municipality is 355030 (São Paulo) with 1,171,075 establishments, followed by 330455 (Rio de Janeiro) with 377,678, 310620 (Belo Horizonte) with 236,051, 410690 (Curitiba) with 221,592, 530010 (Brasília) with 217,964, 520870 (Goiânia) with 144,975, 230440 (Fortaleza) with 142,920, 431490 (Porto Alegre) with 135,413, 292740 (Salvador) with 124,084, and 211130 (São Luís) with 98,453.",
+     "sql": "SELECT municipality_code, COUNT(*) AS number_of_establishments\nFROM rais_establishments\nGROUP BY municipality_code\nORDER BY number_of_establishments DESC, municipality_code ASC\nLIMIT 10"
+    },
+    "error": null
+   }
+  ],
+  "sql": "SELECT municipality_code, COUNT(*) AS number_of_establishments\nFROM rais_establishments\nGROUP BY municipality_code\nORDER BY number_of_establishments DESC, municipality_code ASC\nLIMIT 10",
+  "answer": "I counted all rows in rais_establishments per municipality_code (each record is one establishment, including negative-RAIS filings, so no filter was applied), then ordered by count descending and municipality code ascending, limited to 10. The top municipality is 355030 (São Paulo) with 1,171,075 establishments, followed by 330455 (Rio de Janeiro) with 377,678, 310620 (Belo Horizonte) with 236,051, 410690 (Curitiba) with 221,592, 530010 (Brasília) with 217,964, 520870 (Goiânia) with 144,975, 230440 (Fortaleza) with 142,920, 431490 (Porto Alegre) with 135,413, 292740 (Salvador) with 124,084, and 211130 (São Luís) with 98,453.",
+  "columns": [
+   "municipality_code",
+   "number_of_establishments"
+  ],
+  "rows": [
+   [
+    355030,
+    1171075
+   ],
+   [
+    330455,
+    377678
+   ],
+   [
+    310620,
+    236051
+   ],
+   [
+    410690,
+    221592
+   ],
+   [
+    530010,
+    217964
+   ],
+   [
+    520870,
+    144975
+   ],
+   [
+    230440,
+    142920
+   ],
+   [
+    431490,
+    135413
+   ],
+   [
+    292740,
+    124084
+   ],
+   [
+    211130,
+    98453
+   ]
+  ],
+  "error": null,
+  "seconds": 23.7
+ },
+ {
+  "id": "G08",
+  "model": "kimi-k3",
+  "steps": [
+   {
+    "tool": "list_tables",
+    "arguments": {},
+    "error": null
+   },
+   {
+    "tool": "columns",
+    "arguments": {
+     "table": "caged_movements"
+    },
+    "error": null
+   },
+   {
+    "tool": "query",
+    "arguments": {
+     "sql": "SELECT\n    employer_type_code,\n    CASE employer_type_code\n        WHEN 0 THEN 'company (CNPJ)'\n        WHEN 2 THEN 'individual (CPF)'\n    END AS employer_type_meaning,\n    COUNT(*) AS hires_with_wage,\n    AVG(wage) AS avg_monthly_wage_brl\nFROM caged_movements\nWHERE net_change = 1\n  AND employer_type_code IN (0, 2)\n  AND wage > 0\nGROUP BY employer_type_code\nORDER BY employer_type_code;"
+    },
+    "error": null
+   },
+   {
+    "tool": "submit",
+    "arguments": {
+     "answer": "Filtering caged_movements to hires (net_change = 1) with wage > 0 and employer_type_code in (0, 2), then grouping by employer type: companies (code 0) had 2,039,443 hires with a recorded wage averaging R$ 2,531.12 per month, while individuals (code 2) had 48,641 hires averaging R$ 2,355.31 per month. Companies pay on average about R$ 175.81 more per month than individual employers. Results are ordered by employer type code; code 9 is excluded by the IN filter.",
+     "sql": "SELECT\n    employer_type_code,\n    CASE employer_type_code\n        WHEN 0 THEN 'company (CNPJ)'\n        WHEN 2 THEN 'individual (CPF)'\n    END AS employer_type_meaning,\n    COUNT(*) AS hires_with_wage,\n    AVG(wage) AS avg_monthly_wage_brl\nFROM caged_movements\nWHERE net_change = 1\n  AND employer_type_code IN (0, 2)\n  AND wage > 0\nGROUP BY employer_type_code\nORDER BY employer_type_code;"
+    },
+    "error": null
+   }
+  ],
+  "sql": "SELECT\n    employer_type_code,\n    CASE employer_type_code\n        WHEN 0 THEN 'company (CNPJ)'\n        WHEN 2 THEN 'individual (CPF)'\n    END AS employer_type_meaning,\n    COUNT(*) AS hires_with_wage,\n    AVG(wage) AS avg_monthly_wage_brl\nFROM caged_movements\nWHERE net_change = 1\n  AND employer_type_code IN (0, 2)\n  AND wage > 0\nGROUP BY employer_type_code\nORDER BY employer_type_code;",
+  "answer": "Filtering caged_movements to hires (net_change = 1) with wage > 0 and employer_type_code in (0, 2), then grouping by employer type: companies (code 0) had 2,039,443 hires with a recorded wage averaging R$ 2,531.12 per month, while individuals (code 2) had 48,641 hires averaging R$ 2,355.31 per month. Companies pay on average about R$ 175.81 more per month than individual employers. Results are ordered by employer type code; code 9 is excluded by the IN filter.",
+  "columns": [
+   "employer_type_code",
+   "employer_type_meaning",
+   "hires_with_wage",
+   "avg_monthly_wage_brl"
+  ],
+  "rows": [
+   [
+    0,
+    "company (CNPJ)",
+    2039443,
+    2531.120372
+   ],
+   [
+    2,
+    "individual (CPF)",
+    48641,
+    2355.308118
+   ]
+  ],
+  "error": null,
+  "seconds": 28.3
+ },
+ {
+  "id": "G09",
+  "model": "kimi-k3",
+  "steps": [
+   {
+    "tool": "list_tables",
+    "arguments": {},
+    "error": null
+   },
+   {
+    "tool": "columns",
+    "arguments": {
+     "table": "caged_movements"
+    },
+    "error": null
+   },
+   {
+    "tool": "query",
+    "arguments": {
+     "sql": "SELECT DISTINCT reference_month FROM caged_movements;"
+    },
+    "error": null
+   },
+   {
+    "tool": "query",
+    "arguments": {
+     "sql": "SELECT\n    cnae_subclass,\n    COUNT(*) FILTER (net_change = 1)  AS hires,\n    COUNT(*) FILTER (net_change = -1) AS separations,\n    SUM(net_change)                   AS net_job_balance\nFROM caged_movements\nWHERE reference_month = 202610\nGROUP BY cnae_subclass\nHAVING COUNT(*) FILTER (net_change = 1) >= 2000\n   AND SUM(net_change) < 0\nORDER BY net_job_balance ASC, cnae_subclass ASC\nLIMIT 30;"
+    },
+    "error": null
+   },
+   {
+    "tool": "query",
+    "arguments": {
+     "sql": "SELECT cnae_subclass, LENGTH(cnae_subclass) AS len, COUNT(*) AS n\nFROM caged_movements\nWHERE LENGTH(cnae_subclass) <> 7\nGROUP BY cnae_subclass\nORDER BY cnae_subclass\nLIMIT 20;"
+    },
+    "error": null
+   },
+   {
+    "tool": "query",
+    "arguments": {
+     "sql": "SELECT net_job_balance, COUNT(*) AS n_subclasses, MIN(cnae_subclass) AS first_code, MAX(cnae_subclass) AS last_code\nFROM (\n    SELECT cnae_subclass, SUM(net_change) AS net_job_balance\n    FROM caged_movements\n    WHERE reference_month = 202610\n    GROUP BY cnae_subclass\n    HAVING COUNT(*) FILTER (net_change = 1) >= 2000 AND SUM(net_change) < 0\n) t\nWHERE net_job_balance >= -415\nGROUP BY net_job_balance\nORDER BY net_job_balance;"
+    },
+    "error": null
+   },
+   {
+    "tool": "submit",
+    "arguments": {
+     "sql": "SELECT\n    cnae_subclass,\n    COUNT(*) FILTER (net_change = 1)  AS hires,\n    COUNT(*) FILTER (net_change = -1) AS separations,\n    SUM(net_change)                   AS net_job_balance\nFROM caged_movements\nWHERE reference_month = 202610\nGROUP BY cnae_subclass\nHAVING COUNT(*) FILTER (net_change = 1) >= 2000\n   AND SUM(net_change) < 0\nORDER BY net_job_balance ASC, cnae_subclass ASC\nLIMIT 30;",
+     "answer": "Grouped October 2026 caged_movements (reference_month = 202610) by cnae_subclass, counted hires (net_change = 1) and separations (net_change = -1), and computed the net job balance as SUM(net_change). Kept only subclasses with at least 2,000 hires and a negative balance, then ordered from most negative upward with subclass code as tie-breaker, limited to 30 rows. The top result is subclass 4120400 (construction of buildings) with 62,276 hires, 71,788 separations, and a net balance of -9,512; the 30 returned balances run from -9,512 down to -411."
+    },
+    "error": null
+   }
+  ],
+  "sql": "SELECT\n    cnae_subclass,\n    COUNT(*) FILTER (net_change = 1)  AS hires,\n    COUNT(*) FILTER (net_change = -1) AS separations,\n    SUM(net_change)                   AS net_job_balance\nFROM caged_movements\nWHERE reference_month = 202610\nGROUP BY cnae_subclass\nHAVING COUNT(*) FILTER (net_change = 1) >= 2000\n   AND SUM(net_change) < 0\nORDER BY net_job_balance ASC, cnae_subclass ASC\nLIMIT 30;",
+  "answer": "Grouped October 2026 caged_movements (reference_month = 202610) by cnae_subclass, counted hires (net_change = 1) and separations (net_change = -1), and computed the net job balance as SUM(net_change). Kept only subclasses with at least 2,000 hires and a negative balance, then ordered from most negative upward with subclass code as tie-breaker, limited to 30 rows. The top result is subclass 4120400 (construction of buildings) with 62,276 hires, 71,788 separations, and a net balance of -9,512; the 30 returned balances run from -9,512 down to -411.",
+  "columns": [
+   "cnae_subclass",
+   "hires",
+   "separations",
+   "net_job_balance"
+  ],
+  "rows": [
+   [
+    "4120400",
+    62276,
+    71788,
+    -9512
+   ],
+   [
+    "4211101",
+    12473,
+    18328,
+    -5855
+   ],
+   [
+    "6209100",
+    4875,
+    9139,
+    -4264
+   ],
+   [
+    "7830200",
+    15950,
+    19135,
+    -3185
+   ],
+   [
+    "8220200",
+    29011,
+    32113,
+    -3102
+   ],
+   [
+    "134200",
+    4641,
+    7274,
+    -2633
+   ],
+   [
+    "6203100",
+    2503,
+    4383,
+    -1880
+   ],
+   [
+    "6204000",
+    3405,
+    5068,
+    -1663
+   ],
+   [
+    "1412601",
+    10351,
+    11991,
+    -1640
+   ],
+   [
+    "1531901",
+    2634,
+    4001,
+    -1367
+   ],
+   [
+    "1931400",
+    3026,
+    4378,
+    -1352
+   ],
+   [
+    "4299599",
+    6507,
+    7734,
+    -1227
+   ],
+   [
+    "6422100",
+    2429,
+    3537,
+    -1108
+   ],
+   [
+    "4213800",
+    3739,
+    4743,
+    -1004
+   ],
+   [
+    "131800",
+    3426,
+    4275,
+    -849
+   ],
+   [
+    "161003",
+    4329,
+    5028,
+    -699
+   ],
+   [
+    "4753900",
+    5085,
+    5744,
+    -659
+   ],
+   [
+    "4399103",
+    9094,
+    9732,
+    -638
+   ],
+   [
+    "8112500",
+    10266,
+    10899,
+    -633
+   ],
+   [
+    "2599399",
+    2696,
+    3324,
+    -628
+   ],
+   [
+    "6202300",
+    2779,
+    3372,
+    -593
+   ],
+   [
+    "2949299",
+    4109,
+    4686,
+    -577
+   ],
+   [
+    "121101",
+    2160,
+    2661,
+    -501
+   ],
+   [
+    "6201501",
+    4519,
+    5009,
+    -490
+   ],
+   [
+    "4313400",
+    4899,
+    5387,
+    -488
+   ],
+   [
+    "4744099",
+    12574,
+    13060,
+    -486
+   ],
+   [
+    "230600",
+    2028,
+    2505,
+    -477
+   ],
+   [
+    "4110700",
+    11333,
+    11786,
+    -453
+   ],
+   [
+    "2229302",
+    2386,
+    2819,
+    -433
+   ],
+   [
+    "8411600",
+    3017,
+    3428,
+    -411
+   ]
+  ],
+  "error": null,
+  "seconds": 53.9
+ },
+ {
+  "id": "G10",
+  "model": "kimi-k3",
+  "steps": [
+   {
+    "tool": "list_tables",
+    "arguments": {},
+    "error": null
+   },
+   {
+    "tool": "columns",
+    "arguments": {
+     "table": "caged_late"
+    },
+    "error": null
+   },
+   {
+    "tool": "query",
+    "arguments": {
+     "sql": "SELECT MIN(reference_month) AS min_ref, MAX(reference_month) AS max_ref,\n       MIN(declaration_month) AS min_decl, MAX(declaration_month) AS max_decl,\n       COUNT(*) AS n\nFROM caged_late;"
+    },
+    "error": null
+   },
+   {
+    "tool": "query",
+    "arguments": {
+     "sql": "SELECT DISTINCT declaration_month FROM caged_late ORDER BY 1;"
+    },
+    "error": null
+   },
+   {
+    "tool": "query",
+    "arguments": {
+     "sql": "SELECT\n    reference_month // 100 AS reference_year,\n    COUNT(*) AS late_movements,\n    AVG((declaration_month // 100 - reference_month // 100) * 12\n        + (declaration_month % 100 - reference_month % 100)) AS avg_lag_months\nFROM caged_late\nGROUP BY reference_month // 100\nORDER BY reference_year;"
+    },
+    "error": null
+   },
+   {
+    "tool": "submit",
+    "arguments": {
+     "answer": "From the caged_late table (late declarations made in October 2026, declaration_month = 202610), I grouped by the year part of reference_month and computed the lag as 12*(declaration year − reference year) + (declaration month − reference month). Reference year 2025 has 14,316 late movements with an average lag of 11.036742 months; reference year 2026 has 161,475 late movements with an average lag of 2.919145 months.",
+     "sql": "SELECT\n    reference_month // 100 AS reference_year,\n    COUNT(*) AS late_movements,\n    AVG((declaration_month // 100 - reference_month // 100) * 12\n        + (declaration_month % 100 - reference_month % 100)) AS avg_lag_months\nFROM caged_late\nGROUP BY reference_month // 100\nORDER BY reference_year;"
+    },
+    "error": null
+   }
+  ],
+  "sql": "SELECT\n    reference_month // 100 AS reference_year,\n    COUNT(*) AS late_movements,\n    AVG((declaration_month // 100 - reference_month // 100) * 12\n        + (declaration_month % 100 - reference_month % 100)) AS avg_lag_months\nFROM caged_late\nGROUP BY reference_month // 100\nORDER BY reference_year;",
+  "answer": "From the caged_late table (late declarations made in October 2026, declaration_month = 202610), I grouped by the year part of reference_month and computed the lag as 12*(declaration year − reference year) + (declaration month − reference month). Reference year 2025 has 14,316 late movements with an average lag of 11.036742 months; reference year 2026 has 161,475 late movements with an average lag of 2.919145 months.",
+  "columns": [
+   "reference_year",
+   "late_movements",
+   "avg_lag_months"
+  ],
+  "rows": [
+   [
+    2025,
+    14316,
+    11.036742
+   ],
+   [
+    2026,
+    161475,
+    2.919145
+   ]
+  ],
+  "error": null,
+  "seconds": 38.1
+ },
+ {
+  "id": "K01",
+  "model": "kimi-k3",
+  "steps": [
+   {
+    "tool": "list_tables",
+    "arguments": {},
+    "error": null
+   },
+   {
+    "tool": "columns",
+    "arguments": {
+     "table": "rais_jobs"
+    },
+    "error": null
+   },
+   {
+    "tool": "query",
+    "arguments": {
+     "sql": "SELECT\n  tenure_band_code,\n  CASE tenure_band_code\n    WHEN 1 THEN 'up to 2.9'\n    WHEN 2 THEN '3 to 5.9'\n    WHEN 3 THEN '6 to 11.9'\n    WHEN 4 THEN '12 to 23.9'\n    WHEN 5 THEN '24 to 35.9'\n    WHEN 6 THEN '36 to 59.9'\n    WHEN 7 THEN '60 to 119.9'\n    WHEN 8 THEN '120 or more'\n  END AS tenure_band_meaning,\n  COUNT(*) AS job_count\nFROM rais_jobs\nWHERE active_dec31 = 1\n  AND tenure_band_code <> 0\nGROUP BY tenure_band_code\nORDER BY tenure_band_code"
+    },
+    "error": null
+   },
+   {
+    "tool": "submit",
+    "arguments": {
+     "answer": "Filtered rais_jobs to active_dec31 = 1 and excluded tenure_band_code = 0 (ignored), then counted jobs per tenure band with the meaning from the code list. Among jobs active on December 31, 2025: up to 2.9 months 4,911,279; 3–5.9 months 5,220,785; 6–11.9 months 9,280,695; 12–23.9 months 9,629,119; 24–35.9 months 5,762,972; 36–59.9 months 7,394,405; 60–119.9 months 7,542,565; 120 or more months 10,895,099.",
+     "sql": "SELECT\n  tenure_band_code,\n  CASE tenure_band_code\n    WHEN 1 THEN 'up to 2.9'\n    WHEN 2 THEN '3 to 5.9'\n    WHEN 3 THEN '6 to 11.9'\n    WHEN 4 THEN '12 to 23.9'\n    WHEN 5 THEN '24 to 35.9'\n    WHEN 6 THEN '36 to 59.9'\n    WHEN 7 THEN '60 to 119.9'\n    WHEN 8 THEN '120 or more'\n  END AS tenure_band_meaning,\n  COUNT(*) AS job_count\nFROM rais_jobs\nWHERE active_dec31 = 1\n  AND tenure_band_code <> 0\nGROUP BY tenure_band_code\nORDER BY tenure_band_code"
+    },
+    "error": null
+   }
+  ],
+  "sql": "SELECT\n  tenure_band_code,\n  CASE tenure_band_code\n    WHEN 1 THEN 'up to 2.9'\n    WHEN 2 THEN '3 to 5.9'\n    WHEN 3 THEN '6 to 11.9'\n    WHEN 4 THEN '12 to 23.9'\n    WHEN 5 THEN '24 to 35.9'\n    WHEN 6 THEN '36 to 59.9'\n    WHEN 7 THEN '60 to 119.9'\n    WHEN 8 THEN '120 or more'\n  END AS tenure_band_meaning,\n  COUNT(*) AS job_count\nFROM rais_jobs\nWHERE active_dec31 = 1\n  AND tenure_band_code <> 0\nGROUP BY tenure_band_code\nORDER BY tenure_band_code",
+  "answer": "Filtered rais_jobs to active_dec31 = 1 and excluded tenure_band_code = 0 (ignored), then counted jobs per tenure band with the meaning from the code list. Among jobs active on December 31, 2025: up to 2.9 months 4,911,279; 3–5.9 months 5,220,785; 6–11.9 months 9,280,695; 12–23.9 months 9,629,119; 24–35.9 months 5,762,972; 36–59.9 months 7,394,405; 60–119.9 months 7,542,565; 120 or more months 10,895,099.",
+  "columns": [
+   "tenure_band_code",
+   "tenure_band_meaning",
+   "job_count"
+  ],
+  "rows": [
+   [
+    1,
+    "up to 2.9",
+    4911279
+   ],
+   [
+    2,
+    "3 to 5.9",
+    5220785
+   ],
+   [
+    3,
+    "6 to 11.9",
+    9280695
+   ],
+   [
+    4,
+    "12 to 23.9",
+    9629119
+   ],
+   [
+    5,
+    "24 to 35.9",
+    5762972
+   ],
+   [
+    6,
+    "36 to 59.9",
+    7394405
+   ],
+   [
+    7,
+    "60 to 119.9",
+    7542565
+   ],
+   [
+    8,
+    "120 or more",
+    10895099
+   ]
+  ],
+  "error": null,
+  "seconds": 26.1
+ },
+ {
+  "id": "K02",
+  "model": "kimi-k3",
+  "steps": [
+   {
+    "tool": "list_tables",
+    "arguments": {},
+    "error": null
+   },
+   {
+    "tool": "columns",
+    "arguments": {
+     "table": "rais_jobs"
+    },
+    "error": null
+   },
+   {
+    "tool": "columns",
+    "arguments": {
+     "table": "states"
+    },
+    "error": null
+   },
+   {
+    "tool": "query",
+    "arguments": {
+     "sql": "SELECT\n  s.state_name,\n  100.0 * SUM(CASE WHEN j.avg_pay_band_code BETWEEN 8 AND 12 THEN 1 ELSE 0 END) / COUNT(*) AS pct_above_5mw\nFROM rais_jobs j\nJOIN states s ON s.state_code = j.state_code\nWHERE j.active_dec31 = 1\n  AND j.state_code <> 99\nGROUP BY s.state_code, s.state_name\nORDER BY pct_above_5mw DESC, s.state_code"
+    },
+    "error": null
+   },
+   {
+    "tool": "submit",
+    "arguments": {
+     "answer": "Among jobs active on Dec 31, 2025 (active_dec31 = 1), I computed for each state the share of records with avg_pay_band_code 8–12 (above 5 minimum wages) over all active records of the state (including band 99), joining the states lookup for names and excluding state_code 99. Distrito Federal leads with 19.34%, followed by Amapa (13.36%) and Sao Paulo (12.46%); Alagoas is last (6.48%). Results are ordered by percentage descending with state code as tie-breaker.",
+     "sql": "SELECT\n  s.state_name,\n  100.0 * SUM(CASE WHEN j.avg_pay_band_code BETWEEN 8 AND 12 THEN 1 ELSE 0 END) / COUNT(*) AS pct_above_5mw\nFROM rais_jobs j\nJOIN states s ON s.state_code = j.state_code\nWHERE j.active_dec31 = 1\n  AND j.state_code <> 99\nGROUP BY s.state_code, s.state_name\nORDER BY pct_above_5mw DESC, s.state_code"
+    },
+    "error": null
+   }
+  ],
+  "sql": "SELECT\n  s.state_name,\n  100.0 * SUM(CASE WHEN j.avg_pay_band_code BETWEEN 8 AND 12 THEN 1 ELSE 0 END) / COUNT(*) AS pct_above_5mw\nFROM rais_jobs j\nJOIN states s ON s.state_code = j.state_code\nWHERE j.active_dec31 = 1\n  AND j.state_code <> 99\nGROUP BY s.state_code, s.state_name\nORDER BY pct_above_5mw DESC, s.state_code",
+  "answer": "Among jobs active on Dec 31, 2025 (active_dec31 = 1), I computed for each state the share of records with avg_pay_band_code 8–12 (above 5 minimum wages) over all active records of the state (including band 99), joining the states lookup for names and excluding state_code 99. Distrito Federal leads with 19.34%, followed by Amapa (13.36%) and Sao Paulo (12.46%); Alagoas is last (6.48%). Results are ordered by percentage descending with state code as tie-breaker.",
+  "columns": [
+   "state_name",
+   "pct_above_5mw"
+  ],
+  "rows": [
+   [
+    "Distrito Federal",
+    19.33893
+   ],
+   [
+    "Amapa",
+    13.363976
+   ],
+   [
+    "Sao Paulo",
+    12.458618
+   ],
+   [
+    "Roraima",
+    12.212309
+   ],
+   [
+    "Rio de Janeiro",
+    12.125299
+   ],
+   [
+    "Acre",
+    9.729661
+   ],
+   [
+    "Mato Grosso do Sul",
+    9.610071
+   ],
+   [
+    "Mato Grosso",
+    9.495932
+   ],
+   [
+    "Rio Grande do Sul",
+    9.366328
+   ],
+   [
+    "Rondonia",
+    9.330931
+   ],
+   [
+    "Santa Catarina",
+    9.026669
+   ],
+   [
+    "Sergipe",
+    8.98057
+   ],
+   [
+    "Para",
+    8.89946
+   ],
+   [
+    "Parana",
+    8.687383
+   ],
+   [
+    "Goias",
+    8.668378
+   ],
+   [
+    "Rio Grande do Norte",
+    8.35141
+   ],
+   [
+    "Amazonas",
+    7.957059
+   ],
+   [
+    "Tocantins",
+    7.841274
+   ],
+   [
+    "Espirito Santo",
+    7.737326
+   ],
+   [
+    "Pernambuco",
+    7.582316
+   ],
+   [
+    "Bahia",
+    7.294688
+   ],
+   [
+    "Ceara",
+    7.248621
+   ],
+   [
+    "Maranhao",
+    7.230698
+   ],
+   [
+    "Piaui",
+    7.003297
+   ],
+   [
+    "Minas Gerais",
+    6.988501
+   ],
+   [
+    "Paraiba",
+    6.690274
+   ],
+   [
+    "Alagoas",
+    6.480467
+   ]
+  ],
+  "error": null,
+  "seconds": 23.0
+ },
+ {
+  "id": "K03",
+  "model": "kimi-k3",
+  "steps": [
+   {
+    "tool": "list_tables",
+    "arguments": {},
+    "error": null
+   },
+   {
+    "tool": "columns",
+    "arguments": {
+     "table": "rais_jobs"
+    },
+    "error": null
+   },
+   {
+    "tool": "query",
+    "arguments": {
+     "sql": "SELECT\n    cnae_class,\n    COUNT(*) AS active_jobs,\n    AVG(CASE WHEN avg_monthly_pay > 0 THEN avg_monthly_pay END) AS avg_monthly_pay_reais\nFROM rais_jobs\nWHERE active_dec31 = 1\nGROUP BY cnae_class\nHAVING COUNT(*) > 100000\nORDER BY active_jobs DESC, cnae_class ASC\nLIMIT 30;"
+    },
+    "error": null
+   },
+   {
+    "tool": "query",
+    "arguments": {
+     "sql": "SELECT\n    COUNT(*) AS total_active,\n    COUNT(CASE WHEN avg_monthly_pay = 0 THEN 1 END) AS zero_pay,\n    AVG(avg_monthly_pay) AS avg_incl_zero,\n    AVG(avg_monthly_pay) FILTER (WHERE avg_monthly_pay > 0) AS avg_excl_zero\nFROM rais_jobs\nWHERE active_dec31 = 1 AND cnae_class = '84116';"
+    },
+    "error": null
+   },
+   {
+    "tool": "submit",
+    "arguments": {
+     "answer": "From rais_jobs, I filtered to jobs active on December 31, 2025 (active_dec31 = 1), grouped by the 5-digit CNAE 2.0 class, kept classes with more than 100,000 active job records, and computed the count of active records plus the average of avg_monthly_pay over records with pay > 0 (zero-pay records count in the total but not in the average). Ordered by active records descending, ties by class code ascending, limited to 30 rows. The largest class is 84116 with 9,055,346 active jobs and average pay of 5864.08 reais; the 30th is 14126 with 396,186 jobs and 2358.94 reais.",
+     "sql": "SELECT\n    cnae_class,\n    COUNT(*) AS active_jobs,\n    AVG(CASE WHEN avg_monthly_pay > 0 THEN avg_monthly_pay END) AS avg_monthly_pay_reais\nFROM rais_jobs\nWHERE active_dec31 = 1\nGROUP BY cnae_class\nHAVING COUNT(*) > 100000\nORDER BY active_jobs DESC, cnae_class ASC\nLIMIT 30;"
+    },
+    "error": null
+   }
+  ],
+  "sql": "SELECT\n    cnae_class,\n    COUNT(*) AS active_jobs,\n    AVG(CASE WHEN avg_monthly_pay > 0 THEN avg_monthly_pay END) AS avg_monthly_pay_reais\nFROM rais_jobs\nWHERE active_dec31 = 1\nGROUP BY cnae_class\nHAVING COUNT(*) > 100000\nORDER BY active_jobs DESC, cnae_class ASC\nLIMIT 30;",
+  "answer": "From rais_jobs, I filtered to jobs active on December 31, 2025 (active_dec31 = 1), grouped by the 5-digit CNAE 2.0 class, kept classes with more than 100,000 active job records, and computed the count of active records plus the average of avg_monthly_pay over records with pay > 0 (zero-pay records count in the total but not in the average). Ordered by active records descending, ties by class code ascending, limited to 30 rows. The largest class is 84116 with 9,055,346 active jobs and average pay of 5864.08 reais; the 30th is 14126 with 396,186 jobs and 2358.94 reais.",
+  "columns": [
+   "cnae_class",
+   "active_jobs",
+   "avg_monthly_pay_reais"
+  ],
+  "rows": [
+   [
+    "84116",
+    9055346,
+    5864.078521
+   ],
+   [
+    "86101",
+    1651774,
+    4282.150874
+   ],
+   [
+    "47113",
+    1619311,
+    2319.827398
+   ],
+   [
+    "56112",
+    1484260,
+    2283.039834
+   ],
+   [
+    "85139",
+    1399314,
+    4096.967096
+   ],
+   [
+    "49302",
+    1364525,
+    3307.071478
+   ],
+   [
+    "82113",
+    1006634,
+    4075.543611
+   ],
+   [
+    "41204",
+    999139,
+    2891.999772
+   ],
+   [
+    "84124",
+    747321,
+    5112.409889
+   ],
+   [
+    "81214",
+    674016,
+    1951.089416
+   ],
+   [
+    "47440",
+    656476,
+    2580.406951
+   ],
+   [
+    "47814",
+    636709,
+    2512.364795
+   ],
+   [
+    "80111",
+    614752,
+    2804.143573
+   ],
+   [
+    "47717",
+    607777,
+    2878.789785
+   ],
+   [
+    "86305",
+    596080,
+    3066.593244
+   ],
+   [
+    "84248",
+    568784,
+    9545.519188
+   ],
+   [
+    "78205",
+    558080,
+    2226.585351
+   ],
+   [
+    "81125",
+    553306,
+    2999.292771
+   ],
+   [
+    "45307",
+    517693,
+    2932.039461
+   ],
+   [
+    "82202",
+    480107,
+    2078.525133
+   ],
+   [
+    "94308",
+    473463,
+    3274.509421
+   ],
+   [
+    "82997",
+    458044,
+    3106.367112
+   ],
+   [
+    "84221",
+    443158,
+    8897.627343
+   ],
+   [
+    "47121",
+    434865,
+    2043.217649
+   ],
+   [
+    "56201",
+    431074,
+    2316.605126
+   ],
+   [
+    "85201",
+    415074,
+    5063.197199
+   ],
+   [
+    "10121",
+    405805,
+    2917.192933
+   ],
+   [
+    "47318",
+    405313,
+    2590.519455
+   ],
+   [
+    "01512",
+    397749,
+    2696.02451
+   ],
+   [
+    "14126",
+    396186,
+    2358.944729
+   ]
+  ],
+  "error": null,
+  "seconds": 33.7
+ },
+ {
+  "id": "K04",
+  "model": "kimi-k3",
+  "steps": [
+   {
+    "tool": "list_tables",
+    "arguments": {},
+    "error": null
+   },
+   {
+    "tool": "columns",
+    "arguments": {
+     "table": "rais_jobs"
+    },
+    "error": null
+   },
+   {
+    "tool": "columns",
+    "arguments": {
+     "table": "states"
+    },
+    "error": null
+   },
+   {
+    "tool": "query",
+    "arguments": {
+     "sql": "SELECT\n    s.region_name,\n    AVG(CASE WHEN j.education_code IN (9, 10, 11) THEN j.avg_monthly_pay END) AS avg_pay_college_plus,\n    AVG(CASE WHEN j.education_code = 7 THEN j.avg_monthly_pay END) AS avg_pay_secondary_complete,\n    AVG(CASE WHEN j.education_code IN (9, 10, 11) THEN j.avg_monthly_pay END)\n      / AVG(CASE WHEN j.education_code = 7 THEN j.avg_monthly_pay END) AS premium_ratio\nFROM rais_jobs j\nJOIN states s ON j.state_code = s.state_code\nWHERE j.active_dec31 = 1\n  AND j.avg_monthly_pay <> 0\n  AND j.state_code <> 99\nGROUP BY s.region_name\nORDER BY s.region_name;"
+    },
+    "error": null
+   },
+   {
+    "tool": "submit",
+    "arguments": {
+     "sql": "SELECT\n    s.region_name,\n    AVG(CASE WHEN j.education_code IN (9, 10, 11) THEN j.avg_monthly_pay END) AS avg_pay_college_plus,\n    AVG(CASE WHEN j.education_code = 7 THEN j.avg_monthly_pay END) AS avg_pay_secondary_complete,\n    AVG(CASE WHEN j.education_code IN (9, 10, 11) THEN j.avg_monthly_pay END)\n      / AVG(CASE WHEN j.education_code = 7 THEN j.avg_monthly_pay END) AS premium_ratio\nFROM rais_jobs j\nJOIN states s ON j.state_code = s.state_code\nWHERE j.active_dec31 = 1\n  AND j.avg_monthly_pay <> 0\n  AND j.state_code <> 99\nGROUP BY s.region_name\nORDER BY s.region_name;",
+     "answer": "Filtered rais_jobs to jobs active on Dec 31, 2025 with avg_monthly_pay <> 0, joined state_code to states (dropping code 99), and averaged nominal avg_monthly_pay per region for education_code 9/10/11 vs 7, taking their ratio. Premiums (college+/secondary): Center-West 9062.75/2950.04 = 3.07; North 7222.92/2720.90 = 2.65; Northeast 6245.99/2404.21 = 2.60; South 7217.68/3045.82 = 2.37; Southeast 8322.37/3009.41 = 2.77, ordered by region name."
+    },
+    "error": null
+   }
+  ],
+  "sql": "SELECT\n    s.region_name,\n    AVG(CASE WHEN j.education_code IN (9, 10, 11) THEN j.avg_monthly_pay END) AS avg_pay_college_plus,\n    AVG(CASE WHEN j.education_code = 7 THEN j.avg_monthly_pay END) AS avg_pay_secondary_complete,\n    AVG(CASE WHEN j.education_code IN (9, 10, 11) THEN j.avg_monthly_pay END)\n      / AVG(CASE WHEN j.education_code = 7 THEN j.avg_monthly_pay END) AS premium_ratio\nFROM rais_jobs j\nJOIN states s ON j.state_code = s.state_code\nWHERE j.active_dec31 = 1\n  AND j.avg_monthly_pay <> 0\n  AND j.state_code <> 99\nGROUP BY s.region_name\nORDER BY s.region_name;",
+  "answer": "Filtered rais_jobs to jobs active on Dec 31, 2025 with avg_monthly_pay <> 0, joined state_code to states (dropping code 99), and averaged nominal avg_monthly_pay per region for education_code 9/10/11 vs 7, taking their ratio. Premiums (college+/secondary): Center-West 9062.75/2950.04 = 3.07; North 7222.92/2720.90 = 2.65; Northeast 6245.99/2404.21 = 2.60; South 7217.68/3045.82 = 2.37; Southeast 8322.37/3009.41 = 2.77, ordered by region name.",
+  "columns": [
+   "region_name",
+   "avg_pay_college_plus",
+   "avg_pay_secondary_complete",
+   "premium_ratio"
+  ],
+  "rows": [
+   [
+    "Center-West",
+    9062.754751,
+    2950.041851,
+    3.072077
+   ],
+   [
+    "North",
+    7222.921909,
+    2720.899802,
+    2.654608
+   ],
+   [
+    "Northeast",
+    6245.988168,
+    2404.206871,
+    2.597941
+   ],
+   [
+    "South",
+    7217.677033,
+    3045.8195,
+    2.3697
+   ],
+   [
+    "Southeast",
+    8322.365433,
+    3009.410624,
+    2.765447
+   ]
+  ],
+  "error": null,
+  "seconds": 31.3
+ },
+ {
+  "id": "K05",
+  "model": "kimi-k3",
+  "steps": [
+   {
+    "tool": "list_tables",
+    "arguments": {},
+    "error": null
+   },
+   {
+    "tool": "columns",
+    "arguments": {
+     "table": "rais_jobs"
+    },
+    "error": null
+   },
+   {
+    "tool": "query",
+    "arguments": {
+     "sql": "SELECT\n    nationality_code,\n    COUNT(*) AS active_job_records,\n    AVG(avg_monthly_pay) FILTER (WHERE avg_monthly_pay <> 0) AS avg_nominal_avg_monthly_pay\nFROM rais_jobs\nWHERE active_dec31 = 1\n  AND nationality_code NOT IN (10, 20)\n  AND nationality_code <> -1\nGROUP BY nationality_code\nORDER BY active_job_records DESC, nationality_code ASC\nLIMIT 10;"
+    },
+    "error": null
+   },
+   {
+    "tool": "submit",
+    "arguments": {
+     "sql": "SELECT\n    nationality_code,\n    COUNT(*) AS active_job_records,\n    AVG(avg_monthly_pay) FILTER (WHERE avg_monthly_pay <> 0) AS avg_nominal_avg_monthly_pay\nFROM rais_jobs\nWHERE active_dec31 = 1\n  AND nationality_code NOT IN (10, 20)\n  AND nationality_code <> -1\nGROUP BY nationality_code\nORDER BY active_job_records DESC, nationality_code ASC\nLIMIT 10;",
+     "answer": "I filtered rais_jobs to active jobs (active_dec31 = 1) with foreign nationality codes (not in 10, 20 and not -1), grouped by nationality_code, counted records and averaged avg_monthly_pay excluding zero-pay records via a FILTER clause, then ordered by count descending (ties by code ascending) and kept the top 10. The top foreign nationalities are: 26 Venezuelan (207,165 records, avg pay 2439.68), 40 Haitian (53,387, 2606.34), 54 Cuban (31,580, 2761.05), 21 Argentine (20,011, 7284.98), 24 Paraguayan (17,475, 2907.82), 22 Bolivian (9,091, 5196.80), 60 Angolan (8,182, 2959.49), 43 Korean (8,126, 3072.06), 49 other Asian (7,809, 4134.99), 28 Peruvian (6,819, 8956.21)."
+    },
+    "error": null
+   }
+  ],
+  "sql": "SELECT\n    nationality_code,\n    COUNT(*) AS active_job_records,\n    AVG(avg_monthly_pay) FILTER (WHERE avg_monthly_pay <> 0) AS avg_nominal_avg_monthly_pay\nFROM rais_jobs\nWHERE active_dec31 = 1\n  AND nationality_code NOT IN (10, 20)\n  AND nationality_code <> -1\nGROUP BY nationality_code\nORDER BY active_job_records DESC, nationality_code ASC\nLIMIT 10;",
+  "answer": "I filtered rais_jobs to active jobs (active_dec31 = 1) with foreign nationality codes (not in 10, 20 and not -1), grouped by nationality_code, counted records and averaged avg_monthly_pay excluding zero-pay records via a FILTER clause, then ordered by count descending (ties by code ascending) and kept the top 10. The top foreign nationalities are: 26 Venezuelan (207,165 records, avg pay 2439.68), 40 Haitian (53,387, 2606.34), 54 Cuban (31,580, 2761.05), 21 Argentine (20,011, 7284.98), 24 Paraguayan (17,475, 2907.82), 22 Bolivian (9,091, 5196.80), 60 Angolan (8,182, 2959.49), 43 Korean (8,126, 3072.06), 49 other Asian (7,809, 4134.99), 28 Peruvian (6,819, 8956.21).",
+  "columns": [
+   "nationality_code",
+   "active_job_records",
+   "avg_nominal_avg_monthly_pay"
+  ],
+  "rows": [
+   [
+    26,
+    207165,
+    2439.684745
+   ],
+   [
+    40,
+    53387,
+    2606.33662
+   ],
+   [
+    54,
+    31580,
+    2761.054738
+   ],
+   [
+    21,
+    20011,
+    7284.976234
+   ],
+   [
+    24,
+    17475,
+    2907.820266
+   ],
+   [
+    22,
+    9091,
+    5196.796341
+   ],
+   [
+    60,
+    8182,
+    2959.490207
+   ],
+   [
+    43,
+    8126,
+    3072.063722
+   ],
+   [
+    49,
+    7809,
+    4134.993712
+   ],
+   [
+    28,
+    6819,
+    8956.212573
+   ]
+  ],
+  "error": null,
+  "seconds": 32.8
+ },
+ {
+  "id": "K06",
+  "model": "kimi-k3",
+  "steps": [
+   {
+    "tool": "list_tables",
+    "arguments": {},
+    "error": null
+   },
+   {
+    "tool": "columns",
+    "arguments": {
+     "table": "rais_establishments"
+    },
+    "error": null
+   },
+   {
+    "tool": "query",
+    "arguments": {
+     "sql": "SELECT establishment_size_code, COUNT(*) AS n, SUM(CASE WHEN pat_flag = 1 THEN 1 ELSE 0 END) AS pat_n FROM rais_establishments GROUP BY establishment_size_code ORDER BY establishment_size_code"
+    },
+    "error": null
+   },
+   {
+    "tool": "query",
+    "arguments": {
+     "sql": "SELECT pat_flag, COUNT(*) AS n FROM rais_establishments GROUP BY pat_flag ORDER BY pat_flag"
+    },
+    "error": null
+   },
+   {
+    "tool": "query",
+    "arguments": {
+     "sql": "SELECT establishment_size_code, COUNT(*) AS establishments, 100.0 * SUM(CASE WHEN pat_flag = 1 THEN 1 ELSE 0 END) / COUNT(*) AS pct_pat_participants FROM rais_establishments GROUP BY establishment_size_code ORDER BY establishment_size_code"
+    },
+    "error": null
+   },
+   {
+    "tool": "submit",
+    "arguments": {
+     "answer": "Grouped all 13,481,949 establishments in rais_establishments by establishment_size_code and computed 100 * share with pat_flag = 1 over all establishments of the class. The result lists all 10 size classes ordered by code (1: 9,244,579; 2: 2,737,481; 3: 716,808; 4: 409,651; 5: 233,062; 6: 73,537; 7: 40,130; 8: 14,017; 9: 6,882; 10: 5,802 establishments). The PAT participation percentage is 0.0 in every class because pat_flag is uniformly 9 (not informed) for all establishments in the 2025 register, so no establishment has pat_flag = 1.",
+     "sql": "SELECT establishment_size_code, COUNT(*) AS establishments, 100.0 * SUM(CASE WHEN pat_flag = 1 THEN 1 ELSE 0 END) / COUNT(*) AS pct_pat_participants FROM rais_establishments GROUP BY establishment_size_code ORDER BY establishment_size_code"
+    },
+    "error": null
+   }
+  ],
+  "sql": "SELECT establishment_size_code, COUNT(*) AS establishments, 100.0 * SUM(CASE WHEN pat_flag = 1 THEN 1 ELSE 0 END) / COUNT(*) AS pct_pat_participants FROM rais_establishments GROUP BY establishment_size_code ORDER BY establishment_size_code",
+  "answer": "Grouped all 13,481,949 establishments in rais_establishments by establishment_size_code and computed 100 * share with pat_flag = 1 over all establishments of the class. The result lists all 10 size classes ordered by code (1: 9,244,579; 2: 2,737,481; 3: 716,808; 4: 409,651; 5: 233,062; 6: 73,537; 7: 40,130; 8: 14,017; 9: 6,882; 10: 5,802 establishments). The PAT participation percentage is 0.0 in every class because pat_flag is uniformly 9 (not informed) for all establishments in the 2025 register, so no establishment has pat_flag = 1.",
+  "columns": [
+   "establishment_size_code",
+   "establishments",
+   "pct_pat_participants"
+  ],
+  "rows": [
+   [
+    1,
+    9244579,
+    0.0
+   ],
+   [
+    2,
+    2737481,
+    0.0
+   ],
+   [
+    3,
+    716808,
+    0.0
+   ],
+   [
+    4,
+    409651,
+    0.0
+   ],
+   [
+    5,
+    233062,
+    0.0
+   ],
+   [
+    6,
+    73537,
+    0.0
+   ],
+   [
+    7,
+    40130,
+    0.0
+   ],
+   [
+    8,
+    14017,
+    0.0
+   ],
+   [
+    9,
+    6882,
+    0.0
+   ],
+   [
+    10,
+    5802,
+    0.0
+   ]
+  ],
+  "error": null,
+  "seconds": 34.1
+ },
+ {
+  "id": "K07",
+  "model": "kimi-k3",
+  "steps": [
+   {
+    "tool": "list_tables",
+    "arguments": {},
+    "error": null
+   },
+   {
+    "tool": "columns",
+    "arguments": {
+     "table": "rais_establishments"
+    },
+    "error": null
+   },
+   {
+    "tool": "query",
+    "arguments": {
+     "sql": "SELECT ibge_subsector_code,\n       SUM(active_jobs) AS active_jobs,\n       SUM(clt_jobs) AS clt_jobs,\n       SUM(statutory_jobs) AS statutory_jobs,\n       100.0 * SUM(statutory_jobs) / SUM(active_jobs) AS statutory_pct\nFROM rais_establishments\nWHERE ibge_subsector_code NOT IN (98, 99)\nGROUP BY ibge_subsector_code\nORDER BY ibge_subsector_code"
+    },
+    "error": null
+   },
+   {
+    "tool": "submit",
+    "arguments": {
+     "answer": "Grouped rais_establishments by ibge_subsector_code (excluding ignored codes 98 and 99), summed the declared active_jobs, clt_jobs and statutory_jobs, and computed statutory_pct = 100 * SUM(statutory_jobs) / SUM(active_jobs). The 25 subsectors range from nearly 0% statutory in industry up to 72.97% in public administration (code 24) and 23.07% in education (code 23).",
+     "sql": "SELECT ibge_subsector_code,\n       SUM(active_jobs) AS active_jobs,\n       SUM(clt_jobs) AS clt_jobs,\n       SUM(statutory_jobs) AS statutory_jobs,\n       100.0 * SUM(statutory_jobs) / SUM(active_jobs) AS statutory_pct\nFROM rais_establishments\nWHERE ibge_subsector_code NOT IN (98, 99)\nGROUP BY ibge_subsector_code\nORDER BY ibge_subsector_code"
+    },
+    "error": null
+   }
+  ],
+  "sql": "SELECT ibge_subsector_code,\n       SUM(active_jobs) AS active_jobs,\n       SUM(clt_jobs) AS clt_jobs,\n       SUM(statutory_jobs) AS statutory_jobs,\n       100.0 * SUM(statutory_jobs) / SUM(active_jobs) AS statutory_pct\nFROM rais_establishments\nWHERE ibge_subsector_code NOT IN (98, 99)\nGROUP BY ibge_subsector_code\nORDER BY ibge_subsector_code",
+  "answer": "Grouped rais_establishments by ibge_subsector_code (excluding ignored codes 98 and 99), summed the declared active_jobs, clt_jobs and statutory_jobs, and computed statutory_pct = 100 * SUM(statutory_jobs) / SUM(active_jobs). The 25 subsectors range from nearly 0% statutory in industry up to 72.97% in public administration (code 24) and 23.07% in education (code 23).",
+  "columns": [
+   "ibge_subsector_code",
+   "active_jobs",
+   "clt_jobs",
+   "statutory_jobs",
+   "statutory_pct"
+  ],
+  "rows": [
+   [
+    1,
+    290035,
+    290014,
+    21,
+    0.007241
+   ],
+   [
+    2,
+    413858,
+    413842,
+    16,
+    0.003866
+   ],
+   [
+    3,
+    802848,
+    802839,
+    9,
+    0.001121
+   ],
+   [
+    4,
+    713429,
+    713429,
+    0,
+    0.0
+   ],
+   [
+    5,
+    294985,
+    294984,
+    1,
+    0.000339
+   ],
+   [
+    6,
+    577673,
+    577673,
+    0,
+    0.0
+   ],
+   [
+    7,
+    454428,
+    454428,
+    0,
+    0.0
+   ],
+   [
+    8,
+    360311,
+    360056,
+    255,
+    0.070772
+   ],
+   [
+    9,
+    339845,
+    339775,
+    70,
+    0.020598
+   ],
+   [
+    10,
+    1087604,
+    1087176,
+    428,
+    0.039353
+   ],
+   [
+    11,
+    806668,
+    806668,
+    0,
+    0.0
+   ],
+   [
+    12,
+    270256,
+    270256,
+    0,
+    0.0
+   ],
+   [
+    13,
+    2518096,
+    2518093,
+    3,
+    0.000119
+   ],
+   [
+    14,
+    538583,
+    511376,
+    27207,
+    5.051589
+   ],
+   [
+    15,
+    2785007,
+    2781415,
+    3592,
+    0.128976
+   ],
+   [
+    16,
+    8395791,
+    8395661,
+    130,
+    0.001548
+   ],
+   [
+    17,
+    2162375,
+    2162323,
+    52,
+    0.002405
+   ],
+   [
+    18,
+    1045435,
+    1040194,
+    5241,
+    0.501322
+   ],
+   [
+    19,
+    8368261,
+    8340724,
+    27537,
+    0.329065
+   ],
+   [
+    20,
+    3217089,
+    3214577,
+    2512,
+    0.078083
+   ],
+   [
+    21,
+    4739638,
+    4635396,
+    104242,
+    2.199366
+   ],
+   [
+    22,
+    3223068,
+    3026761,
+    196307,
+    6.090688
+   ],
+   [
+    23,
+    3567247,
+    2744407,
+    822840,
+    23.066527
+   ],
+   [
+    24,
+    11184166,
+    3023351,
+    8160815,
+    72.967578
+   ],
+   [
+    25,
+    1810979,
+    1809714,
+    1265,
+    0.069852
+   ]
+  ],
+  "error": null,
+  "seconds": 22.1
+ },
+ {
+  "id": "K08",
+  "model": "kimi-k3",
+  "steps": [
+   {
+    "tool": "list_tables",
+    "arguments": {},
+    "error": null
+   },
+   {
+    "tool": "columns",
+    "arguments": {
+     "table": "caged_movements"
+    },
+    "error": null
+   },
+   {
+    "tool": "query",
+    "arguments": {
+     "sql": "SELECT \n    part_time_flag,\n    AVG(wage) AS avg_monthly_hiring_wage,\n    AVG(weekly_hours) AS avg_weekly_hours\nFROM caged_movements\nWHERE net_change = 1\n  AND wage > 0\n  AND part_time_flag <> 9\nGROUP BY part_time_flag\nORDER BY part_time_flag;"
+    },
+    "error": null
+   },
+   {
+    "tool": "submit",
+    "arguments": {
+     "answer": "Filtered caged_movements (October 2026) to hires (net_change = 1) with wage > 0, excluding part_time_flag = 9, then averaged wage and weekly_hours by part_time_flag. Non-part-time hires (flag 0): average monthly hiring wage ≈ 2499.79 reais and ≈ 42.45 weekly hours. Part-time hires (flag 1): average monthly hiring wage ≈ 2184.22 reais and ≈ 25.39 weekly hours.",
+     "sql": "SELECT \n    part_time_flag,\n    AVG(wage) AS avg_monthly_hiring_wage,\n    AVG(weekly_hours) AS avg_weekly_hours\nFROM caged_movements\nWHERE net_change = 1\n  AND wage > 0\n  AND part_time_flag <> 9\nGROUP BY part_time_flag\nORDER BY part_time_flag;"
+    },
+    "error": null
+   }
+  ],
+  "sql": "SELECT \n    part_time_flag,\n    AVG(wage) AS avg_monthly_hiring_wage,\n    AVG(weekly_hours) AS avg_weekly_hours\nFROM caged_movements\nWHERE net_change = 1\n  AND wage > 0\n  AND part_time_flag <> 9\nGROUP BY part_time_flag\nORDER BY part_time_flag;",
+  "answer": "Filtered caged_movements (October 2026) to hires (net_change = 1) with wage > 0, excluding part_time_flag = 9, then averaged wage and weekly_hours by part_time_flag. Non-part-time hires (flag 0): average monthly hiring wage ≈ 2499.79 reais and ≈ 42.45 weekly hours. Part-time hires (flag 1): average monthly hiring wage ≈ 2184.22 reais and ≈ 25.39 weekly hours.",
+  "columns": [
+   "part_time_flag",
+   "avg_monthly_hiring_wage",
+   "avg_weekly_hours"
+  ],
+  "rows": [
+   [
+    0,
+    2499.785987,
+    42.450644
+   ],
+   [
+    1,
+    2184.224998,
+    25.388482
+   ]
+  ],
+  "error": null,
+  "seconds": 23.9
+ },
+ {
+  "id": "K09",
+  "model": "kimi-k3",
+  "steps": [
+   {
+    "tool": "list_tables",
+    "arguments": {},
+    "error": null
+   },
+   {
+    "tool": "columns",
+    "arguments": {
+     "table": "caged_movements"
+    },
+    "error": null
+   },
+   {
+    "tool": "columns",
+    "arguments": {
+     "table": "cnae_sections"
+    },
+    "error": null
+   },
+   {
+    "tool": "query",
+    "arguments": {
+     "sql": "SELECT DISTINCT reference_month FROM caged_movements;"
+    },
+    "error": null
+   },
+   {
+    "tool": "query",
+    "arguments": {
+     "sql": "SELECT DISTINCT m.cnae_section FROM caged_movements m LEFT JOIN cnae_sections s ON m.cnae_section = s.cnae_section WHERE s.cnae_section IS NULL;"
+    },
+    "error": null
+   },
+   {
+    "tool": "query",
+    "arguments": {
+     "sql": "SELECT\n  m.cnae_section,\n  s.section_name,\n  COUNT(*) AS total_hires,\n  100.0 * SUM(CASE WHEN m.movement_type_code = 10 THEN 1 ELSE 0 END) / COUNT(*) AS first_job_share_pct\nFROM caged_movements m\nJOIN cnae_sections s ON m.cnae_section = s.cnae_section\nWHERE m.net_change = 1\nGROUP BY m.cnae_section, s.section_name\nORDER BY first_job_share_pct DESC, m.cnae_section;"
+    },
+    "error": null
+   },
+   {
+    "tool": "query",
+    "arguments": {
+     "sql": "SELECT movement_type_code, COUNT(*) AS n FROM caged_movements GROUP BY movement_type_code ORDER BY movement_type_code;"
+    },
+    "error": null
+   },
+   {
+    "tool": "query",
+    "arguments": {
+     "sql": "SELECT net_change, movement_type_code, COUNT(*) AS n FROM caged_movements GROUP BY net_change, movement_type_code ORDER BY net_change DESC, movement_type_code;"
+    },
+    "error": null
+   },
+   {
+    "tool": "query",
+    "arguments": {
+     "sql": "SELECT DISTINCT reference_month FROM caged_late ORDER BY 1;"
+    },
+    "error": null
+   },
+   {
+    "tool": "query",
+    "arguments": {
+     "sql": "SELECT net_change, movement_type_code, COUNT(*) AS n FROM caged_late GROUP BY net_change, movement_type_code ORDER BY 1 DESC, 2;"
+    },
+    "error": null
+   },
+   {
+    "tool": "submit",
+    "arguments": {
+     "sql": "SELECT\n  m.cnae_section,\n  s.section_name,\n  COUNT(*) AS total_hires,\n  100.0 * SUM(CASE WHEN m.movement_type_code = 10 THEN 1 ELSE 0 END) / COUNT(*) AS first_job_share_pct\nFROM caged_movements m\nJOIN cnae_sections s ON m.cnae_section = s.cnae_section\nWHERE m.net_change = 1\nGROUP BY m.cnae_section, s.section_name\nORDER BY first_job_share_pct DESC, m.cnae_section;",
+     "answer": "I used caged_movements (all rows are reference month 202610, confirmed via DISTINCT reference_month) filtered to hires (net_change = 1), joined to cnae_sections for names, and computed 100 * count(movement_type_code = 10) / count(*) per section, with unknown-type hires (codes 97/99) kept in the denominator. The result has one row per section (22 sections) with total hires and first-job share; in this dataset no hire carries movement_type_code 10 (hires are only coded 35 or 97, and caged_late covers only earlier months), so every section's first-job share is exactly 0.0%, and the tie-break orders sections alphabetically from A (83,958 hires) to Z (11 hires)."
+    },
+    "error": null
+   }
+  ],
+  "sql": "SELECT\n  m.cnae_section,\n  s.section_name,\n  COUNT(*) AS total_hires,\n  100.0 * SUM(CASE WHEN m.movement_type_code = 10 THEN 1 ELSE 0 END) / COUNT(*) AS first_job_share_pct\nFROM caged_movements m\nJOIN cnae_sections s ON m.cnae_section = s.cnae_section\nWHERE m.net_change = 1\nGROUP BY m.cnae_section, s.section_name\nORDER BY first_job_share_pct DESC, m.cnae_section;",
+  "answer": "I used caged_movements (all rows are reference month 202610, confirmed via DISTINCT reference_month) filtered to hires (net_change = 1), joined to cnae_sections for names, and computed 100 * count(movement_type_code = 10) / count(*) per section, with unknown-type hires (codes 97/99) kept in the denominator. The result has one row per section (22 sections) with total hires and first-job share; in this dataset no hire carries movement_type_code 10 (hires are only coded 35 or 97, and caged_late covers only earlier months), so every section's first-job share is exactly 0.0%, and the tie-break orders sections alphabetically from A (83,958 hires) to Z (11 hires).",
+  "columns": [
+   "cnae_section",
+   "section_name",
+   "total_hires",
+   "first_job_share_pct"
+  ],
+  "rows": [
+   [
+    "A",
+    "Agriculture, livestock, forestry, fishing",
+    83958,
+    0.0
+   ],
+   [
+    "B",
+    "Mining and quarrying",
+    5542,
+    0.0
+   ],
+   [
+    "C",
+    "Manufacturing",
+    279752,
+    0.0
+   ],
+   [
+    "D",
+    "Electricity and gas",
+    2555,
+    0.0
+   ],
+   [
+    "E",
+    "Water, sewage, waste management",
+    12934,
+    0.0
+   ],
+   [
+    "F",
+    "Construction",
+    193698,
+    0.0
+   ],
+   [
+    "G",
+    "Wholesale and retail trade, vehicle repair",
+    508078,
+    0.0
+   ],
+   [
+    "H",
+    "Transport, storage and mail",
+    136553,
+    0.0
+   ],
+   [
+    "I",
+    "Accommodation and food services",
+    143654,
+    0.0
+   ],
+   [
+    "J",
+    "Information and communication",
+    34596,
+    0.0
+   ],
+   [
+    "K",
+    "Financial and insurance activities",
+    19414,
+    0.0
+   ],
+   [
+    "L",
+    "Real estate",
+    7532,
+    0.0
+   ],
+   [
+    "M",
+    "Professional, scientific and technical",
+    77377,
+    0.0
+   ],
+   [
+    "N",
+    "Administrative and support services",
+    395186,
+    0.0
+   ],
+   [
+    "O",
+    "Public administration, defense, social security",
+    4033,
+    0.0
+   ],
+   [
+    "P",
+    "Education",
+    43260,
+    0.0
+   ],
+   [
+    "Q",
+    "Human health and social services",
+    105824,
+    0.0
+   ],
+   [
+    "R",
+    "Arts, culture, sports, recreation",
+    16057,
+    0.0
+   ],
+   [
+    "S",
+    "Other services",
+    37508,
+    0.0
+   ],
+   [
+    "T",
+    "Domestic services",
+    140,
+    0.0
+   ],
+   [
+    "U",
+    "International organizations",
+    40,
+    0.0
+   ],
+   [
+    "Z",
+    "Not identified",
+    11,
+    0.0
+   ]
+  ],
+  "error": null,
+  "seconds": 68.7
+ },
+ {
+  "id": "K10",
+  "model": "kimi-k3",
+  "steps": [
+   {
+    "tool": "list_tables",
+    "arguments": {},
+    "error": null
+   },
+   {
+    "tool": "columns",
+    "arguments": {
+     "table": "caged_deleted"
+    },
+    "error": null
+   },
+   {
+    "tool": "columns",
+    "arguments": {
+     "table": "cnae_sections"
+    },
+    "error": null
+   },
+   {
+    "tool": "query",
+    "arguments": {
+     "sql": "SELECT deletion_month, deletion_flag, COUNT(*) AS n\nFROM caged_deleted\nGROUP BY deletion_month, deletion_flag\nORDER BY 1, 2;"
+    },
+    "error": null
+   },
+   {
+    "tool": "query",
+    "arguments": {
+     "sql": "SELECT\n  d.cnae_section,\n  s.section_name,\n  COUNT(*) AS deletions,\n  SUM(d.net_change) AS net_balance\nFROM caged_deleted d\nLEFT JOIN cnae_sections s ON s.cnae_section = d.cnae_section\nWHERE d.deletion_flag = 1\nGROUP BY d.cnae_section, s.section_name\nORDER BY deletions DESC, d.cnae_section;"
+    },
+    "error": null
+   },
+   {
+    "tool": "query",
+    "arguments": {
+     "sql": "SELECT net_change, COUNT(*) AS n FROM caged_deleted WHERE deletion_flag = 1 GROUP BY net_change;"
+    },
+    "error": null
+   },
+   {
+    "tool": "submit",
+    "arguments": {
+     "answer": "Filtered caged_deleted to deleted records (deletion_flag = 1, all in deletion_month 202610), joined to cnae_sections for names, counted rows and summed net_change per section. Administrative and support services (N) leads with 815 deletions, followed by Transport/storage/mail (H, 415) and Wholesale/retail trade (G, 217); since every deleted record was a hire (net_change = 1), each section's net balance equals its deletion count, totaling 1,998 deletions and +1,998 net balance across 19 sections.",
+     "sql": "SELECT\n  d.cnae_section,\n  s.section_name,\n  COUNT(*) AS deletions,\n  SUM(d.net_change) AS net_balance\nFROM caged_deleted d\nLEFT JOIN cnae_sections s ON s.cnae_section = d.cnae_section\nWHERE d.deletion_flag = 1\nGROUP BY d.cnae_section, s.section_name\nORDER BY deletions DESC, d.cnae_section;"
+    },
+    "error": null
+   }
+  ],
+  "sql": "SELECT\n  d.cnae_section,\n  s.section_name,\n  COUNT(*) AS deletions,\n  SUM(d.net_change) AS net_balance\nFROM caged_deleted d\nLEFT JOIN cnae_sections s ON s.cnae_section = d.cnae_section\nWHERE d.deletion_flag = 1\nGROUP BY d.cnae_section, s.section_name\nORDER BY deletions DESC, d.cnae_section;",
+  "answer": "Filtered caged_deleted to deleted records (deletion_flag = 1, all in deletion_month 202610), joined to cnae_sections for names, counted rows and summed net_change per section. Administrative and support services (N) leads with 815 deletions, followed by Transport/storage/mail (H, 415) and Wholesale/retail trade (G, 217); since every deleted record was a hire (net_change = 1), each section's net balance equals its deletion count, totaling 1,998 deletions and +1,998 net balance across 19 sections.",
+  "columns": [
+   "cnae_section",
+   "section_name",
+   "deletions",
+   "net_balance"
+  ],
+  "rows": [
+   [
+    "N",
+    "Administrative and support services",
+    815,
+    815
+   ],
+   [
+    "H",
+    "Transport, storage and mail",
+    415,
+    415
+   ],
+   [
+    "G",
+    "Wholesale and retail trade, vehicle repair",
+    217,
+    217
+   ],
+   [
+    "I",
+    "Accommodation and food services",
+    159,
+    159
+   ],
+   [
+    "F",
+    "Construction",
+    116,
+    116
+   ],
+   [
+    "C",
+    "Manufacturing",
+    81,
+    81
+   ],
+   [
+    "M",
+    "Professional, scientific and technical",
+    49,
+    49
+   ],
+   [
+    "P",
+    "Education",
+    28,
+    28
+   ],
+   [
+    "Q",
+    "Human health and social services",
+    27,
+    27
+   ],
+   [
+    "A",
+    "Agriculture, livestock, forestry, fishing",
+    26,
+    26
+   ],
+   [
+    "S",
+    "Other services",
+    22,
+    22
+   ],
+   [
+    "R",
+    "Arts, culture, sports, recreation",
+    12,
+    12
+   ],
+   [
+    "E",
+    "Water, sewage, waste management",
+    10,
+    10
+   ],
+   [
+    "J",
+    "Information and communication",
+    9,
+    9
+   ],
+   [
+    "K",
+    "Financial and insurance activities",
+    4,
+    4
+   ],
+   [
+    "L",
+    "Real estate",
+    4,
+    4
+   ],
+   [
+    "O",
+    "Public administration, defense, social security",
+    2,
+    2
+   ],
+   [
+    "B",
+    "Mining and quarrying",
+    1,
+    1
+   ],
+   [
+    "D",
+    "Electricity and gas",
+    1,
+    1
+   ]
+  ],
+  "error": null,
+  "seconds": 33.9
+ },
+ {
+  "id": "K11",
+  "model": "kimi-k3",
+  "steps": [
+   {
+    "tool": "list_tables",
+    "arguments": {},
+    "error": null
+   },
+   {
+    "tool": "columns",
+    "arguments": {
+     "table": "rais_establishments"
+    },
+    "error": null
+   },
+   {
+    "tool": "query",
+    "arguments": {
+     "sql": "SELECT ibge_subsector_code,\n       SUM(active_jobs) AS total_active_jobs,\n       SUM(CASE WHEN establishment_size_code IN (7, 8, 9, 10) THEN active_jobs ELSE 0 END) AS active_jobs_100plus,\n       SUM(CASE WHEN establishment_size_code IN (7, 8, 9, 10) THEN active_jobs ELSE 0 END) * 100.0 / SUM(active_jobs) AS pct_share\nFROM rais_establishments\nWHERE active_in_year_flag = 1\nGROUP BY ibge_subsector_code\nHAVING SUM(active_jobs) >= 50000\nORDER BY pct_share DESC, ibge_subsector_code ASC;"
+    },
+    "error": null
+   },
+   {
+    "tool": "submit",
+    "arguments": {
+     "answer": "Using rais_establishments restricted to establishments in activity during the year (active_in_year_flag = 1), I summed declared December 31 jobs (active_jobs) per IBGE subsector, summed the same only for size classes 7–10 (100+ employees), and computed the percentage share. Keeping subsectors with at least 50,000 active jobs and ordering by share descending (ties by code ascending), the highest share is public administration (24) at ~97.97% and the lowest is retail trade (16) at ~17.05%.",
+     "sql": "SELECT ibge_subsector_code,\n       SUM(active_jobs) AS total_active_jobs,\n       SUM(CASE WHEN establishment_size_code IN (7, 8, 9, 10) THEN active_jobs ELSE 0 END) AS active_jobs_100plus,\n       SUM(CASE WHEN establishment_size_code IN (7, 8, 9, 10) THEN active_jobs ELSE 0 END) * 100.0 / SUM(active_jobs) AS pct_share\nFROM rais_establishments\nWHERE active_in_year_flag = 1\nGROUP BY ibge_subsector_code\nHAVING SUM(active_jobs) >= 50000\nORDER BY pct_share DESC, ibge_subsector_code ASC;"
+    },
+    "error": null
+   }
+  ],
+  "sql": "SELECT ibge_subsector_code,\n       SUM(active_jobs) AS total_active_jobs,\n       SUM(CASE WHEN establishment_size_code IN (7, 8, 9, 10) THEN active_jobs ELSE 0 END) AS active_jobs_100plus,\n       SUM(CASE WHEN establishment_size_code IN (7, 8, 9, 10) THEN active_jobs ELSE 0 END) * 100.0 / SUM(active_jobs) AS pct_share\nFROM rais_establishments\nWHERE active_in_year_flag = 1\nGROUP BY ibge_subsector_code\nHAVING SUM(active_jobs) >= 50000\nORDER BY pct_share DESC, ibge_subsector_code ASC;",
+  "answer": "Using rais_establishments restricted to establishments in activity during the year (active_in_year_flag = 1), I summed declared December 31 jobs (active_jobs) per IBGE subsector, summed the same only for size classes 7–10 (100+ employees), and computed the percentage share. Keeping subsectors with at least 50,000 active jobs and ordering by share descending (ties by code ascending), the highest share is public administration (24) at ~97.97% and the lowest is retail trade (16) at ~17.05%.",
+  "columns": [
+   "ibge_subsector_code",
+   "total_active_jobs",
+   "active_jobs_100plus",
+   "pct_share"
+  ],
+  "rows": [
+   [
+    24,
+    11184166,
+    10957202,
+    97.970667
+   ],
+   [
+    6,
+    577673,
+    474910,
+    82.21087
+   ],
+   [
+    14,
+    538583,
+    399024,
+    74.087745
+   ],
+   [
+    12,
+    270256,
+    197925,
+    73.236117
+   ],
+   [
+    5,
+    294985,
+    202904,
+    68.784514
+   ],
+   [
+    22,
+    3223068,
+    2201512,
+    68.304857
+   ],
+   [
+    10,
+    1087604,
+    739539,
+    67.997083
+   ],
+   [
+    1,
+    290035,
+    194709,
+    67.132932
+   ],
+   [
+    13,
+    2518096,
+    1674138,
+    66.48428
+   ],
+   [
+    23,
+    3567247,
+    2348472,
+    65.834297
+   ],
+   [
+    8,
+    360311,
+    198185,
+    55.003872
+   ],
+   [
+    4,
+    713429,
+    389563,
+    54.604312
+   ],
+   [
+    19,
+    8368261,
+    4396720,
+    52.540426
+   ],
+   [
+    20,
+    3217089,
+    1626933,
+    50.571588
+   ],
+   [
+    18,
+    1045435,
+    515096,
+    49.270973
+   ],
+   [
+    9,
+    339845,
+    162927,
+    47.941562
+   ],
+   [
+    3,
+    802848,
+    374334,
+    46.625762
+   ],
+   [
+    15,
+    2785007,
+    1245807,
+    44.732634
+   ],
+   [
+    11,
+    806668,
+    325029,
+    40.292785
+   ],
+   [
+    17,
+    2162375,
+    814174,
+    37.651841
+   ],
+   [
+    7,
+    454428,
+    162052,
+    35.660655
+   ],
+   [
+    2,
+    413858,
+    144048,
+    34.806141
+   ],
+   [
+    21,
+    4739638,
+    1569183,
+    33.107655
+   ],
+   [
+    25,
+    1810979,
+    492802,
+    27.211911
+   ],
+   [
+    16,
+    8395791,
+    1431668,
+    17.052211
+   ]
+  ],
+  "error": null,
+  "seconds": 30.9
+ },
+ {
+  "id": "K12",
+  "model": "kimi-k3",
+  "steps": [
+   {
+    "tool": "list_tables",
+    "arguments": {},
+    "error": null
+   },
+   {
+    "tool": "columns",
+    "arguments": {
+     "table": "rais_establishments"
+    },
+    "error": null
+   },
+   {
+    "tool": "query",
+    "arguments": {
+     "sql": "WITH muni AS (\n  SELECT state_code, municipality_code, COUNT(*) AS est_count\n  FROM rais_establishments\n  GROUP BY state_code, municipality_code\n),\nstate_tot AS (\n  SELECT state_code, COUNT(*) AS state_total\n  FROM rais_establishments\n  GROUP BY state_code\n),\nranked AS (\n  SELECT m.state_code, m.municipality_code, m.est_count, s.state_total,\n         ROW_NUMBER() OVER (PARTITION BY m.state_code ORDER BY m.est_count DESC, m.municipality_code ASC) AS rn\n  FROM muni m\n  JOIN state_tot s ON m.state_code = s.state_code\n)\nSELECT state_code,\n       municipality_code,\n       est_count AS municipality_establishments,\n       state_total AS state_establishments,\n       100.0 * est_count / state_total AS share_pct\nFROM ranked\nWHERE rn = 1\nORDER BY share_pct DESC, state_code ASC;"
+    },
+    "error": null
+   },
+   {
+    "tool": "query",
+    "arguments": {
+     "sql": "SELECT * FROM states ORDER BY state_code;"
+    },
+    "error": null
+   },
+   {
+    "tool": "query",
+    "arguments": {
+     "sql": "WITH muni AS (\n  SELECT state_code, municipality_code, COUNT(*) AS est_count\n  FROM rais_establishments\n  GROUP BY state_code, municipality_code\n),\nstate_tot AS (\n  SELECT state_code, COUNT(*) AS state_total\n  FROM rais_establishments\n  GROUP BY state_code\n),\nranked AS (\n  SELECT m.state_code, m.municipality_code, m.est_count, s.state_total,\n         ROW_NUMBER() OVER (PARTITION BY m.state_code ORDER BY m.est_count DESC, m.municipality_code ASC) AS rn\n  FROM muni m\n  JOIN state_tot s ON m.state_code = s.state_code\n)\nSELECT r.state_code,\n       r.municipality_code,\n       r.est_count AS municipality_establishments,\n       r.state_total AS state_establishments,\n       100.0 * r.est_count / r.state_total AS share_pct\nFROM ranked r\nJOIN states st ON r.state_code = st.state_code\nWHERE r.rn = 1\nORDER BY share_pct DESC, r.state_code ASC;"
+    },
+    "error": null
+   },
+   {
+    "tool": "submit",
+    "arguments": {
+     "answer": "Counted all establishment rows per state/municipality in rais_establishments (2025 register), picked each state's top municipality by count (lowest municipality code on ties via ROW_NUMBER), and computed the municipality's percentage of its state's total establishments. Restricted to the 27 real states via the states table (excluding placeholder code 99). Distrito Federal leads at 100% (Brasília, 530010, is its only municipality), then Roraima at ~63.1%; Pará is lowest at ~8.3%.",
+     "sql": "WITH muni AS (\n  SELECT state_code, municipality_code, COUNT(*) AS est_count\n  FROM rais_establishments\n  GROUP BY state_code, municipality_code\n),\nstate_tot AS (\n  SELECT state_code, COUNT(*) AS state_total\n  FROM rais_establishments\n  GROUP BY state_code\n),\nranked AS (\n  SELECT m.state_code, m.municipality_code, m.est_count, s.state_total,\n         ROW_NUMBER() OVER (PARTITION BY m.state_code ORDER BY m.est_count DESC, m.municipality_code ASC) AS rn\n  FROM muni m\n  JOIN state_tot s ON m.state_code = s.state_code\n)\nSELECT r.state_code,\n       r.municipality_code,\n       r.est_count AS municipality_establishments,\n       r.state_total AS state_establishments,\n       100.0 * r.est_count / r.state_total AS share_pct\nFROM ranked r\nJOIN states st ON r.state_code = st.state_code\nWHERE r.rn = 1\nORDER BY share_pct DESC, r.state_code ASC;"
+    },
+    "error": null
+   }
+  ],
+  "sql": "WITH muni AS (\n  SELECT state_code, municipality_code, COUNT(*) AS est_count\n  FROM rais_establishments\n  GROUP BY state_code, municipality_code\n),\nstate_tot AS (\n  SELECT state_code, COUNT(*) AS state_total\n  FROM rais_establishments\n  GROUP BY state_code\n),\nranked AS (\n  SELECT m.state_code, m.municipality_code, m.est_count, s.state_total,\n         ROW_NUMBER() OVER (PARTITION BY m.state_code ORDER BY m.est_count DESC, m.municipality_code ASC) AS rn\n  FROM muni m\n  JOIN state_tot s ON m.state_code = s.state_code\n)\nSELECT r.state_code,\n       r.municipality_code,\n       r.est_count AS municipality_establishments,\n       r.state_total AS state_establishments,\n       100.0 * r.est_count / r.state_total AS share_pct\nFROM ranked r\nJOIN states st ON r.state_code = st.state_code\nWHERE r.rn = 1\nORDER BY share_pct DESC, r.state_code ASC;",
+  "answer": "Counted all establishment rows per state/municipality in rais_establishments (2025 register), picked each state's top municipality by count (lowest municipality code on ties via ROW_NUMBER), and computed the municipality's percentage of its state's total establishments. Restricted to the 27 real states via the states table (excluding placeholder code 99). Distrito Federal leads at 100% (Brasília, 530010, is its only municipality), then Roraima at ~63.1%; Pará is lowest at ~8.3%.",
+  "columns": [
+   "state_code",
+   "municipality_code",
+   "municipality_establishments",
+   "state_establishments",
+   "share_pct"
+  ],
+  "rows": [
+   [
+    53,
+    530010,
+    217964,
+    217964,
+    100.0
+   ],
+   [
+    14,
+    140010,
+    18432,
+    29212,
+    63.097357
+   ],
+   [
+    33,
+    330455,
+    377678,
+    755369,
+    49.999139
+   ],
+   [
+    16,
+    160030,
+    26041,
+    54281,
+    47.974429
+   ],
+   [
+    23,
+    230440,
+    142920,
+    326612,
+    43.758343
+   ],
+   [
+    12,
+    120040,
+    17458,
+    42608,
+    40.973526
+   ],
+   [
+    27,
+    270430,
+    49775,
+    128280,
+    38.80184
+   ],
+   [
+    35,
+    355030,
+    1171075,
+    3212529,
+    36.453367
+   ],
+   [
+    11,
+    110020,
+    31521,
+    94563,
+    33.333333
+   ],
+   [
+    13,
+    130260,
+    85374,
+    257249,
+    33.187301
+   ],
+   [
+    50,
+    500270,
+    61416,
+    188694,
+    32.547935
+   ],
+   [
+    28,
+    280030,
+    39814,
+    122766,
+    32.430803
+   ],
+   [
+    52,
+    520870,
+    144975,
+    455451,
+    31.831086
+   ],
+   [
+    24,
+    240810,
+    48779,
+    155266,
+    31.416408
+   ],
+   [
+    26,
+    261160,
+    93332,
+    305964,
+    30.504242
+   ],
+   [
+    17,
+    172100,
+    25554,
+    91318,
+    27.98353
+   ],
+   [
+    25,
+    250750,
+    53921,
+    199829,
+    26.983571
+   ],
+   [
+    41,
+    410690,
+    221592,
+    879687,
+    25.189869
+   ],
+   [
+    22,
+    221100,
+    48897,
+    196493,
+    24.884856
+   ],
+   [
+    51,
+    510340,
+    61471,
+    292043,
+    21.048613
+   ],
+   [
+    31,
+    310620,
+    236051,
+    1271769,
+    18.560839
+   ],
+   [
+    29,
+    292740,
+    124084,
+    704786,
+    17.605912
+   ],
+   [
+    43,
+    431490,
+    135413,
+    773195,
+    17.513435
+   ],
+   [
+    32,
+    320530,
+    38895,
+    247713,
+    15.701639
+   ],
+   [
+    21,
+    211130,
+    98453,
+    942814,
+    10.442463
+   ],
+   [
+    42,
+    420540,
+    70528,
+    710086,
+    9.932318
+   ],
+   [
+    15,
+    150210,
+    67016,
+    806981,
+    8.304533
+   ]
+  ],
+  "error": null,
+  "seconds": 77.1
+ },
+ {
+  "id": "K13",
+  "model": "kimi-k3",
+  "steps": [
+   {
+    "tool": "list_tables",
+    "arguments": {},
+    "error": null
+   },
+   {
+    "tool": "columns",
+    "arguments": {
+     "table": "caged_movements"
+    },
+    "error": null
+   },
+   {
+    "tool": "query",
+    "arguments": {
+     "sql": "SELECT\n  race_code,\n  CASE race_code\n    WHEN 1 THEN 'white'\n    WHEN 2 THEN 'black'\n    WHEN 3 THEN 'brown (pardo)'\n    WHEN 4 THEN 'asian'\n    WHEN 5 THEN 'indigenous'\n  END AS race_meaning,\n  COUNT(*) FILTER (sex_code = 3) AS women_hires,\n  COUNT(*) FILTER (sex_code = 1) AS men_hires,\n  AVG(wage) FILTER (sex_code = 3) AS women_avg_wage,\n  AVG(wage) FILTER (sex_code = 1) AS men_avg_wage,\n  AVG(wage) FILTER (sex_code = 3) / AVG(wage) FILTER (sex_code = 1) AS women_to_men_ratio\nFROM caged_movements\nWHERE net_change = 1\n  AND wage > 0\n  AND race_code IN (1, 2, 3, 4, 5)\n  AND sex_code IN (1, 3)\nGROUP BY race_code\nHAVING COUNT(*) FILTER (sex_code = 3) >= 1000\n   AND COUNT(*) FILTER (sex_code = 1) >= 1000\nORDER BY women_to_men_ratio DESC, race_code ASC\nLIMIT 10;"
+    },
+    "error": null
+   },
+   {
+    "tool": "submit",
+    "arguments": {
+     "answer": "I filtered the October 2026 caged_movements table to hires (net_change = 1) with wage > 0, sex in (1, 3), and race in (1–5), then grouped by race, computing counts and average wages per sex with FILTER clauses and the women/men average ratio, keeping groups with at least 1,000 hires of each sex. All five informed race groups qualified; ordered by ratio descending: black 0.9096, indigenous 0.8758, white 0.8693, brown (pardo) 0.8637, asian 0.8053.",
+     "sql": "SELECT\n  race_code,\n  CASE race_code\n    WHEN 1 THEN 'white'\n    WHEN 2 THEN 'black'\n    WHEN 3 THEN 'brown (pardo)'\n    WHEN 4 THEN 'asian'\n    WHEN 5 THEN 'indigenous'\n  END AS race_meaning,\n  COUNT(*) FILTER (sex_code = 3) AS women_hires,\n  COUNT(*) FILTER (sex_code = 1) AS men_hires,\n  AVG(wage) FILTER (sex_code = 3) AS women_avg_wage,\n  AVG(wage) FILTER (sex_code = 1) AS men_avg_wage,\n  AVG(wage) FILTER (sex_code = 3) / AVG(wage) FILTER (sex_code = 1) AS women_to_men_ratio\nFROM caged_movements\nWHERE net_change = 1\n  AND wage > 0\n  AND race_code IN (1, 2, 3, 4, 5)\n  AND sex_code IN (1, 3)\nGROUP BY race_code\nHAVING COUNT(*) FILTER (sex_code = 3) >= 1000\n   AND COUNT(*) FILTER (sex_code = 1) >= 1000\nORDER BY women_to_men_ratio DESC, race_code ASC\nLIMIT 10;"
+    },
+    "error": null
+   }
+  ],
+  "sql": "SELECT\n  race_code,\n  CASE race_code\n    WHEN 1 THEN 'white'\n    WHEN 2 THEN 'black'\n    WHEN 3 THEN 'brown (pardo)'\n    WHEN 4 THEN 'asian'\n    WHEN 5 THEN 'indigenous'\n  END AS race_meaning,\n  COUNT(*) FILTER (sex_code = 3) AS women_hires,\n  COUNT(*) FILTER (sex_code = 1) AS men_hires,\n  AVG(wage) FILTER (sex_code = 3) AS women_avg_wage,\n  AVG(wage) FILTER (sex_code = 1) AS men_avg_wage,\n  AVG(wage) FILTER (sex_code = 3) / AVG(wage) FILTER (sex_code = 1) AS women_to_men_ratio\nFROM caged_movements\nWHERE net_change = 1\n  AND wage > 0\n  AND race_code IN (1, 2, 3, 4, 5)\n  AND sex_code IN (1, 3)\nGROUP BY race_code\nHAVING COUNT(*) FILTER (sex_code = 3) >= 1000\n   AND COUNT(*) FILTER (sex_code = 1) >= 1000\nORDER BY women_to_men_ratio DESC, race_code ASC\nLIMIT 10;",
+  "answer": "I filtered the October 2026 caged_movements table to hires (net_change = 1) with wage > 0, sex in (1, 3), and race in (1–5), then grouped by race, computing counts and average wages per sex with FILTER clauses and the women/men average ratio, keeping groups with at least 1,000 hires of each sex. All five informed race groups qualified; ordered by ratio descending: black 0.9096, indigenous 0.8758, white 0.8693, brown (pardo) 0.8637, asian 0.8053.",
+  "columns": [
+   "race_code",
+   "race_meaning",
+   "women_hires",
+   "men_hires",
+   "women_avg_wage",
+   "men_avg_wage",
+   "women_to_men_ratio"
+  ],
+  "rows": [
+   [
+    2,
+    "black",
+    82608,
+    121996,
+    2240.279515,
+    2462.860119,
+    0.909625
+   ],
+   [
+    5,
+    "indigenous",
+    2537,
+    4628,
+    2249.950138,
+    2569.170436,
+    0.87575
+   ],
+   [
+    1,
+    "white",
+    378081,
+    415215,
+    2537.969467,
+    2919.404619,
+    0.869345
+   ],
+   [
+    3,
+    "brown (pardo)",
+    433573,
+    634758,
+    2188.6577,
+    2534.095367,
+    0.863684
+   ],
+   [
+    4,
+    "asian",
+    6996,
+    7685,
+    2677.434834,
+    3324.708003,
+    0.805314
+   ]
+  ],
+  "error": null,
+  "seconds": 42.3
+ },
+ {
+  "id": "K14",
+  "model": "kimi-k3",
+  "steps": [
+   {
+    "tool": "list_tables",
+    "arguments": {},
+    "error": null
+   },
+   {
+    "tool": "columns",
+    "arguments": {
+     "table": "caged_movements"
+    },
+    "error": null
+   },
+   {
+    "tool": "query",
+    "arguments": {
+     "sql": "SELECT reference_month, COUNT(*) FROM caged_movements GROUP BY reference_month"
+    },
+    "error": null
+   },
+   {
+    "tool": "query",
+    "arguments": {
+     "sql": "SELECT\n  establishment_size_jan_code AS size_class_code,\n  CASE establishment_size_jan_code\n    WHEN 1 THEN 'zero employees'\n    WHEN 2 THEN '1 to 4'\n    WHEN 3 THEN '5 to 9'\n    WHEN 4 THEN '10 to 19'\n    WHEN 5 THEN '20 to 49'\n    WHEN 6 THEN '50 to 99'\n    WHEN 7 THEN '100 to 249'\n    WHEN 8 THEN '250 to 499'\n    WHEN 9 THEN '500 to 999'\n    WHEN 10 THEN '1000 or more'\n  END AS size_class_meaning,\n  SUM(CASE WHEN net_change = 1 THEN 1 ELSE 0 END) AS hires,\n  SUM(CASE WHEN net_change = -1 THEN 1 ELSE 0 END) AS separations,\n  SUM(net_change) AS net_job_balance,\n  AVG(CASE WHEN net_change = 1 AND wage > 0 THEN wage END) AS avg_monthly_hiring_wage\nFROM caged_movements\nWHERE reference_month = 202610\n  AND establishment_size_jan_code BETWEEN 1 AND 10\nGROUP BY establishment_size_jan_code\nHAVING SUM(CASE WHEN net_change = 1 THEN 1 ELSE 0 END) >= 1000\nORDER BY net_job_balance DESC, size_class_code ASC"
+    },
+    "error": null
+   },
+   {
+    "tool": "query",
+    "arguments": {
+     "sql": "SELECT establishment_size_jan_code, COUNT(*) AS n, SUM(CASE WHEN net_change = 1 THEN 1 ELSE 0 END) AS hires, SUM(CASE WHEN net_change = -1 THEN 1 ELSE 0 END) AS separations\nFROM caged_movements\nGROUP BY establishment_size_jan_code\nORDER BY establishment_size_jan_code"
+    },
+    "error": null
+   },
+   {
+    "tool": "query",
+    "arguments": {
+     "sql": "SELECT DISTINCT establishment_size_jan_code FROM caged_movements"
+    },
+    "error": null
+   },
+   {
+    "tool": "columns",
+    "arguments": {
+     "table": "rais_establishments"
+    },
+    "error": null
+   },
+   {
+    "tool": "query",
+    "arguments": {
+     "sql": "SELECT establishment_size_jan_code, COUNT(*) AS n FROM caged_movements GROUP BY establishment_size_jan_code"
+    },
+    "error": null
+   },
+   {
+    "tool": "query",
+    "arguments": {
+     "sql": "SELECT * FROM caged_movements LIMIT 5"
+    },
+    "error": null
+   },
+   {
+    "tool": "query",
+    "arguments": {
+     "sql": "SELECT 'late' AS src, establishment_size_jan_code, COUNT(*) FROM caged_late GROUP BY establishment_size_jan_code\nUNION ALL\nSELECT 'deleted', establishment_size_jan_code, COUNT(*) FROM caged_deleted GROUP BY establishment_size_jan_code\nORDER BY 1, 2"
+    },
+    "error": null
+   },
+   {
+    "tool": "columns",
+    "arguments": {
+     "table": "rais_jobs"
+    },
+    "error": null
+   },
+   {
+    "tool": "query",
+    "arguments": {
+     "sql": "SELECT MIN(establishment_size_jan_code) AS mn, MAX(establishment_size_jan_code) AS mx, COUNT(DISTINCT establishment_size_jan_code) AS nd FROM caged_movements"
+    },
+    "error": null
+   },
+   {
+    "tool": "query",
+    "arguments": {
+     "sql": "SELECT\n  establishment_size_jan_code AS size_class_code,\n  CASE establishment_size_jan_code\n    WHEN 1 THEN 'zero employees'\n    WHEN 2 THEN '1 to 4'\n    WHEN 3 THEN '5 to 9'\n    WHEN 4 THEN '10 to 19'\n    WHEN 5 THEN '20 to 49'\n    WHEN 6 THEN '50 to 99'\n    WHEN 7 THEN '100 to 249'\n    WHEN 8 THEN '250 to 499'\n    WHEN 9 THEN '500 to 999'\n    WHEN 10 THEN '1000 or more'\n  END AS size_class_meaning,\n  SUM(CASE WHEN net_change = 1 THEN 1 ELSE 0 END) AS hires,\n  SUM(CASE WHEN net_change = -1 THEN 1 ELSE 0 END) AS separations,\n  SUM(CASE WHEN net_change = 1 THEN 1 ELSE 0 END)\n    - SUM(CASE WHEN net_change = -1 THEN 1 ELSE 0 END) AS net_job_balance,\n  AVG(CASE WHEN net_change = 1 AND wage > 0 THEN wage END) AS avg_monthly_hiring_wage_reais\nFROM caged_movements\nWHERE reference_month = 202610\n  AND establishment_size_jan_code BETWEEN 1 AND 10\nGROUP BY establishment_size_jan_code\nHAVING SUM(CASE WHEN net_change = 1 THEN 1 ELSE 0 END) >= 1000\nORDER BY net_job_balance DESC, size_class_code ASC"
+    },
+    "error": null
+   },
+   {
+    "tool": "submit",
+    "arguments": {
+     "sql": "SELECT\n  establishment_size_jan_code AS size_class_code,\n  CASE establishment_size_jan_code\n    WHEN 1 THEN 'zero employees'\n    WHEN 2 THEN '1 to 4'\n    WHEN 3 THEN '5 to 9'\n    WHEN 4 THEN '10 to 19'\n    WHEN 5 THEN '20 to 49'\n    WHEN 6 THEN '50 to 99'\n    WHEN 7 THEN '100 to 249'\n    WHEN 8 THEN '250 to 499'\n    WHEN 9 THEN '500 to 999'\n    WHEN 10 THEN '1000 or more'\n  END AS size_class_meaning,\n  SUM(CASE WHEN net_change = 1 THEN 1 ELSE 0 END) AS hires,\n  SUM(CASE WHEN net_change = -1 THEN 1 ELSE 0 END) AS separations,\n  SUM(CASE WHEN net_change = 1 THEN 1 ELSE 0 END)\n    - SUM(CASE WHEN net_change = -1 THEN 1 ELSE 0 END) AS net_job_balance,\n  AVG(CASE WHEN net_change = 1 AND wage > 0 THEN wage END) AS avg_monthly_hiring_wage_reais\nFROM caged_movements\nWHERE reference_month = 202610\n  AND establishment_size_jan_code BETWEEN 1 AND 10\nGROUP BY establishment_size_jan_code\nHAVING SUM(CASE WHEN net_change = 1 THEN 1 ELSE 0 END) >= 1000\nORDER BY net_job_balance DESC, size_class_code ASC",
+     "answer": "The query uses only the October 2026 movement records in caged_movements (all rows have reference_month 202610), groups by the establishment's size class at the start of January (establishment_size_jan_code), keeps regular classes 1–10, and computes hires (net_change = 1, no movement sub-type filter), separations (net_change = -1), net balance = hires − separations, and the average hiring wage over hires with wage > 0 only, keeping classes with ≥1,000 hires and ordering by net balance desc then code asc. The result is empty: every one of the 4,212,133 October 2026 movement records has establishment_size_jan_code = 99 (\"ignored\"), verified by MIN/MAX/DISTINCT, so no record belongs to a regular class 1–10 and no size class can be reported."
+    },
+    "error": null
+   }
+  ],
+  "sql": "SELECT\n  establishment_size_jan_code AS size_class_code,\n  CASE establishment_size_jan_code\n    WHEN 1 THEN 'zero employees'\n    WHEN 2 THEN '1 to 4'\n    WHEN 3 THEN '5 to 9'\n    WHEN 4 THEN '10 to 19'\n    WHEN 5 THEN '20 to 49'\n    WHEN 6 THEN '50 to 99'\n    WHEN 7 THEN '100 to 249'\n    WHEN 8 THEN '250 to 499'\n    WHEN 9 THEN '500 to 999'\n    WHEN 10 THEN '1000 or more'\n  END AS size_class_meaning,\n  SUM(CASE WHEN net_change = 1 THEN 1 ELSE 0 END) AS hires,\n  SUM(CASE WHEN net_change = -1 THEN 1 ELSE 0 END) AS separations,\n  SUM(CASE WHEN net_change = 1 THEN 1 ELSE 0 END)\n    - SUM(CASE WHEN net_change = -1 THEN 1 ELSE 0 END) AS net_job_balance,\n  AVG(CASE WHEN net_change = 1 AND wage > 0 THEN wage END) AS avg_monthly_hiring_wage_reais\nFROM caged_movements\nWHERE reference_month = 202610\n  AND establishment_size_jan_code BETWEEN 1 AND 10\nGROUP BY establishment_size_jan_code\nHAVING SUM(CASE WHEN net_change = 1 THEN 1 ELSE 0 END) >= 1000\nORDER BY net_job_balance DESC, size_class_code ASC",
+  "answer": "The query uses only the October 2026 movement records in caged_movements (all rows have reference_month 202610), groups by the establishment's size class at the start of January (establishment_size_jan_code), keeps regular classes 1–10, and computes hires (net_change = 1, no movement sub-type filter), separations (net_change = -1), net balance = hires − separations, and the average hiring wage over hires with wage > 0 only, keeping classes with ≥1,000 hires and ordering by net balance desc then code asc. The result is empty: every one of the 4,212,133 October 2026 movement records has establishment_size_jan_code = 99 (\"ignored\"), verified by MIN/MAX/DISTINCT, so no record belongs to a regular class 1–10 and no size class can be reported.",
+  "columns": [
+   "size_class_code",
+   "size_class_meaning",
+   "hires",
+   "separations",
+   "net_job_balance",
+   "avg_monthly_hiring_wage_reais"
+  ],
+  "rows": [],
+  "error": null,
+  "seconds": 176.0
+ }
+]

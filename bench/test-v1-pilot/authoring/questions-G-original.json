@@ -1,0 +1,82 @@
+[
+ {
+  "table": "rais_jobs",
+  "question": "Among job records active on December 31, 2025 (active_dec31 = 1), what is the average nominal average monthly pay (avg_monthly_pay) of workers with a disability (disability_flag = 1) compared with workers without a disability (disability_flag = 0)? Exclude records with avg_monthly_pay = 0. Show the disability flag and its meaning (0 no, 1 yes), the number of records included, and the average pay in reais, ordered by the disability flag.",
+  "note": "Zero-pay records are excluded from both the counts and the averages, so each count is the number of positive-pay records in that group.",
+  "operation": "average with zero-pay exclusion by group",
+  "id": "G01",
+  "question_author": "glm-5.4"
+ },
+ {
+  "table": "rais_jobs",
+  "question": "Among job records active on December 31, 2025 (active_dec31 = 1), what is the median nominal December pay (december_pay) by establishment size class (establishment_size_code)? Exclude records with december_pay equal to 0 or NULL. Show the size-class code, its meaning (for example 2 = 1 to 4, 10 = 1000 or more), and the median December pay in reais, ordered by size-class code.",
+  "note": "Each median is computed only over active records whose December pay is greater than zero.",
+  "operation": "median by group with filter",
+  "id": "G02",
+  "question_author": "glm-5.4"
+ },
+ {
+  "table": "rais_jobs",
+  "question": "Using every job record of the year 2025 in rais_jobs (not only those active on December 31), for each IBGE economic subsector (ibge_subsector_code): count the job records hired during 2025 (hire_month between 1 and 12), count the job records that ended during 2025 (active_dec31 = 0), and compute the net difference (hires minus separations). Show the subsector code, the number of hires, the number of separations, and the net difference; order by the net difference descending, ties broken by subsector code ascending.",
+  "note": "A job record hired and ended within 2025 counts once as a hire and once as a separation; subsector codes 98 and 99 mean ignored.",
+  "operation": "conditional aggregation with net balance",
+  "id": "G03",
+  "question_author": "glm-5.4"
+ },
+ {
+  "table": "rais_jobs",
+  "question": "Among job records active on December 31, 2025 (active_dec31 = 1), which ten occupations (CBO 2002 occupation_code) have the highest average nominal average monthly pay (avg_monthly_pay), considering only occupations with at least 5,000 active records whose avg_monthly_pay is greater than 0? Show the occupation code, the number of positive-pay active records, and the average pay in reais; order by average pay descending, ties broken by occupation code ascending, and return at most 10 rows.",
+  "note": "Both the 5,000-record minimum and the average are computed over active records with avg_monthly_pay greater than 0 only.",
+  "operation": "top-k average with HAVING threshold",
+  "id": "G04",
+  "question_author": "glm-5.4"
+ },
+ {
+  "table": "rais_jobs",
+  "question": "Among job records active on December 31, 2025 (active_dec31 = 1), compare pay by tenure: compute the average nominal average monthly pay (avg_monthly_pay) of records in tenure band 1 (up to 2.9 months, tenure_band_code = 1) and of records in tenure band 8 (120 months or more, tenure_band_code = 8), excluding records with avg_monthly_pay = 0, and also compute the ratio of the band-8 average to the band-1 average. Return one row with the count and average pay for each band and the ratio.",
+  "note": "Counts and averages use only positive-pay records; the ratio is the band-8 average divided by the band-1 average.",
+  "operation": "two-group average ratio",
+  "id": "G05",
+  "question_author": "glm-5.4"
+ },
+ {
+  "table": "rais_establishments",
+  "question": "In the 2025 RAIS establishment register, for each kind of employer registration (establishment_type_code: 1 CNPJ, 3 CEI, 5 CAEPF, 6 CNO, 9 not identified), how many establishments are there and what is the average number of active jobs on December 31 (active_jobs) per establishment? Show the code, its meaning, the number of establishments, and the average active jobs, ordered by number of establishments descending, ties broken by code ascending.",
+  "note": "The average active jobs includes establishments with zero active jobs.",
+  "operation": "count and average by group",
+  "id": "G06",
+  "question_author": "glm-5.4"
+ },
+ {
+  "table": "rais_establishments",
+  "question": "Which ten municipalities have the most establishments in the 2025 RAIS register? Show the municipality IBGE code (municipality_code) and the number of establishments; order by the number of establishments descending, ties broken by municipality code ascending, and return at most 10 rows.",
+  "note": "Every row of rais_establishments counts as one establishment, including establishments with a negative RAIS.",
+  "operation": "top-k count",
+  "id": "G07",
+  "question_author": "glm-5.4"
+ },
+ {
+  "table": "caged_movements",
+  "question": "In caged_movements, among hires in October 2026 (net_change = 1), what is the average declared monthly wage (wage) for workers hired by companies (employer_type_code = 0) and for workers hired by individuals (employer_type_code = 2)? Exclude movements with wage = 0. Show the employer type code, its meaning, the number of hires with a recorded wage, and the average wage in reais, ordered by employer type code.",
+  "note": "Only hires with wage greater than 0 enter the counts and the averages; movements with employer_type_code 9 are left out of the answer.",
+  "operation": "average with zero-wage exclusion by group",
+  "id": "G08",
+  "question_author": "glm-5.4"
+ },
+ {
+  "table": "caged_movements",
+  "question": "In caged_movements, for each CNAE 2.0 subclass (cnae_subclass) with at least 2,000 hires (net_change = 1) in October 2026, show the number of hires, the number of separations (net_change = -1), and the net job balance (SUM(net_change)), keeping only subclasses whose net balance is negative. Order by net balance ascending (most negative first), ties broken by subclass code ascending, and return at most 30 rows.",
+  "note": "A subclass must have 2,000 or more hires before the negative-balance filter is applied, and both filters act on October 2026 movements only.",
+  "operation": "HAVING threshold with conditional aggregation",
+  "id": "G09",
+  "question_author": "glm-5.4"
+ },
+ {
+  "table": "caged_late",
+  "question": "For the late-filed movements recorded in October 2026 in caged_late, group by the year of the reference period (reference_month // 100, integer division) and compute the average number of months between the movement's reference month and the month it was declared, where the lag is 12 * (declaration_month // 100 - reference_month // 100) + (declaration_month % 100 - reference_month % 100). Show the reference year, the number of late movements, and the average lag in months, ordered by reference year.",
+  "note": "Use integer division for the year parts of declaration_month and reference_month; the lag is always measured in whole months.",
+  "operation": "computed lag averaged by year",
+  "id": "G10",
+  "question_author": "glm-5.4"
+ }
+]

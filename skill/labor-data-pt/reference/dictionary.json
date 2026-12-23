@@ -1,0 +1,1892 @@
+{
+ "dataset": "Mercado de trabalho formal brasileiro, microdados públicos do Ministério do Trabalho (MTE)",
+ "tables": {
+  "rais_jobs": {
+   "row_is": "um vínculo (o registro de emprego de um trabalhador em um estabelecimento) em 2025",
+   "use_for": "estoque de vínculos, características dos trabalhadores, remuneração do ano, vínculos encerrados no ano",
+   "note": "A RAIS é o registro anual que todo empregador entrega. Ano de referência 2025. Os códigos da RAIS e do CAGED são listas diferentes: sempre leia os códigos da tabela consultada. Um trabalhador com dois vínculos tem duas linhas.",
+   "columns": [
+    {
+     "name": "active_dec31",
+     "type": "INTEGER",
+     "meaning": "1 se o vínculo estava ativo em 31 de dezembro, 0 se terminou durante o ano.",
+     "codes": {
+      "0": "não",
+      "1": "sim"
+     }
+    },
+    {
+     "name": "sex_code",
+     "type": "INTEGER",
+     "meaning": "Sexo do trabalhador.",
+     "codes": {
+      "1": "masculino",
+      "2": "feminino"
+     }
+    },
+    {
+     "name": "race_code",
+     "type": "INTEGER",
+     "meaning": "Raça ou cor do trabalhador. -1 significa ignorado.",
+     "codes": {
+      "1": "indígena",
+      "2": "branca",
+      "4": "preta",
+      "6": "amarela",
+      "8": "parda",
+      "9": "não identificado"
+     }
+    },
+    {
+     "name": "education_code",
+     "type": "INTEGER",
+     "meaning": "Escolaridade do trabalhador. -1 significa ignorado.",
+     "codes": {
+      "1": "analfabeto",
+      "2": "até 5º ano incompleto",
+      "3": "5º ano completo",
+      "4": "6º ao 9º ano",
+      "5": "fundamental completo",
+      "6": "médio incompleto",
+      "7": "médio completo",
+      "8": "superior incompleto",
+      "9": "superior completo",
+      "10": "mestrado",
+      "11": "doutorado"
+     }
+    },
+    {
+     "name": "age",
+     "type": "INTEGER",
+     "meaning": "Idade do trabalhador em anos."
+    },
+    {
+     "name": "age_band_code",
+     "type": "INTEGER",
+     "meaning": "Faixa etária.",
+     "codes": {
+      "1": "10 a 14",
+      "2": "15 a 17",
+      "3": "18 a 24",
+      "4": "25 a 29",
+      "5": "30 a 39",
+      "6": "40 a 49",
+      "7": "50 a 64",
+      "8": "65 ou mais",
+      "99": "ignorado"
+     }
+    },
+    {
+     "name": "nationality_code",
+     "type": "INTEGER",
+     "meaning": "Nacionalidade. 10 é brasileira, 20 é naturalizado brasileiro; qualquer outro código é nacionalidade estrangeira. -1 significa ignorado.",
+     "codes": {
+      "10": "brasileira",
+      "20": "naturalizado brasileiro",
+      "21": "argentina",
+      "22": "boliviana",
+      "23": "chilena",
+      "24": "paraguaia",
+      "25": "uruguaia",
+      "26": "venezuelana",
+      "27": "colombiana",
+      "28": "peruana",
+      "29": "equatoriana",
+      "30": "alemã",
+      "31": "belga",
+      "32": "britânica",
+      "34": "canadense",
+      "35": "espanhola",
+      "36": "norte-americana",
+      "37": "francesa",
+      "38": "suíça",
+      "39": "italiana",
+      "40": "haitiana",
+      "41": "japonesa",
+      "42": "chinesa",
+      "43": "coreana",
+      "44": "russa",
+      "45": "portuguesa",
+      "46": "paquistanesa",
+      "47": "indiana",
+      "48": "outras latino-americanas",
+      "49": "outras asiáticas",
+      "50": "outras nacionalidades",
+      "51": "outras europeias",
+      "52": "Guiné-Bissau",
+      "53": "marroquina",
+      "54": "cubana",
+      "55": "síria",
+      "56": "sul-coreana",
+      "59": "bengalesa",
+      "60": "angolana",
+      "61": "congolesa",
+      "62": "sul-africana",
+      "63": "ganesa",
+      "64": "senegalesa",
+      "65": "norte-coreana",
+      "70": "outras africanas",
+      "80": "outros"
+     }
+    },
+    {
+     "name": "disability_flag",
+     "type": "INTEGER",
+     "meaning": "1 se o trabalhador tem deficiência.",
+     "codes": {
+      "0": "não",
+      "1": "sim"
+     }
+    },
+    {
+     "name": "disability_type_code",
+     "type": "INTEGER",
+     "meaning": "Tipo de deficiência.",
+     "codes": {
+      "0": "sem deficiência",
+      "1": "física",
+      "2": "auditiva",
+      "3": "visual",
+      "4": "intelectual",
+      "5": "múltipla",
+      "6": "reabilitado"
+     }
+    },
+    {
+     "name": "occupation_code",
+     "type": "VARCHAR",
+     "meaning": "Ocupação, código CBO 2002 com 6 dígitos."
+    },
+    {
+     "name": "cnae_class",
+     "type": "VARCHAR",
+     "meaning": "Atividade econômica do estabelecimento, classe CNAE 2.0 (5 dígitos)."
+    },
+    {
+     "name": "cnae_subclass",
+     "type": "VARCHAR",
+     "meaning": "Atividade econômica do estabelecimento, subclasse CNAE 2.0 (7 dígitos)."
+    },
+    {
+     "name": "ibge_subsector_code",
+     "type": "INTEGER",
+     "meaning": "Subsetor econômico do estabelecimento (IBGE, 25 grupos).",
+     "codes": {
+      "1": "extrativa mineral",
+      "2": "indústria de minerais não metálicos",
+      "3": "metalurgia",
+      "4": "mecânica",
+      "5": "material elétrico e de comunicações",
+      "6": "material de transporte",
+      "7": "madeira e mobiliário",
+      "8": "papel, editorial e gráfica",
+      "9": "borracha, fumo, couros e indústrias diversas",
+      "10": "química e farmacêutica",
+      "11": "têxtil e vestuário",
+      "12": "calçados",
+      "13": "alimentos e bebidas",
+      "14": "serviços de utilidade pública",
+      "15": "construção civil",
+      "16": "comércio varejista",
+      "17": "comércio atacadista",
+      "18": "bancos e seguros",
+      "19": "imóveis e serviços a empresas",
+      "20": "transporte e comunicações",
+      "21": "alojamento, alimentação, reparação e manutenção",
+      "22": "serviços médicos, odontológicos e veterinários",
+      "23": "ensino",
+      "24": "administração pública",
+      "25": "agricultura, silvicultura e pecuária",
+      "98": "ignorado",
+      "99": "ignorado"
+     }
+    },
+    {
+     "name": "legal_form_code",
+     "type": "INTEGER",
+     "meaning": "Natureza jurídica do empregador (4 dígitos), por exemplo 2062 sociedade limitada."
+    },
+    {
+     "name": "establishment_size_code",
+     "type": "INTEGER",
+     "meaning": "Faixa de tamanho do estabelecimento pelos vínculos ativos em 31 de dezembro.",
+     "codes": {
+      "1": "zero empregados",
+      "2": "1 a 4",
+      "3": "5 a 9",
+      "4": "10 a 19",
+      "5": "20 a 49",
+      "6": "50 a 99",
+      "7": "100 a 249",
+      "8": "250 a 499",
+      "9": "500 a 999",
+      "10": "1000 ou mais"
+     }
+    },
+    {
+     "name": "establishment_type_code",
+     "type": "INTEGER",
+     "meaning": "Tipo de inscrição do empregador.",
+     "codes": {
+      "1": "CNPJ",
+      "3": "CEI",
+      "5": "CAEPF",
+      "6": "CNO",
+      "9": "não identificado"
+     }
+    },
+    {
+     "name": "simples_flag",
+     "type": "INTEGER",
+     "meaning": "1 se o estabelecimento é optante do SIMPLES.",
+     "codes": {
+      "0": "não",
+      "1": "sim"
+     }
+    },
+    {
+     "name": "municipality_code",
+     "type": "INTEGER",
+     "meaning": "Município do estabelecimento, código IBGE com 6 dígitos."
+    },
+    {
+     "name": "state_code",
+     "type": "INTEGER",
+     "meaning": "UF do estabelecimento, código IBGE com 2 dígitos. 99 significa desconhecida. Junte com states."
+    },
+    {
+     "name": "worker_municipality_code",
+     "type": "INTEGER",
+     "meaning": "Município onde o trabalhador mora."
+    },
+    {
+     "name": "contract_type_code",
+     "type": "INTEGER",
+     "meaning": "Tipo de vínculo empregatício.",
+     "codes": {
+      "10": "CLT urbano, pessoa jurídica, prazo indeterminado",
+      "15": "CLT urbano, pessoa física, prazo indeterminado",
+      "20": "CLT rural, pessoa jurídica, prazo indeterminado",
+      "25": "CLT rural, pessoa física, prazo indeterminado",
+      "30": "servidor estatutário",
+      "31": "servidor estatutário, regime geral de previdência",
+      "35": "servidor estatutário não efetivo",
+      "40": "trabalhador avulso",
+      "50": "temporário",
+      "55": "aprendiz",
+      "60": "CLT urbano, pessoa jurídica, prazo determinado",
+      "65": "CLT urbano, pessoa física, prazo determinado",
+      "70": "CLT rural, pessoa jurídica, prazo determinado",
+      "75": "CLT rural, pessoa física, prazo determinado",
+      "80": "diretor",
+      "90": "contrato por prazo determinado",
+      "95": "contrato por tempo determinado (lei de temporários)",
+      "96": "contrato por lei estadual",
+      "97": "contrato por lei municipal"
+     }
+    },
+    {
+     "name": "hire_type_code",
+     "type": "INTEGER",
+     "meaning": "Como o trabalhador foi admitido. 0 significa não admitido neste ano. -1 significa ignorado.",
+     "codes": {
+      "0": "não admitido neste ano",
+      "1": "primeiro emprego",
+      "2": "reemprego",
+      "3": "transferência com ônus",
+      "4": "transferência sem ônus",
+      "6": "reintegração",
+      "7": "recondução",
+      "8": "reversão",
+      "9": "requisição",
+      "10": "exercício provisório ou descentralizado",
+      "11": "readaptação (servidor)",
+      "12": "redistribuição (servidor)",
+      "13": "exercício descentralizado",
+      "14": "remoção (servidor)"
+     }
+    },
+    {
+     "name": "hire_month",
+     "type": "INTEGER",
+     "meaning": "Mês de admissão, 1 a 12. 0 significa não admitido neste ano."
+    },
+    {
+     "name": "separation_month",
+     "type": "INTEGER",
+     "meaning": "Mês em que o vínculo terminou, 1 a 12. 0 significa que o vínculo não terminou neste ano."
+    },
+    {
+     "name": "separation_reason_code",
+     "type": "INTEGER",
+     "meaning": "Motivo do fim do vínculo. 0 significa que o vínculo não terminou neste ano. -1 significa ignorado.",
+     "codes": {
+      "0": "vínculo não terminou",
+      "10": "demissão com justa causa (pelo empregador)",
+      "11": "demissão sem justa causa (pelo empregador)",
+      "12": "término de contrato",
+      "20": "rescisão com justa causa a pedido (rescisão indireta)",
+      "21": "desligamento a pedido do trabalhador, sem justa causa",
+      "22": "posse em outro cargo público",
+      "24": "encerramento do empregador",
+      "30": "transferência com ônus",
+      "31": "transferência sem ônus",
+      "32": "readaptação (servidor)",
+      "33": "cessão",
+      "34": "redistribuição (servidor)",
+      "35": "remoção",
+      "36": "agrupamento contratual",
+      "40": "mudança de regime trabalhista",
+      "50": "reforma militar",
+      "60": "falecimento",
+      "62": "falecimento, acidente de trabalho",
+      "63": "falecimento, acidente de trajeto",
+      "64": "falecimento, doença profissional",
+      "65": "falecimento do empregador pessoa física",
+      "70": "aposentadoria por tempo de serviço, com rescisão",
+      "71": "aposentadoria por tempo de serviço, sem rescisão",
+      "72": "aposentadoria por idade, com rescisão",
+      "73": "aposentadoria por invalidez, acidente de trabalho",
+      "74": "aposentadoria por invalidez, doença profissional",
+      "75": "aposentadoria compulsória",
+      "76": "aposentadoria por invalidez, outros",
+      "78": "aposentadoria por idade, sem rescisão",
+      "79": "aposentadoria especial, com rescisão",
+      "80": "aposentadoria especial, sem rescisão",
+      "81": "aposentadoria, exceto por invalidez",
+      "82": "aposentadoria por invalidez, servidor",
+      "90": "rescisão por acordo entre as partes"
+     }
+    },
+    {
+     "name": "weekly_hours",
+     "type": "INTEGER",
+     "meaning": "Horas contratadas por semana."
+    },
+    {
+     "name": "tenure_months",
+     "type": "DOUBLE",
+     "meaning": "Meses neste vínculo."
+    },
+    {
+     "name": "leave_days",
+     "type": "INTEGER",
+     "meaning": "Dias de afastamento durante o ano. 0 significa sem afastamento."
+    },
+    {
+     "name": "leave_reason_code",
+     "type": "INTEGER",
+     "meaning": "Motivo do primeiro afastamento. 99 significa sem afastamento. -1 significa ignorado.",
+     "codes": {
+      "10": "acidente de trabalho",
+      "20": "acidente de trajeto",
+      "30": "doença relacionada ao trabalho",
+      "40": "doença não relacionada ao trabalho",
+      "50": "licença-maternidade",
+      "60": "serviço militar",
+      "70": "licença sem vencimento",
+      "80": "licença com vencimento",
+      "85": "suspensão temporária do trabalho",
+      "90": "acidente ou doença do trabalho",
+      "99": "sem afastamento"
+     }
+    },
+    {
+     "name": "avg_monthly_pay",
+     "type": "DOUBLE",
+     "meaning": "Remuneração média mensal no ano, em reais (nominal). 0 significa sem remuneração registrada."
+    },
+    {
+     "name": "avg_monthly_pay_mw",
+     "type": "DOUBLE",
+     "meaning": "Remuneração média mensal em salários mínimos. Algumas linhas têm valores inconsistentes; prefira avg_monthly_pay (reais) ou avg_pay_band_code."
+    },
+    {
+     "name": "december_pay",
+     "type": "DOUBLE",
+     "meaning": "Remuneração de dezembro, em reais (nominal). 0 ou NULL quando o vínculo não estava ativo em dezembro."
+    },
+    {
+     "name": "december_pay_mw",
+     "type": "DOUBLE",
+     "meaning": "Remuneração de dezembro, em salários mínimos."
+    },
+    {
+     "name": "avg_pay_band_code",
+     "type": "INTEGER",
+     "meaning": "Faixa de remuneração média, em salários mínimos. Códigos como observados nos dados.",
+     "codes": {
+      "1": "até 0,5",
+      "2": "0,51 a 1",
+      "3": "1,01 a 1,5",
+      "4": "1,51 a 2",
+      "5": "2,01 a 3",
+      "6": "3,01 a 4",
+      "7": "4,01 a 5",
+      "8": "5,01 a 7",
+      "9": "7,01 a 10",
+      "10": "10,01 a 15",
+      "11": "15,01 a 20",
+      "12": "mais de 20",
+      "99": "sem remuneração registrada"
+     }
+    },
+    {
+     "name": "december_pay_band_code",
+     "type": "INTEGER",
+     "meaning": "Faixa de remuneração de dezembro, em salários mínimos. 99 também cobre vínculos não ativos em dezembro.",
+     "codes": {
+      "1": "até 0,5",
+      "2": "0,51 a 1",
+      "3": "1,01 a 1,5",
+      "4": "1,51 a 2",
+      "5": "2,01 a 3",
+      "6": "3,01 a 4",
+      "7": "4,01 a 5",
+      "8": "5,01 a 7",
+      "9": "7,01 a 10",
+      "10": "10,01 a 15",
+      "11": "15,01 a 20",
+      "12": "mais de 20",
+      "99": "sem remuneração registrada"
+     }
+    },
+    {
+     "name": "hours_band_code",
+     "type": "INTEGER",
+     "meaning": "Faixa de horas semanais.",
+     "codes": {
+      "1": "até 12",
+      "2": "13 a 15",
+      "3": "16 a 20",
+      "4": "21 a 30",
+      "5": "31 a 40",
+      "6": "41 a 44",
+      "7": "45 a 48",
+      "8": "mais de 48",
+      "99": "ignorado"
+     }
+    },
+    {
+     "name": "tenure_band_code",
+     "type": "INTEGER",
+     "meaning": "Faixa de meses no vínculo.",
+     "codes": {
+      "1": "até 2,9",
+      "2": "3 a 5,9",
+      "3": "6 a 11,9",
+      "4": "12 a 23,9",
+      "5": "24 a 35,9",
+      "6": "36 a 59,9",
+      "7": "60 a 119,9",
+      "8": "120 ou mais",
+      "0": "ignorado"
+     }
+    },
+    {
+     "name": "intermittent_flag",
+     "type": "INTEGER",
+     "meaning": "1 se o vínculo é de trabalho intermitente.",
+     "codes": {
+      "0": "não",
+      "1": "sim"
+     }
+    },
+    {
+     "name": "part_time_flag",
+     "type": "INTEGER",
+     "meaning": "1 se o vínculo é de trabalho em tempo parcial.",
+     "codes": {
+      "0": "não",
+      "1": "sim"
+     }
+    },
+    {
+     "name": "worker_category_code",
+     "type": "INTEGER",
+     "meaning": "Categoria do trabalhador no eSocial, por exemplo 101 empregado geral, 103 aprendiz."
+    }
+   ]
+  },
+  "rais_establishments": {
+   "row_is": "um estabelecimento (local de trabalho de um empregador) no registro de 2025",
+   "use_for": "número de estabelecimentos, seu tamanho, setor, natureza jurídica, vínculos declarados",
+   "note": "A RAIS é o registro anual que todo empregador entrega. Ano de referência 2025. Os códigos da RAIS e do CAGED são listas diferentes: sempre leia os códigos da tabela consultada.",
+   "columns": [
+    {
+     "name": "state_code",
+     "type": "INTEGER",
+     "meaning": "UF, código IBGE com 2 dígitos. Junte com states."
+    },
+    {
+     "name": "municipality_code",
+     "type": "INTEGER",
+     "meaning": "Município, código IBGE com 6 dígitos."
+    },
+    {
+     "name": "cnae_class",
+     "type": "VARCHAR",
+     "meaning": "Atividade econômica, classe CNAE 2.0 (5 dígitos)."
+    },
+    {
+     "name": "cnae_subclass",
+     "type": "VARCHAR",
+     "meaning": "Atividade econômica, subclasse CNAE 2.0 (7 dígitos)."
+    },
+    {
+     "name": "ibge_subsector_code",
+     "type": "INTEGER",
+     "meaning": "Subsetor econômico (IBGE, 25 grupos).",
+     "codes": {
+      "1": "extrativa mineral",
+      "2": "indústria de minerais não metálicos",
+      "3": "metalurgia",
+      "4": "mecânica",
+      "5": "material elétrico e de comunicações",
+      "6": "material de transporte",
+      "7": "madeira e mobiliário",
+      "8": "papel, editorial e gráfica",
+      "9": "borracha, fumo, couros e indústrias diversas",
+      "10": "química e farmacêutica",
+      "11": "têxtil e vestuário",
+      "12": "calçados",
+      "13": "alimentos e bebidas",
+      "14": "serviços de utilidade pública",
+      "15": "construção civil",
+      "16": "comércio varejista",
+      "17": "comércio atacadista",
+      "18": "bancos e seguros",
+      "19": "imóveis e serviços a empresas",
+      "20": "transporte e comunicações",
+      "21": "alojamento, alimentação, reparação e manutenção",
+      "22": "serviços médicos, odontológicos e veterinários",
+      "23": "ensino",
+      "24": "administração pública",
+      "25": "agricultura, silvicultura e pecuária",
+      "98": "ignorado",
+      "99": "ignorado"
+     }
+    },
+    {
+     "name": "legal_form_code",
+     "type": "INTEGER",
+     "meaning": "Natureza jurídica (4 dígitos), por exemplo 2062 sociedade limitada, 2135 empresário individual."
+    },
+    {
+     "name": "establishment_size_code",
+     "type": "INTEGER",
+     "meaning": "Faixa de tamanho pelos vínculos ativos em 31 de dezembro.",
+     "codes": {
+      "1": "zero empregados",
+      "2": "1 a 4",
+      "3": "5 a 9",
+      "4": "10 a 19",
+      "5": "20 a 49",
+      "6": "50 a 99",
+      "7": "100 a 249",
+      "8": "250 a 499",
+      "9": "500 a 999",
+      "10": "1000 ou mais"
+     }
+    },
+    {
+     "name": "establishment_type_code",
+     "type": "INTEGER",
+     "meaning": "Tipo de inscrição.",
+     "codes": {
+      "1": "CNPJ",
+      "3": "CEI",
+      "5": "CAEPF",
+      "6": "CNO",
+      "9": "não identificado"
+     }
+    },
+    {
+     "name": "active_jobs",
+     "type": "INTEGER",
+     "meaning": "Número de vínculos ativos em 31 de dezembro neste estabelecimento."
+    },
+    {
+     "name": "clt_jobs",
+     "type": "INTEGER",
+     "meaning": "Número de vínculos CLT (celetistas) neste estabelecimento."
+    },
+    {
+     "name": "statutory_jobs",
+     "type": "INTEGER",
+     "meaning": "Número de vínculos estatutários neste estabelecimento."
+    },
+    {
+     "name": "active_in_year_flag",
+     "type": "INTEGER",
+     "meaning": "1 se o estabelecimento esteve em atividade durante o ano.",
+     "codes": {
+      "0": "não",
+      "1": "sim"
+     }
+    },
+    {
+     "name": "negative_rais_flag",
+     "type": "INTEGER",
+     "meaning": "1 se o estabelecimento entregou RAIS negativa (não teve empregados).",
+     "codes": {
+      "0": "não",
+      "1": "sim"
+     }
+    },
+    {
+     "name": "simples_flag",
+     "type": "INTEGER",
+     "meaning": "1 se o estabelecimento é optante do SIMPLES.",
+     "codes": {
+      "0": "não",
+      "1": "sim"
+     }
+    },
+    {
+     "name": "pat_flag",
+     "type": "INTEGER",
+     "meaning": "Indicador do Programa de Alimentação do Trabalhador (PAT)."
+    },
+    {
+     "name": "cei_linked_flag",
+     "type": "INTEGER",
+     "meaning": "1 se há um CEI vinculado ao estabelecimento.",
+     "codes": {
+      "0": "não",
+      "1": "sim"
+     }
+    }
+   ]
+  },
+  "caged_movements": {
+   "row_is": "uma admissão ou um desligamento em outubro de 2026",
+   "use_for": "admissões, desligamentos, saldo de empregos e salários de admissão do mês",
+   "note": "O Novo CAGED é o registro mensal de admissões e desligamentos. Mês de referência 2026-10. Os códigos do CAGED e da RAIS são listas diferentes: sempre leia os códigos da tabela consultada.",
+   "columns": [
+    {
+     "name": "reference_month",
+     "type": "INTEGER",
+     "meaning": "Mês em que a movimentação ocorreu, como AAAAMM, por exemplo 202610."
+    },
+    {
+     "name": "region_code",
+     "type": "INTEGER",
+     "meaning": "Região.",
+     "codes": {
+      "1": "Norte",
+      "2": "Nordeste",
+      "3": "Sudeste",
+      "4": "Sul",
+      "5": "Centro-Oeste",
+      "9": "não identificado",
+      "99": "não identificado"
+     }
+    },
+    {
+     "name": "state_code",
+     "type": "INTEGER",
+     "meaning": "UF, código IBGE com 2 dígitos. 99 não identificada. Junte com states."
+    },
+    {
+     "name": "municipality_code",
+     "type": "INTEGER",
+     "meaning": "Município, código IBGE com 6 dígitos."
+    },
+    {
+     "name": "cnae_section",
+     "type": "VARCHAR",
+     "meaning": "Atividade econômica, seção CNAE 2.0 (uma letra). Junte com cnae_sections.",
+     "codes": {
+      "A": "Agricultura, pecuária, produção florestal e pesca",
+      "B": "Indústrias extrativas",
+      "C": "Indústrias de transformação",
+      "D": "Eletricidade e gás",
+      "E": "Água, esgoto e gestão de resíduos",
+      "F": "Construção",
+      "G": "Comércio e reparação de veículos",
+      "H": "Transporte, armazenagem e correio",
+      "I": "Alojamento e alimentação",
+      "J": "Informação e comunicação",
+      "K": "Atividades financeiras e de seguros",
+      "L": "Atividades imobiliárias",
+      "M": "Atividades profissionais, científicas e técnicas",
+      "N": "Atividades administrativas e serviços complementares",
+      "O": "Administração pública, defesa e seguridade social",
+      "P": "Educação",
+      "Q": "Saúde humana e serviços sociais",
+      "R": "Artes, cultura, esporte e recreação",
+      "S": "Outras atividades de serviços",
+      "T": "Serviços domésticos",
+      "U": "Organismos internacionais",
+      "Z": "Não identificado"
+     }
+    },
+    {
+     "name": "cnae_subclass",
+     "type": "VARCHAR",
+     "meaning": "Atividade econômica, subclasse CNAE 2.0 (7 dígitos)."
+    },
+    {
+     "name": "net_change",
+     "type": "INTEGER",
+     "meaning": "1 para admissão, -1 para desligamento. SUM(net_change) é o saldo de empregos.",
+     "codes": {
+      "1": "admissão",
+      "-1": "desligamento"
+     }
+    },
+    {
+     "name": "occupation_code",
+     "type": "VARCHAR",
+     "meaning": "Ocupação, código CBO 2002 com 6 dígitos."
+    },
+    {
+     "name": "worker_category_code",
+     "type": "INTEGER",
+     "meaning": "Categoria do trabalhador no eSocial, por exemplo 101 empregado geral, 103 aprendiz, 111 intermitente."
+    },
+    {
+     "name": "education_code",
+     "type": "INTEGER",
+     "meaning": "Escolaridade do trabalhador.",
+     "codes": {
+      "1": "analfabeto",
+      "2": "até 5º ano incompleto",
+      "3": "5º ano completo",
+      "4": "6º ao 9º ano",
+      "5": "fundamental completo",
+      "6": "médio incompleto",
+      "7": "médio completo",
+      "8": "superior incompleto",
+      "9": "superior completo",
+      "10": "mestrado",
+      "11": "doutorado",
+      "80": "pós-graduação",
+      "99": "não identificado"
+     }
+    },
+    {
+     "name": "age",
+     "type": "INTEGER",
+     "meaning": "Idade do trabalhador em anos."
+    },
+    {
+     "name": "weekly_hours",
+     "type": "DOUBLE",
+     "meaning": "Horas contratadas por semana."
+    },
+    {
+     "name": "race_code",
+     "type": "INTEGER",
+     "meaning": "Raça ou cor do trabalhador.",
+     "codes": {
+      "1": "branca",
+      "2": "preta",
+      "3": "parda",
+      "4": "amarela",
+      "5": "indígena",
+      "6": "não informado",
+      "9": "não identificado"
+     }
+    },
+    {
+     "name": "sex_code",
+     "type": "INTEGER",
+     "meaning": "Sexo do trabalhador.",
+     "codes": {
+      "1": "masculino",
+      "3": "feminino",
+      "9": "não identificado"
+     }
+    },
+    {
+     "name": "employer_type_code",
+     "type": "INTEGER",
+     "meaning": "Tipo de empregador.",
+     "codes": {
+      "0": "pessoa jurídica (CNPJ)",
+      "2": "pessoa física (CPF)",
+      "9": "não identificado"
+     }
+    },
+    {
+     "name": "establishment_type_code",
+     "type": "INTEGER",
+     "meaning": "Tipo de inscrição.",
+     "codes": {
+      "1": "CNPJ",
+      "3": "CAEPF",
+      "4": "CNO",
+      "5": "CEI",
+      "9": "não identificado"
+     }
+    },
+    {
+     "name": "movement_type_code",
+     "type": "INTEGER",
+     "meaning": "Tipo de movimentação.",
+     "codes": {
+      "10": "admissão, primeiro emprego",
+      "20": "admissão, reemprego",
+      "25": "admissão, contrato por prazo determinado",
+      "31": "demissão sem justa causa",
+      "32": "demissão com justa causa",
+      "33": "culpa recíproca",
+      "35": "admissão, reintegração",
+      "40": "desligamento a pedido do trabalhador",
+      "43": "término de contrato por prazo determinado",
+      "45": "término de contrato",
+      "50": "aposentadoria",
+      "60": "falecimento",
+      "70": "admissão, transferência",
+      "80": "desligamento, transferência",
+      "90": "rescisão por acordo entre as partes",
+      "97": "admissão, tipo ignorado",
+      "98": "desligamento, tipo ignorado",
+      "99": "não identificado"
+     }
+    },
+    {
+     "name": "disability_type_code",
+     "type": "INTEGER",
+     "meaning": "Tipo de deficiência.",
+     "codes": {
+      "0": "sem deficiência",
+      "1": "física",
+      "2": "auditiva",
+      "3": "visual",
+      "4": "intelectual",
+      "5": "múltipla",
+      "6": "reabilitado",
+      "9": "não identificado"
+     }
+    },
+    {
+     "name": "intermittent_flag",
+     "type": "INTEGER",
+     "meaning": "1 se trabalho intermitente.",
+     "codes": {
+      "0": "não",
+      "1": "sim",
+      "9": "não identificado"
+     }
+    },
+    {
+     "name": "part_time_flag",
+     "type": "INTEGER",
+     "meaning": "1 se trabalho em tempo parcial.",
+     "codes": {
+      "0": "não",
+      "1": "sim",
+      "9": "não identificado"
+     }
+    },
+    {
+     "name": "wage",
+     "type": "DOUBLE",
+     "meaning": "Salário mensal declarado nesta movimentação, em reais. 0 significa sem salário registrado."
+    },
+    {
+     "name": "establishment_size_jan_code",
+     "type": "INTEGER",
+     "meaning": "Faixa de tamanho do estabelecimento no início de janeiro.",
+     "codes": {
+      "1": "zero empregados",
+      "2": "1 a 4",
+      "3": "5 a 9",
+      "4": "10 a 19",
+      "5": "20 a 49",
+      "6": "50 a 99",
+      "7": "100 a 249",
+      "8": "250 a 499",
+      "9": "500 a 999",
+      "10": "1000 ou mais",
+      "90": "não informado",
+      "97": "não se aplica",
+      "98": "inválido",
+      "99": "ignorado"
+     }
+    },
+    {
+     "name": "apprentice_flag",
+     "type": "INTEGER",
+     "meaning": "1 se o trabalhador é aprendiz.",
+     "codes": {
+      "0": "não",
+      "1": "sim",
+      "9": "não identificado"
+     }
+    },
+    {
+     "name": "source_code",
+     "type": "INTEGER",
+     "meaning": "Origem do registro.",
+     "codes": {
+      "1": "eSocial",
+      "2": "CAGED",
+      "3": "EmpregadoWEB"
+     }
+    },
+    {
+     "name": "declaration_month",
+     "type": "INTEGER",
+     "meaning": "Mês em que a movimentação foi declarada, como AAAAMM."
+    },
+    {
+     "name": "late_flag",
+     "type": "INTEGER",
+     "meaning": "1 se declarada fora do prazo.",
+     "codes": {
+      "0": "não",
+      "1": "sim"
+     }
+    },
+    {
+     "name": "wage_unit_code",
+     "type": "INTEGER",
+     "meaning": "Unidade do salário fixo.",
+     "codes": {
+      "1": "hora",
+      "2": "dia",
+      "3": "semana",
+      "4": "quinzena",
+      "5": "mês",
+      "6": "tarefa",
+      "7": "variável",
+      "99": "não identificado"
+     }
+    },
+    {
+     "name": "fixed_wage",
+     "type": "DOUBLE",
+     "meaning": "Parte fixa do salário, na unidade de wage_unit_code."
+    }
+   ]
+  },
+  "caged_late": {
+   "row_is": "uma admissão ou desligamento de mês anterior declarado com atraso, em outubro de 2026",
+   "use_for": "somente declarações fora do prazo",
+   "note": "O Novo CAGED é o registro mensal de admissões e desligamentos. Mês de referência 2026-10. Os códigos do CAGED e da RAIS são listas diferentes: sempre leia os códigos da tabela consultada.",
+   "columns": [
+    {
+     "name": "reference_month",
+     "type": "INTEGER",
+     "meaning": "Mês em que a movimentação ocorreu, como AAAAMM, por exemplo 202610."
+    },
+    {
+     "name": "region_code",
+     "type": "INTEGER",
+     "meaning": "Região.",
+     "codes": {
+      "1": "Norte",
+      "2": "Nordeste",
+      "3": "Sudeste",
+      "4": "Sul",
+      "5": "Centro-Oeste",
+      "9": "não identificado",
+      "99": "não identificado"
+     }
+    },
+    {
+     "name": "state_code",
+     "type": "INTEGER",
+     "meaning": "UF, código IBGE com 2 dígitos. 99 não identificada. Junte com states."
+    },
+    {
+     "name": "municipality_code",
+     "type": "INTEGER",
+     "meaning": "Município, código IBGE com 6 dígitos."
+    },
+    {
+     "name": "cnae_section",
+     "type": "VARCHAR",
+     "meaning": "Atividade econômica, seção CNAE 2.0 (uma letra). Junte com cnae_sections.",
+     "codes": {
+      "A": "Agricultura, pecuária, produção florestal e pesca",
+      "B": "Indústrias extrativas",
+      "C": "Indústrias de transformação",
+      "D": "Eletricidade e gás",
+      "E": "Água, esgoto e gestão de resíduos",
+      "F": "Construção",
+      "G": "Comércio e reparação de veículos",
+      "H": "Transporte, armazenagem e correio",
+      "I": "Alojamento e alimentação",
+      "J": "Informação e comunicação",
+      "K": "Atividades financeiras e de seguros",
+      "L": "Atividades imobiliárias",
+      "M": "Atividades profissionais, científicas e técnicas",
+      "N": "Atividades administrativas e serviços complementares",
+      "O": "Administração pública, defesa e seguridade social",
+      "P": "Educação",
+      "Q": "Saúde humana e serviços sociais",
+      "R": "Artes, cultura, esporte e recreação",
+      "S": "Outras atividades de serviços",
+      "T": "Serviços domésticos",
+      "U": "Organismos internacionais",
+      "Z": "Não identificado"
+     }
+    },
+    {
+     "name": "cnae_subclass",
+     "type": "VARCHAR",
+     "meaning": "Atividade econômica, subclasse CNAE 2.0 (7 dígitos)."
+    },
+    {
+     "name": "net_change",
+     "type": "INTEGER",
+     "meaning": "1 para admissão, -1 para desligamento. SUM(net_change) é o saldo de empregos.",
+     "codes": {
+      "1": "admissão",
+      "-1": "desligamento"
+     }
+    },
+    {
+     "name": "occupation_code",
+     "type": "VARCHAR",
+     "meaning": "Ocupação, código CBO 2002 com 6 dígitos."
+    },
+    {
+     "name": "worker_category_code",
+     "type": "INTEGER",
+     "meaning": "Categoria do trabalhador no eSocial, por exemplo 101 empregado geral, 103 aprendiz, 111 intermitente."
+    },
+    {
+     "name": "education_code",
+     "type": "INTEGER",
+     "meaning": "Escolaridade do trabalhador.",
+     "codes": {
+      "1": "analfabeto",
+      "2": "até 5º ano incompleto",
+      "3": "5º ano completo",
+      "4": "6º ao 9º ano",
+      "5": "fundamental completo",
+      "6": "médio incompleto",
+      "7": "médio completo",
+      "8": "superior incompleto",
+      "9": "superior completo",
+      "10": "mestrado",
+      "11": "doutorado",
+      "80": "pós-graduação",
+      "99": "não identificado"
+     }
+    },
+    {
+     "name": "age",
+     "type": "INTEGER",
+     "meaning": "Idade do trabalhador em anos."
+    },
+    {
+     "name": "weekly_hours",
+     "type": "DOUBLE",
+     "meaning": "Horas contratadas por semana."
+    },
+    {
+     "name": "race_code",
+     "type": "INTEGER",
+     "meaning": "Raça ou cor do trabalhador.",
+     "codes": {
+      "1": "branca",
+      "2": "preta",
+      "3": "parda",
+      "4": "amarela",
+      "5": "indígena",
+      "6": "não informado",
+      "9": "não identificado"
+     }
+    },
+    {
+     "name": "sex_code",
+     "type": "INTEGER",
+     "meaning": "Sexo do trabalhador.",
+     "codes": {
+      "1": "masculino",
+      "3": "feminino",
+      "9": "não identificado"
+     }
+    },
+    {
+     "name": "employer_type_code",
+     "type": "INTEGER",
+     "meaning": "Tipo de empregador.",
+     "codes": {
+      "0": "pessoa jurídica (CNPJ)",
+      "2": "pessoa física (CPF)",
+      "9": "não identificado"
+     }
+    },
+    {
+     "name": "establishment_type_code",
+     "type": "INTEGER",
+     "meaning": "Tipo de inscrição.",
+     "codes": {
+      "1": "CNPJ",
+      "3": "CAEPF",
+      "4": "CNO",
+      "5": "CEI",
+      "9": "não identificado"
+     }
+    },
+    {
+     "name": "movement_type_code",
+     "type": "INTEGER",
+     "meaning": "Tipo de movimentação.",
+     "codes": {
+      "10": "admissão, primeiro emprego",
+      "20": "admissão, reemprego",
+      "25": "admissão, contrato por prazo determinado",
+      "31": "demissão sem justa causa",
+      "32": "demissão com justa causa",
+      "33": "culpa recíproca",
+      "35": "admissão, reintegração",
+      "40": "desligamento a pedido do trabalhador",
+      "43": "término de contrato por prazo determinado",
+      "45": "término de contrato",
+      "50": "aposentadoria",
+      "60": "falecimento",
+      "70": "admissão, transferência",
+      "80": "desligamento, transferência",
+      "90": "rescisão por acordo entre as partes",
+      "97": "admissão, tipo ignorado",
+      "98": "desligamento, tipo ignorado",
+      "99": "não identificado"
+     }
+    },
+    {
+     "name": "disability_type_code",
+     "type": "INTEGER",
+     "meaning": "Tipo de deficiência.",
+     "codes": {
+      "0": "sem deficiência",
+      "1": "física",
+      "2": "auditiva",
+      "3": "visual",
+      "4": "intelectual",
+      "5": "múltipla",
+      "6": "reabilitado",
+      "9": "não identificado"
+     }
+    },
+    {
+     "name": "intermittent_flag",
+     "type": "INTEGER",
+     "meaning": "1 se trabalho intermitente.",
+     "codes": {
+      "0": "não",
+      "1": "sim",
+      "9": "não identificado"
+     }
+    },
+    {
+     "name": "part_time_flag",
+     "type": "INTEGER",
+     "meaning": "1 se trabalho em tempo parcial.",
+     "codes": {
+      "0": "não",
+      "1": "sim",
+      "9": "não identificado"
+     }
+    },
+    {
+     "name": "wage",
+     "type": "DOUBLE",
+     "meaning": "Salário mensal declarado nesta movimentação, em reais. 0 significa sem salário registrado."
+    },
+    {
+     "name": "establishment_size_jan_code",
+     "type": "INTEGER",
+     "meaning": "Faixa de tamanho do estabelecimento no início de janeiro.",
+     "codes": {
+      "1": "zero empregados",
+      "2": "1 a 4",
+      "3": "5 a 9",
+      "4": "10 a 19",
+      "5": "20 a 49",
+      "6": "50 a 99",
+      "7": "100 a 249",
+      "8": "250 a 499",
+      "9": "500 a 999",
+      "10": "1000 ou mais",
+      "90": "não informado",
+      "97": "não se aplica",
+      "98": "inválido",
+      "99": "ignorado"
+     }
+    },
+    {
+     "name": "apprentice_flag",
+     "type": "INTEGER",
+     "meaning": "1 se o trabalhador é aprendiz.",
+     "codes": {
+      "0": "não",
+      "1": "sim",
+      "9": "não identificado"
+     }
+    },
+    {
+     "name": "source_code",
+     "type": "INTEGER",
+     "meaning": "Origem do registro.",
+     "codes": {
+      "1": "eSocial",
+      "2": "CAGED",
+      "3": "EmpregadoWEB"
+     }
+    },
+    {
+     "name": "declaration_month",
+     "type": "INTEGER",
+     "meaning": "Mês em que a movimentação foi declarada, como AAAAMM."
+    },
+    {
+     "name": "late_flag",
+     "type": "INTEGER",
+     "meaning": "1 se declarada fora do prazo.",
+     "codes": {
+      "0": "não",
+      "1": "sim"
+     }
+    },
+    {
+     "name": "wage_unit_code",
+     "type": "INTEGER",
+     "meaning": "Unidade do salário fixo.",
+     "codes": {
+      "1": "hora",
+      "2": "dia",
+      "3": "semana",
+      "4": "quinzena",
+      "5": "mês",
+      "6": "tarefa",
+      "7": "variável",
+      "99": "não identificado"
+     }
+    },
+    {
+     "name": "fixed_wage",
+     "type": "DOUBLE",
+     "meaning": "Parte fixa do salário, na unidade de wage_unit_code."
+    }
+   ]
+  },
+  "caged_deleted": {
+   "row_is": "uma movimentação anterior que foi excluída em outubro de 2026",
+   "use_for": "somente registros excluídos",
+   "note": "O Novo CAGED é o registro mensal de admissões e desligamentos. Mês de referência 2026-10. Os códigos do CAGED e da RAIS são listas diferentes: sempre leia os códigos da tabela consultada.",
+   "columns": [
+    {
+     "name": "reference_month",
+     "type": "INTEGER",
+     "meaning": "Mês em que a movimentação ocorreu, como AAAAMM, por exemplo 202610."
+    },
+    {
+     "name": "region_code",
+     "type": "INTEGER",
+     "meaning": "Região.",
+     "codes": {
+      "1": "Norte",
+      "2": "Nordeste",
+      "3": "Sudeste",
+      "4": "Sul",
+      "5": "Centro-Oeste",
+      "9": "não identificado",
+      "99": "não identificado"
+     }
+    },
+    {
+     "name": "state_code",
+     "type": "INTEGER",
+     "meaning": "UF, código IBGE com 2 dígitos. 99 não identificada. Junte com states."
+    },
+    {
+     "name": "municipality_code",
+     "type": "INTEGER",
+     "meaning": "Município, código IBGE com 6 dígitos."
+    },
+    {
+     "name": "cnae_section",
+     "type": "VARCHAR",
+     "meaning": "Atividade econômica, seção CNAE 2.0 (uma letra). Junte com cnae_sections.",
+     "codes": {
+      "A": "Agricultura, pecuária, produção florestal e pesca",
+      "B": "Indústrias extrativas",
+      "C": "Indústrias de transformação",
+      "D": "Eletricidade e gás",
+      "E": "Água, esgoto e gestão de resíduos",
+      "F": "Construção",
+      "G": "Comércio e reparação de veículos",
+      "H": "Transporte, armazenagem e correio",
+      "I": "Alojamento e alimentação",
+      "J": "Informação e comunicação",
+      "K": "Atividades financeiras e de seguros",
+      "L": "Atividades imobiliárias",
+      "M": "Atividades profissionais, científicas e técnicas",
+      "N": "Atividades administrativas e serviços complementares",
+      "O": "Administração pública, defesa e seguridade social",
+      "P": "Educação",
+      "Q": "Saúde humana e serviços sociais",
+      "R": "Artes, cultura, esporte e recreação",
+      "S": "Outras atividades de serviços",
+      "T": "Serviços domésticos",
+      "U": "Organismos internacionais",
+      "Z": "Não identificado"
+     }
+    },
+    {
+     "name": "cnae_subclass",
+     "type": "VARCHAR",
+     "meaning": "Atividade econômica, subclasse CNAE 2.0 (7 dígitos)."
+    },
+    {
+     "name": "net_change",
+     "type": "INTEGER",
+     "meaning": "1 para admissão, -1 para desligamento. SUM(net_change) é o saldo de empregos.",
+     "codes": {
+      "1": "admissão",
+      "-1": "desligamento"
+     }
+    },
+    {
+     "name": "occupation_code",
+     "type": "VARCHAR",
+     "meaning": "Ocupação, código CBO 2002 com 6 dígitos."
+    },
+    {
+     "name": "worker_category_code",
+     "type": "INTEGER",
+     "meaning": "Categoria do trabalhador no eSocial, por exemplo 101 empregado geral, 103 aprendiz, 111 intermitente."
+    },
+    {
+     "name": "education_code",
+     "type": "INTEGER",
+     "meaning": "Escolaridade do trabalhador.",
+     "codes": {
+      "1": "analfabeto",
+      "2": "até 5º ano incompleto",
+      "3": "5º ano completo",
+      "4": "6º ao 9º ano",
+      "5": "fundamental completo",
+      "6": "médio incompleto",
+      "7": "médio completo",
+      "8": "superior incompleto",
+      "9": "superior completo",
+      "10": "mestrado",
+      "11": "doutorado",
+      "80": "pós-graduação",
+      "99": "não identificado"
+     }
+    },
+    {
+     "name": "age",
+     "type": "INTEGER",
+     "meaning": "Idade do trabalhador em anos."
+    },
+    {
+     "name": "weekly_hours",
+     "type": "DOUBLE",
+     "meaning": "Horas contratadas por semana."
+    },
+    {
+     "name": "race_code",
+     "type": "INTEGER",
+     "meaning": "Raça ou cor do trabalhador.",
+     "codes": {
+      "1": "branca",
+      "2": "preta",
+      "3": "parda",
+      "4": "amarela",
+      "5": "indígena",
+      "6": "não informado",
+      "9": "não identificado"
+     }
+    },
+    {
+     "name": "sex_code",
+     "type": "INTEGER",
+     "meaning": "Sexo do trabalhador.",
+     "codes": {
+      "1": "masculino",
+      "3": "feminino",
+      "9": "não identificado"
+     }
+    },
+    {
+     "name": "employer_type_code",
+     "type": "INTEGER",
+     "meaning": "Tipo de empregador.",
+     "codes": {
+      "0": "pessoa jurídica (CNPJ)",
+      "2": "pessoa física (CPF)",
+      "9": "não identificado"
+     }
+    },
+    {
+     "name": "establishment_type_code",
+     "type": "INTEGER",
+     "meaning": "Tipo de inscrição.",
+     "codes": {
+      "1": "CNPJ",
+      "3": "CAEPF",
+      "4": "CNO",
+      "5": "CEI",
+      "9": "não identificado"
+     }
+    },
+    {
+     "name": "movement_type_code",
+     "type": "INTEGER",
+     "meaning": "Tipo de movimentação.",
+     "codes": {
+      "10": "admissão, primeiro emprego",
+      "20": "admissão, reemprego",
+      "25": "admissão, contrato por prazo determinado",
+      "31": "demissão sem justa causa",
+      "32": "demissão com justa causa",
+      "33": "culpa recíproca",
+      "35": "admissão, reintegração",
+      "40": "desligamento a pedido do trabalhador",
+      "43": "término de contrato por prazo determinado",
+      "45": "término de contrato",
+      "50": "aposentadoria",
+      "60": "falecimento",
+      "70": "admissão, transferência",
+      "80": "desligamento, transferência",
+      "90": "rescisão por acordo entre as partes",
+      "97": "admissão, tipo ignorado",
+      "98": "desligamento, tipo ignorado",
+      "99": "não identificado"
+     }
+    },
+    {
+     "name": "disability_type_code",
+     "type": "INTEGER",
+     "meaning": "Tipo de deficiência.",
+     "codes": {
+      "0": "sem deficiência",
+      "1": "física",
+      "2": "auditiva",
+      "3": "visual",
+      "4": "intelectual",
+      "5": "múltipla",
+      "6": "reabilitado",
+      "9": "não identificado"
+     }
+    },
+    {
+     "name": "intermittent_flag",
+     "type": "INTEGER",
+     "meaning": "1 se trabalho intermitente.",
+     "codes": {
+      "0": "não",
+      "1": "sim",
+      "9": "não identificado"
+     }
+    },
+    {
+     "name": "part_time_flag",
+     "type": "INTEGER",
+     "meaning": "1 se trabalho em tempo parcial.",
+     "codes": {
+      "0": "não",
+      "1": "sim",
+      "9": "não identificado"
+     }
+    },
+    {
+     "name": "wage",
+     "type": "DOUBLE",
+     "meaning": "Salário mensal declarado nesta movimentação, em reais. 0 significa sem salário registrado."
+    },
+    {
+     "name": "establishment_size_jan_code",
+     "type": "INTEGER",
+     "meaning": "Faixa de tamanho do estabelecimento no início de janeiro.",
+     "codes": {
+      "1": "zero empregados",
+      "2": "1 a 4",
+      "3": "5 a 9",
+      "4": "10 a 19",
+      "5": "20 a 49",
+      "6": "50 a 99",
+      "7": "100 a 249",
+      "8": "250 a 499",
+      "9": "500 a 999",
+      "10": "1000 ou mais",
+      "90": "não informado",
+      "97": "não se aplica",
+      "98": "inválido",
+      "99": "ignorado"
+     }
+    },
+    {
+     "name": "apprentice_flag",
+     "type": "INTEGER",
+     "meaning": "1 se o trabalhador é aprendiz.",
+     "codes": {
+      "0": "não",
+      "1": "sim",
+      "9": "não identificado"
+     }
+    },
+    {
+     "name": "source_code",
+     "type": "INTEGER",
+     "meaning": "Origem do registro.",
+     "codes": {
+      "1": "eSocial",
+      "2": "CAGED",
+      "3": "EmpregadoWEB"
+     }
+    },
+    {
+     "name": "declaration_month",
+     "type": "INTEGER",
+     "meaning": "Mês em que a movimentação foi declarada, como AAAAMM."
+    },
+    {
+     "name": "late_flag",
+     "type": "INTEGER",
+     "meaning": "1 se declarada fora do prazo.",
+     "codes": {
+      "0": "não",
+      "1": "sim"
+     }
+    },
+    {
+     "name": "wage_unit_code",
+     "type": "INTEGER",
+     "meaning": "Unidade do salário fixo.",
+     "codes": {
+      "1": "hora",
+      "2": "dia",
+      "3": "semana",
+      "4": "quinzena",
+      "5": "mês",
+      "6": "tarefa",
+      "7": "variável",
+      "99": "não identificado"
+     }
+    },
+    {
+     "name": "fixed_wage",
+     "type": "DOUBLE",
+     "meaning": "Parte fixa do salário, na unidade de wage_unit_code."
+    },
+    {
+     "name": "deletion_month",
+     "type": "INTEGER",
+     "meaning": "Mês da exclusão, como AAAAMM."
+    },
+    {
+     "name": "deletion_flag",
+     "type": "INTEGER",
+     "meaning": "1 se excluída.",
+     "codes": {
+      "0": "não",
+      "1": "sim"
+     }
+    }
+   ]
+  },
+  "states": {
+   "row_is": "uma unidade da federação",
+   "use_for": "nomes das UFs e regiões; junte por state_code",
+   "note": "Tabela de apoio.",
+   "columns": [
+    {
+     "name": "state_code",
+     "type": "INTEGER",
+     "meaning": "Código IBGE com 2 dígitos."
+    },
+    {
+     "name": "state_abbr",
+     "type": "VARCHAR",
+     "meaning": "Sigla de duas letras, por exemplo SP."
+    },
+    {
+     "name": "state_name",
+     "type": "VARCHAR",
+     "meaning": "Nome da UF, por exemplo São Paulo."
+    },
+    {
+     "name": "region_name",
+     "type": "VARCHAR",
+     "meaning": "Norte, Nordeste, Sudeste, Sul ou Centro-Oeste."
+    }
+   ]
+  },
+  "cnae_sections": {
+   "row_is": "uma seção da CNAE 2.0",
+   "use_for": "nomes das seções; junte por cnae_section",
+   "note": "Tabela de apoio.",
+   "columns": [
+    {
+     "name": "cnae_section",
+     "type": "VARCHAR",
+     "meaning": "Uma letra."
+    },
+    {
+     "name": "section_name",
+     "type": "VARCHAR",
+     "meaning": "Nome da seção."
+    }
+   ]
+  }
+ },
+ "lookups": {
+  "states": [
+   [
+    11,
+    "RO",
+    "Rondônia",
+    "Norte"
+   ],
+   [
+    12,
+    "AC",
+    "Acre",
+    "Norte"
+   ],
+   [
+    13,
+    "AM",
+    "Amazonas",
+    "Norte"
+   ],
+   [
+    14,
+    "RR",
+    "Roraima",
+    "Norte"
+   ],
+   [
+    15,
+    "PA",
+    "Pará",
+    "Norte"
+   ],
+   [
+    16,
+    "AP",
+    "Amapá",
+    "Norte"
+   ],
+   [
+    17,
+    "TO",
+    "Tocantins",
+    "Norte"
+   ],
+   [
+    21,
+    "MA",
+    "Maranhão",
+    "Nordeste"
+   ],
+   [
+    22,
+    "PI",
+    "Piauí",
+    "Nordeste"
+   ],
+   [
+    23,
+    "CE",
+    "Ceará",
+    "Nordeste"
+   ],
+   [
+    24,
+    "RN",
+    "Rio Grande do Norte",
+    "Nordeste"
+   ],
+   [
+    25,
+    "PB",
+    "Paraíba",
+    "Nordeste"
+   ],
+   [
+    26,
+    "PE",
+    "Pernambuco",
+    "Nordeste"
+   ],
+   [
+    27,
+    "AL",
+    "Alagoas",
+    "Nordeste"
+   ],
+   [
+    28,
+    "SE",
+    "Sergipe",
+    "Nordeste"
+   ],
+   [
+    29,
+    "BA",
+    "Bahia",
+    "Nordeste"
+   ],
+   [
+    31,
+    "MG",
+    "Minas Gerais",
+    "Sudeste"
+   ],
+   [
+    32,
+    "ES",
+    "Espírito Santo",
+    "Sudeste"
+   ],
+   [
+    33,
+    "RJ",
+    "Rio de Janeiro",
+    "Sudeste"
+   ],
+   [
+    35,
+    "SP",
+    "São Paulo",
+    "Sudeste"
+   ],
+   [
+    41,
+    "PR",
+    "Paraná",
+    "Sul"
+   ],
+   [
+    42,
+    "SC",
+    "Santa Catarina",
+    "Sul"
+   ],
+   [
+    43,
+    "RS",
+    "Rio Grande do Sul",
+    "Sul"
+   ],
+   [
+    50,
+    "MS",
+    "Mato Grosso do Sul",
+    "Centro-Oeste"
+   ],
+   [
+    51,
+    "MT",
+    "Mato Grosso",
+    "Centro-Oeste"
+   ],
+   [
+    52,
+    "GO",
+    "Goiás",
+    "Centro-Oeste"
+   ],
+   [
+    53,
+    "DF",
+    "Distrito Federal",
+    "Centro-Oeste"
+   ]
+  ],
+  "cnae_sections": [
+   [
+    "A",
+    "Agricultura, pecuária, produção florestal e pesca"
+   ],
+   [
+    "B",
+    "Indústrias extrativas"
+   ],
+   [
+    "C",
+    "Indústrias de transformação"
+   ],
+   [
+    "D",
+    "Eletricidade e gás"
+   ],
+   [
+    "E",
+    "Água, esgoto e gestão de resíduos"
+   ],
+   [
+    "F",
+    "Construção"
+   ],
+   [
+    "G",
+    "Comércio e reparação de veículos"
+   ],
+   [
+    "H",
+    "Transporte, armazenagem e correio"
+   ],
+   [
+    "I",
+    "Alojamento e alimentação"
+   ],
+   [
+    "J",
+    "Informação e comunicação"
+   ],
+   [
+    "K",
+    "Atividades financeiras e de seguros"
+   ],
+   [
+    "L",
+    "Atividades imobiliárias"
+   ],
+   [
+    "M",
+    "Atividades profissionais, científicas e técnicas"
+   ],
+   [
+    "N",
+    "Atividades administrativas e serviços complementares"
+   ],
+   [
+    "O",
+    "Administração pública, defesa e seguridade social"
+   ],
+   [
+    "P",
+    "Educação"
+   ],
+   [
+    "Q",
+    "Saúde humana e serviços sociais"
+   ],
+   [
+    "R",
+    "Artes, cultura, esporte e recreação"
+   ],
+   [
+    "S",
+    "Outras atividades de serviços"
+   ],
+   [
+    "T",
+    "Serviços domésticos"
+   ],
+   [
+    "U",
+    "Organismos internacionais"
+   ],
+   [
+    "Z",
+    "Não identificado"
+   ]
+  ]
+ }
+}

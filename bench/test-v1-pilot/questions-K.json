@@ -1,0 +1,84 @@
+[
+ {
+  "table": "rais_jobs",
+  "question": "Among job records active on December 31, 2025, how many fall into each tenure band (tenure_band_code, months in the job)? Show the band code and its meaning, ordered by band code.",
+  "note": "Only records with active_dec31 = 1 count, and band 0 (ignored) is excluded from the result.",
+  "operation": "group-by count",
+  "id": "K01",
+  "question_author": "kimi-k3"
+ },
+ {
+  "table": "rais_jobs",
+  "question": "Among job records active on December 31, 2025, what percentage of records in each state has average pay above 5 minimum wages (avg_pay_band_code 8 to 12)? Show the state name and the percentage, ordered by percentage descending with ties broken by state code.",
+  "note": "The denominator is all active job records of the state, including band 99 (no pay recorded); establishments with unknown state (state_code 99) are excluded and state names come from the states lookup.",
+  "operation": "conditional share",
+  "id": "K02",
+  "question_author": "kimi-k3"
+ },
+ {
+  "table": "rais_jobs",
+  "question": "Which CNAE 2.0 classes (5-digit cnae_class) had more than 100,000 job records active on December 31, 2025? For each, show the class code, the number of active job records, and the average nominal average monthly pay in reais excluding records with zero pay; order by number of active records descending, ties by class code ascending, and return at most 30 rows.",
+  "note": "Records with avg_monthly_pay = 0 are counted in the job total but excluded from the pay average.",
+  "operation": "HAVING threshold + filtered average",
+  "id": "K03",
+  "question_author": "kimi-k3"
+ },
+ {
+  "table": "rais_jobs",
+  "question": "Among job records active on December 31, 2025, what is the higher-education pay premium in each region? For each of the five regions, show the average nominal average monthly pay of workers with a college degree or more (education_code 9, 10 or 11), the same average for workers whose highest level is secondary complete (education_code 7), and the ratio of the first to the second; order by region name.",
+  "note": "Records with avg_monthly_pay = 0 are excluded from both averages, regions come from joining state_code to the states lookup, and records with state_code 99 are dropped.",
+  "operation": "ratio of group averages",
+  "id": "K04",
+  "question_author": "kimi-k3"
+ },
+ {
+  "table": "rais_jobs",
+  "question": "Which are the 10 foreign nationalities with the most job records active on December 31, 2025? Show the nationality code, the number of active job records, and the average nominal average monthly pay of those records excluding zero-pay records; order by the number of records descending, ties by nationality code ascending.",
+  "note": "Foreign means nationality_code not in (10, 20) and not -1 (ignored); only records with active_dec31 = 1 count.",
+  "operation": "filtered top-k + average",
+  "id": "K05",
+  "question_author": "kimi-k3"
+ },
+ {
+  "table": "rais_establishments",
+  "question": "Summing the jobs declared by establishments in the 2025 RAIS register by IBGE economic subsector, how many active jobs (active_jobs), CLT jobs (clt_jobs) and statutory civil-servant jobs (statutory_jobs) does each subsector report, and what percentage of the active jobs is statutory? Order by subsector code.",
+  "note": "Ignored subsectors (codes 98 and 99) are excluded and the percentage is 100 * SUM(statutory_jobs) / SUM(active_jobs).",
+  "operation": "grouped sums + ratio",
+  "id": "K07",
+  "question_author": "kimi-k3"
+ },
+ {
+  "table": "caged_movements",
+  "question": "Among hires in October 2026, what were the average declared monthly hiring wage and the average contracted weekly hours for part-time hires versus non-part-time hires? Show one row per part-time status.",
+  "note": "Only hires (net_change = 1) with wage greater than 0 count, and records with part_time_flag = 9 (not identified) are excluded.",
+  "operation": "filtered averages by group",
+  "id": "K08",
+  "question_author": "kimi-k3"
+ },
+ {
+  "table": "caged_deleted",
+  "question": "How many movements were deleted in October 2026 in each CNAE section, and what was the net job balance of the deleted records (hires minus separations, i.e., SUM(net_change))? Show the section letter and name, the number of deletions, and the net balance, ordered by number of deletions descending with ties broken by section letter.",
+  "note": "Every deleted record (deletion_flag = 1) counts as one deletion, and hires and separations among them both enter the net balance via net_change.",
+  "operation": "count + net balance",
+  "id": "K10",
+  "question_author": "kimi-k3"
+ },
+ {
+  "table": "rais_establishments",
+  "question": "In the 2025 register, consider only establishments that were in activity during the year. For each IBGE economic subsector, compute the jobs active on December 31 in all such establishments and the jobs active on December 31 in establishments whose size class is 7 (100 to 249 employees), 8 (250 to 499), 9 (500 to 999) or 10 (1000 or more). Then compute the latter as a percentage of the former. Keep only subsectors with at least 50,000 active jobs in in-activity establishments. Show the subsector code, total active jobs, active jobs in establishments with 100 or more employees, and the percentage share. Order by the share from highest to lowest, breaking ties by subsector code from lowest to highest.",
+  "note": "Uses the activity flag and sums declared December 31 jobs; avoids constant indicator columns.",
+  "operation": "conditional sums, within-group share, minimum-total threshold, ordered result",
+  "id": "K11",
+  "question_author": "kimi-k3",
+  "replacement": true
+ },
+ {
+  "table": "caged_movements",
+  "question": "Among October 2026 movement records that represent hires, use only hires with a declared monthly wage greater than zero. Consider the five informed race or color groups: 1 white, 2 black, 3 brown (pardo), 4 asian and 5 indigenous. For each group, compute the average hiring wage of women (sex category 3) and of men (sex category 1), the number of women and men hires used in those averages, and the women's average divided by the men's average. Keep only groups with at least 1,000 women hires and at least 1,000 men hires with a recorded wage. Show the race or color code with its meaning, the women-hire count, the men-hire count, the two average wages in reais, and the ratio. Order by the ratio from highest to lowest, breaking ties by race or color code from lowest to highest; return at most 10 rows.",
+  "note": "Uses only regular hires and excludes unidentified sex and uninformed race categories; zero wages are excluded from every average.",
+  "operation": "conditional averages by two categories, ratio, minimum-count threshold, ordered limited result",
+  "id": "K13",
+  "question_author": "kimi-k3",
+  "replacement": true
+ }
+]

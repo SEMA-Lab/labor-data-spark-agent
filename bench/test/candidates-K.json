@@ -1,0 +1,98 @@
+[
+ {
+  "id": "KE1",
+  "persona": "economist",
+  "question_author": "kimi-k3",
+  "table": "rais_jobs",
+  "question": "How common is low pay in each state? Considering only job records active on December 31, 2025, and using each record's band of average pay in the year in minimum wages, call a record low pay when its band is up to 0.5 minimum wages (code 1) or 0.51 to 1 minimum wage (code 2). Leave records with no pay recorded (band 99) out of both the low-pay count and the total. For each state of the establishment show the state's two-letter abbreviation, the state's name, the number of low-pay active job records, the number of active job records with a pay band from 1 to 12, and the low-pay share of those records. One row per state, ordered by the share from highest to lowest; break ties by state code, smaller code first.",
+  "operation": "share with pay threshold by state"
+ },
+ {
+  "id": "KE2",
+  "persona": "economist",
+  "question_author": "kimi-k3",
+  "table": "caged_movements",
+  "question": "Were incoming workers paid differently from outgoing ones? Using every hire and every separation recorded in October 2026, compute for each CNAE section the average monthly wage of the hires and the average monthly wage of the separations, leaving movements with zero recorded wage out of each average, plus the difference between the two (hires minus separations). Keep the section recorded as not identified (Z) as its own row. Show the section letter, the section name, the average wage of hires, the average wage of separations, and the difference. One row per section, ordered by the difference from largest to smallest; break ties by section letter, alphabetically.",
+  "operation": "conditional averages and difference by section"
+ },
+ {
+  "id": "KE3",
+  "persona": "economist",
+  "question_author": "kimi-k3",
+  "table": "caged_deleted",
+  "question": "Which ten states concentrated the movements deleted in October 2026? Considering every movement deleted in that month, show the ten states with the most deletions: the state's two-letter abbreviation, the state's name, the number of deleted movements, and that state's share of all movements deleted in the month nationwide. Order by the number of deletions from largest to smallest; break ties by state code, smaller code first. Exactly ten rows.",
+  "operation": "top-10 with share of total"
+ },
+ {
+  "id": "KE4",
+  "persona": "economist",
+  "question_author": "kimi-k3",
+  "table": "rais_establishments",
+  "question": "What is the civil-servant share of the formal jobs declared by establishments, by state? Summing the job counts declared by every establishment in the 2025 register, show for each state the total CLT (private-law) jobs, the total statutory civil-servant jobs, and the statutory share of the two combined. Show the state's two-letter abbreviation, the state's name, the two totals, and the share. One row per state, ordered by the share from highest to lowest; break ties by state code, smaller code first.",
+  "operation": "composition share by state"
+ },
+ {
+  "id": "KS1",
+  "persona": "sociologist",
+  "question_author": "kimi-k3",
+  "table": "rais_jobs",
+  "question": "How common are apprenticeship contracts at each age? Considering only job records active on December 31, 2025, group the records by the worker's age band. For each age band show the number of active job records, the number of those held under an apprenticeship contract (contract type 55), and the apprentices' share of the band's active records. Keep the age band recorded as ignored (code 99) as its own row. Show the age-band code, the age-band label, the two counts, and the share. One row per age band, ordered by the age-band code from smallest to largest.",
+  "operation": "conditional share by group"
+ },
+ {
+  "id": "KS2",
+  "persona": "sociologist",
+  "question_author": "kimi-k3",
+  "table": "caged_movements",
+  "question": "Do women and men enter with the same pay within each race or color group? Considering only the hires recorded in October 2026, for each race or color group compute the average monthly hiring wage of women and the average monthly hiring wage of men, leaving hires with zero recorded wage out of both averages, plus the ratio of the women's average to the men's average. Keep the groups recorded as not informed (code 6) and not identified (code 9) as their own rows. Show the race-or-color code, its label, the two averages, and the ratio. One row per group, ordered by the race-or-color code from smallest to largest.",
+  "operation": "ratio between groups with conditional averages"
+ },
+ {
+  "id": "KS3",
+  "persona": "sociologist",
+  "question_author": "kimi-k3",
+  "table": "rais_establishments",
+  "question": "How much of each state's formal employment sits in very large workplaces? Summing the jobs active on December 31 declared by every establishment in the 2025 yearly register, for each state show the total of those jobs, the total of them that sit in establishments of the largest size class (1,000 or more employees, size class code 10), and the share of the state's jobs in that class. Show the state's two-letter abbreviation, the state's name, the two totals, and the share. One row per state, ordered by the share from highest to lowest; break ties by state code, smaller code first.",
+  "operation": "conditional share of totals"
+ },
+ {
+  "id": "KS4",
+  "persona": "sociologist",
+  "question_author": "kimi-k3",
+  "table": "caged_late",
+  "question": "Are late-declared movements mostly hires or mostly separations? Considering every hire and separation of an earlier month that was declared late in October 2026, for each CNAE section show the number of late-declared movements, the number of separations among them, and the separations' share of the section's late-declared movements. Keep the section recorded as not identified (Z) as its own row. Show the section letter, the section name, the two counts, and the share. One row per section, ordered by the share from highest to lowest; break ties by section letter, alphabetically.",
+  "operation": "conditional share by group"
+ },
+ {
+  "id": "KJ1",
+  "persona": "journalist",
+  "question_author": "kimi-k3",
+  "table": "rais_jobs",
+  "question": "Which are the best-paying occupations in Brazil? Considering only job records active on December 31, 2025, and keeping only occupations (CBO 2002, six-digit codes) that have at least 1,000 such active records, rank the occupations by their average nominal pay, where pay is the average monthly pay over the year. Leave records with zero pay out of the average, but count every active record of the occupation in the record count. Show the occupation code, the number of active records, and the average pay. Exactly ten rows, ordered by average pay from highest to lowest; break ties by occupation code, smallest code first.",
+  "operation": "top-k ranking by average pay with minimum group size"
+ },
+ {
+  "id": "KJ2",
+  "persona": "journalist",
+  "question_author": "kimi-k3",
+  "table": "caged_movements",
+  "question": "Where are older workers getting hired? Considering only the hires recorded in October 2026, for each CNAE section show the number of hires, the number of those hires that went to workers aged 50 or older, and the older workers' share of the section's hires. Keep the section recorded as not identified (Z) as its own row. Show the section letter, the section name, the two counts, and the share. One row per section, ordered by the share from highest to lowest; break ties by section letter, alphabetically.",
+  "operation": "conditional share within group"
+ },
+ {
+  "id": "KJ3",
+  "persona": "journalist",
+  "question_author": "kimi-k3",
+  "table": "rais_establishments",
+  "question": "Which ten municipalities have the most workplaces that were actually operating? Considering only the establishments of the 2025 yearly register that were in activity at some point during the year, show the ten municipalities with the most such establishments: the municipality's six-digit IBGE code, the number of these establishments, and the municipality's share of all establishments in activity nationwide. Order by the number of establishments from largest to smallest; break ties by municipality code, smaller code first. Exactly ten rows.",
+  "operation": "top-k count with share of national total"
+ },
+ {
+  "id": "KJ4",
+  "persona": "journalist",
+  "question_author": "kimi-k3",
+  "table": "caged_late",
+  "question": "How recent is each state's backlog of late declarations? Considering every hire and separation of an earlier month that was declared late in October 2026, for each state show the number of late-declared movements, the number of them that refer to a month of 2026 (reference period from 202601 to 202612), and the share that refers to 2026. Show the state's two-letter abbreviation, the state's name, the two counts, and the share. One row per state that has at least one late-declared movement, ordered by the share from highest to lowest; break ties by state code, smaller code first.",
+  "operation": "conditional share by state"
+ }
+]

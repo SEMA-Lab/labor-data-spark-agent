@@ -9,7 +9,7 @@
  },
  {
   "id": "P03",
-  "question": "What is the average nominal yearly-mean pay of active job records, by sex?"
+  "question": "What is the average nominal yearly-mean pay of active job records, by sex, excluding records with zero pay?"
  },
  {
   "id": "P04",
@@ -21,7 +21,7 @@
  },
  {
   "id": "P06",
-  "question": "What is the average nominal pay of active job records, by education level?"
+  "question": "What is the average nominal pay of active job records, by education level, excluding records with zero pay?"
  },
  {
   "id": "P07",
@@ -37,7 +37,7 @@
  },
  {
   "id": "P10",
-  "question": "How many active job records and what average nominal pay are there by IBGE subsector?"
+  "question": "How many active job records are there by IBGE subsector, and what is their average nominal pay, excluding records with zero pay from the average (the count keeps every active record)?"
  },
  {
   "id": "P11",
@@ -69,11 +69,11 @@
  },
  {
   "id": "P18",
-  "question": "In the state of São Paulo, what is the median nominal December pay of active job records, by sex?"
+  "question": "In the state of São Paulo, what is the median nominal December pay of active job records, by sex, excluding records with zero December pay?"
  },
  {
   "id": "P19",
-  "question": "For each education level, what is the ratio of women's to men's average pay among active job records?"
+  "question": "For each education level, what is the ratio of women's to men's average pay among active job records, excluding records with zero pay?"
  },
  {
   "id": "P20",
@@ -121,7 +121,7 @@
  },
  {
   "id": "P36",
-  "question": "What was the average hiring wage in the month, by sex?"
+  "question": "What was the average hiring wage in the month, by sex, excluding hires with zero wage?"
  },
  {
   "id": "P37",
@@ -137,7 +137,7 @@
  },
  {
   "id": "P40",
-  "question": "What was the average hiring wage in the month, by CNAE section?"
+  "question": "What was the average hiring wage in the month, by CNAE section, excluding hires with zero wage?"
  },
  {
   "id": "P41",
@@ -145,7 +145,7 @@
  },
  {
   "id": "P42",
-  "question": "Which ten occupations (CBO 2002) had the most hires in the month, and what was the average hiring wage of each?"
+  "question": "Which ten occupations (CBO 2002) had the most hires in the month, and what was the average hiring wage of each, excluding hires with zero wage from the average (the ranking counts every hire)?"
  },
  {
   "id": "P43",
@@ -153,7 +153,7 @@
  },
  {
   "id": "P44",
-  "question": "What was the median hiring wage in the month, by education level?"
+  "question": "What was the median hiring wage in the month, by education level, excluding hires with zero wage?"
  },
  {
   "id": "P45",

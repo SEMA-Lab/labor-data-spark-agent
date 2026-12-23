@@ -1,0 +1,74 @@
+[
+ {
+  "id": "AE1",
+  "question": "How recently were today's formal jobs filled? Considering only job records active on December 31, 2025, call a record short tenure when its months-in-the-job band is up to 2.9 months (1), 3 to 5.9 months (2), or 6 to 11.9 months (3). Leave records with ignored tenure (0) out of both the short-tenure count and the total. For each economic subsector that appears among active records with non-ignored tenure, keeping the subsector recorded as ignored (98) as its own row, show the subsector, the number of active records with non-ignored tenure, the number of short-tenure records, and the short-tenure share. One row per subsector, ordered by the share from highest to lowest; break ties by subsector number, smaller first."
+ },
+ {
+  "id": "AE2",
+  "question": "How much of each state's October 2026 job losses were employer dismissals without cause? Considering only movements that are separations in October 2026, and leaving out movements with an unknown state (99), compute for each state the number of separations, the number of dismissals without cause (31), and the dismissal share. Show the state abbreviation, state name, the two counts, and the share. One row per state that appears among these separations, ordered by the share from highest to lowest; break ties by the state's two-digit identifier, smaller first."
+ },
+ {
+  "id": "AE3",
+  "question": "What is the mix of private-law and statutory jobs in establishments of different size? Considering only establishments in the 2025 yearly register that reported at least one job active on December 31, and leaving out the zero-employees size class (1), group establishments by size class. For each size class that appears, show the size class, the number of establishments, the average number of private-law (CLT) jobs per establishment, and the average number of civil-servant (statutory) jobs per establishment. One row per size class, ordered by size class number from smallest to largest."
+ },
+ {
+  "id": "AS1",
+  "question": "Considering only job records that were active on December 31, 2025, group the records by age band. For each age band that has at least one active job record held by a worker with a disability, show the age-band number, the number of active job records, the number of active job records held by workers with a disability, the disability share of active records in that age band, the number of disabled active job records that are part-time, and the part-time share within disabled active job records in that age band. Keep the age band recorded as ignored (99) as its own row if it qualifies. One row per qualifying age band, ordered by age-band number from smallest to largest; break ties by age-band number, smaller first."
+ },
+ {
+  "id": "AS2",
+  "question": "Considering only hires recorded in October 2026, for each economic section that has at least one hire of an apprentice with a positive recorded monthly wage, show the section letter, the section name, the number of apprentice hires (counting every apprentice hire, including those with zero recorded wage), and the average monthly wage of apprentice hires, leaving apprentice hires with zero recorded wage out of the average. Keep the section recorded as not identified (Z) as its own row if it qualifies. One row per qualifying section, ordered by the number of apprentice hires from largest to smallest; break ties by section letter alphabetically."
+ },
+ {
+  "id": "AS3",
+  "question": "Considering only establishments in the 2025 yearly register that have 100 or more jobs active on December 31 (size classes 7 = 100 to 249, 8 = 250 to 499, 9 = 500 to 999 and 10 = 1,000 or more), and leaving out establishments whose state is not identified (99), group by state region. For each region that has at least one such establishment, show the region name, the number of large establishments, the number of them in the SIMPLES tax regime, and the SIMPLES share (number in SIMPLES divided by number of large establishments). One row per region, ordered by the SIMPLES share from highest to lowest; break ties by region name alphabetically."
+ },
+ {
+  "id": "AJ1",
+  "question": "Which ten states have the highest average pay of formal jobs? Considering only job records that were active on December 31, 2025, and leaving out records whose state of the establishment is not identified (code 99), compute for each state the average nominal pay over the year of its active records, leaving records with zero pay out of the average. Rank the ten states with the highest average and show the state's two-letter abbreviation, the state's name, the number of active records with pay recorded, the average pay, and the ratio of that state's average to the national average of all active records with pay recorded (the national average computed over the same set, excluding state 99). Order by average pay from highest to lowest; break ties by state code, smaller first. Exactly ten rows."
+ },
+ {
+  "id": "AJ2",
+  "question": "Which Brazilian region gained the most jobs in October 2026? Considering every hire and separation recorded in that month and leaving out movements whose region is not identified (code 99), show for each region the region's name, the number of hires, the number of separations, the net job balance (hires minus separations), and the average monthly wage of the hires, leaving hires with zero recorded wage out of that average. One row per region, ordered by the net job balance from largest to smallest; break ties by region name, alphabetically."
+ },
+ {
+  "id": "AJ3",
+  "question": "Which states run on the most, and smallest, workplaces? Considering only the establishments of the 2025 yearly register that declared at least one job active on December 31, 2025, and leaving out establishments whose state is not identified (code 99), for each state show the state's two-letter abbreviation, the state's name, the number of such establishments, the total number of active jobs they declared, and the number of these establishments per 1,000 active jobs. One row per state that appears among these establishments, ordered by establishments per 1,000 active jobs from highest to lowest; break ties by state code, smaller first."
+ },
+ {
+  "id": "KE1",
+  "question": "How common is low pay in each state? Considering only job records active on December 31, 2025, and using each record's band of average pay in the year in minimum wages, call a record low pay when its band is up to 0.5 minimum wages (code 1) or 0.51 to 1 minimum wage (code 2). Leave records with no pay recorded (band 99) out of both the low-pay count and the total. For each state of the establishment show the state's two-letter abbreviation, the state's name, the number of low-pay active job records, the number of active job records with a pay band from 1 to 12, and the low-pay share of those records. One row per state, ordered by the share from highest to lowest; break ties by state code, smaller code first."
+ },
+ {
+  "id": "KE2",
+  "question": "Were incoming workers paid differently from outgoing ones? Using every hire and every separation recorded in October 2026, compute for each CNAE section the average monthly wage of the hires and the average monthly wage of the separations, leaving movements with zero recorded wage out of each average, plus the difference between the two (hires minus separations). Keep the section recorded as not identified (Z) as its own row. Show the section letter, the section name, the average wage of hires, the average wage of separations, and the difference. One row per section, ordered by the difference from largest to smallest; break ties by section letter, alphabetically."
+ },
+ {
+  "id": "KE3",
+  "question": "Which ten states concentrated the movements deleted in October 2026? Considering every movement deleted in that month, show the ten states with the most deletions: the state's two-letter abbreviation, the state's name, the number of deleted movements, and that state's share of all movements deleted in the month nationwide. Order by the number of deletions from largest to smallest; break ties by state code, smaller code first. Exactly ten rows."
+ },
+ {
+  "id": "KS1",
+  "question": "How common are apprenticeship contracts at each age? Considering only job records active on December 31, 2025, group the records by the worker's age band. For each age band show the number of active job records, the number of those held under an apprenticeship contract (contract type 55), and the apprentices' share of the band's active records. Keep the age band recorded as ignored (code 99) as its own row. Show the age-band code, the age-band label, the two counts, and the share. One row per age band, ordered by the age-band code from smallest to largest."
+ },
+ {
+  "id": "KS2",
+  "question": "Do women and men enter with the same pay within each race or color group? Considering only the hires recorded in October 2026, for each race or color group compute the average monthly hiring wage of women and the average monthly hiring wage of men, leaving hires with zero recorded wage out of both averages, plus the ratio of the women's average to the men's average. Keep the groups recorded as not informed (code 6) and not identified (code 9) as their own rows. Show the race-or-color code, its label, the two averages, and the ratio. One row per group, ordered by the race-or-color code from smallest to largest."
+ },
+ {
+  "id": "KS3",
+  "question": "How much of each state's formal employment sits in very large workplaces? Summing the jobs active on December 31 declared by every establishment in the 2025 yearly register, for each state show the total of those jobs, the total of them that sit in establishments of the largest size class (1,000 or more employees, size class code 10), and the share of the state's jobs in that class. Show the state's two-letter abbreviation, the state's name, the two totals, and the share. One row per state, ordered by the share from highest to lowest; break ties by state code, smaller code first."
+ },
+ {
+  "id": "KJ1",
+  "question": "Which are the best-paying occupations in Brazil? Considering only job records active on December 31, 2025, and keeping only occupations (CBO 2002, six-digit codes) that have at least 1,000 such active records, rank the occupations by their average nominal pay, where pay is the average monthly pay over the year. Leave records with zero pay out of the average, but count every active record of the occupation in the record count. Show the occupation code, the number of active records, and the average pay. Exactly ten rows, ordered by average pay from highest to lowest; break ties by occupation code, smallest code first."
+ },
+ {
+  "id": "KJ2",
+  "question": "Where are older workers getting hired? Considering only the hires recorded in October 2026, for each CNAE section show the number of hires, the number of those hires that went to workers aged 50 or older, and the older workers' share of the section's hires. Keep the section recorded as not identified (Z) as its own row. Show the section letter, the section name, the two counts, and the share. One row per section, ordered by the share from highest to lowest; break ties by section letter, alphabetically."
+ },
+ {
+  "id": "KJ3",
+  "question": "Which ten municipalities have the most workplaces that were actually operating? Considering only the establishments of the 2025 yearly register that were in activity at some point during the year, show the ten municipalities with the most such establishments: the municipality's six-digit IBGE code, the number of these establishments, and the municipality's share of all establishments in activity nationwide. Order by the number of establishments from largest to smallest; break ties by municipality code, smaller code first. Exactly ten rows."
+ }
+]

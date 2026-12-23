@@ -1,0 +1,82 @@
+[
+ {
+  "id": "G01",
+  "question": "Consider only job records that were active on December 31, 2025. Compare the average nominal average monthly pay of workers flagged as having a disability (disability flag 1, meaning yes) with the average nominal average monthly pay of workers not flagged as having a disability (disability flag 0, meaning no). Leave out any record whose average monthly pay is zero. For each disability group, show the disability flag with its meaning (0 for no disability, 1 for disability), the number of records included, and the average average monthly pay in reais. Order the results by the disability flag.\nNote: Records with zero pay are excluded from both the counts and the averages, so each count is the number of records with positive pay in that group."
+ },
+ {
+  "id": "G02",
+  "question": "Consider only job records that were active on December 31, 2025. For each establishment size class, compute the median nominal December pay. Leave out records whose December pay is zero or missing. Show the size-class code with its meaning (for example, code 2 for establishments with 1 to 4 employees, code 10 for establishments with 1000 or more employees), and the median December pay in reais. Order the results by the size-class code.\nNote: Each median is computed only over records active on December 31, 2025 whose December pay is greater than zero; records with a missing December pay are also left out."
+ },
+ {
+  "id": "G03",
+  "question": "Use every job record of the year 2025, not only those still active on December 31, 2025. For each IBGE economic subsector (identified by its subsector code), compute three figures: the number of job records hired during 2025, meaning records whose month of hire falls in January through December of 2025 (month numbers 1 through 12); the number of job records that ended during 2025, meaning records that were not active on December 31, 2025; and the net difference, defined as hires minus separations. Show the subsector code, the number of hires, the number of separations, and the net difference. Order by the net difference from highest to lowest, breaking ties by subsector code from lowest to highest.\nNote: A job record that was both hired and ended within 2025 counts once as a hire and once as a separation. Subsector codes 98 and 99 denote records whose subsector is treated as ignored."
+ },
+ {
+  "id": "G04",
+  "question": "Consider only job records that were active on December 31, 2025. Rank occupations (identified by their CBO 2002 occupation code) by the average nominal average monthly pay of their workers, but keep only occupations that have at least 5,000 active records whose average monthly pay is greater than zero. For each qualifying occupation, show the occupation code, the number of active records with positive pay, and the average average monthly pay in reais. Order by the average pay from highest to lowest, breaking ties by occupation code from lowest to highest, and return at most 10 rows.\nNote: Both the 5,000-record minimum and the average pay are computed over active records whose average monthly pay is greater than zero only."
+ },
+ {
+  "id": "G05",
+  "question": "Consider only job records that were active on December 31, 2025. Compare pay across two job-tenure bands: band 1, covering tenures of up to 2.9 months, and band 8, covering tenures of 120 months or more. Leave out records whose average monthly pay is zero. For each band, compute the number of records included and the average nominal average monthly pay in reais, and also compute the ratio of the band-8 average pay to the band-1 average pay. Return a single row containing the count and the average pay for each band plus the ratio.\nNote: Counts and averages use only records with positive average monthly pay; the ratio is the band-8 average divided by the band-1 average."
+ },
+ {
+  "id": "G06",
+  "question": "In the 2025 RAIS establishment register, group establishments by their kind of employer registration: code 1 (CNPJ), code 3 (CEI), code 5 (CAEPF), code 6 (CNO), and code 9 (not identified). For each registration kind, report how many establishments there are and the average number of jobs active on December 31 per establishment. Show the code, its meaning, the number of establishments, and the average number of active jobs. Order by the number of establishments from highest to lowest, breaking ties by code from lowest to highest.\nNote: The average number of active jobs includes establishments with zero active jobs."
+ },
+ {
+  "id": "G07",
+  "question": "Which ten municipalities have the most establishments in the 2025 RAIS establishment register? Show each municipality's IBGE municipality code and its number of establishments. Order by the number of establishments from highest to lowest, breaking ties by municipality code from lowest to highest, and return at most 10 rows.\nNote: Every establishment record in the register counts as one establishment, including establishments that reported a negative RAIS."
+ },
+ {
+  "id": "G08",
+  "question": "Among the October 2026 CAGED movements, consider only the movements that represent hires. Compare the average declared monthly wage of workers hired by companies (employer type code 0) with the average declared monthly wage of workers hired by individuals (employer type code 2). Leave out movements whose declared wage is zero. For each of these two employer types, show the type code with its meaning, the number of hires with a recorded wage, and the average declared monthly wage in reais. Order the results by employer type code.\nNote: Only hires whose declared wage is greater than zero enter the counts and the averages; movements with employer type code 9 are left out of the answer."
+ },
+ {
+  "id": "G09",
+  "question": "Using only the October 2026 movements, consider each CNAE 2.0 subclass (identified by its subclass code) that recorded at least 2,000 hires in that month. For each such subclass, show the number of hires, the number of separations, and the net job balance, defined as the sum over the month's movements in that subclass with each hire counting as plus one and each separation as minus one. Keep only subclasses whose net job balance is negative. Order by the net job balance from most negative to least negative, breaking ties by subclass code from lowest to highest, and return at most 30 rows.\nNote: A subclass must have 2,000 or more hires before the negative-balance filter is applied, and both filters consider October 2026 movements only."
+ },
+ {
+  "id": "G10",
+  "question": "Take the late-filed movements recorded in October 2026. Group them by the calendar year of the month each movement refers to (the reference year). For each reference year, compute the average number of whole months between the movement's reference month and the month in which it was declared, where the lag counts twelve months for every year of difference between the two dates plus the remaining difference in calendar month. Show the reference year, the number of late movements, and the average lag in months. Order the results by reference year.\nNote: The reference month and the declaration month are recorded as a four-digit year followed by a two-digit month; use only the year part when determining the year, and measure the lag in whole months."
+ },
+ {
+  "id": "K01",
+  "question": "Among job records active on December 31, 2025, how many fall into each tenure band (tenure_band_code, months in the job)? Show the band code and its meaning, ordered by band code.\nNote: Only records with active_dec31 = 1 count, and band 0 (ignored) is excluded from the result."
+ },
+ {
+  "id": "K02",
+  "question": "Among job records active on December 31, 2025, what percentage of records in each state has average pay above 5 minimum wages (avg_pay_band_code 8 to 12)? Show the state name and the percentage, ordered by percentage descending with ties broken by state code.\nNote: The denominator is all active job records of the state, including band 99 (no pay recorded); establishments with unknown state (state_code 99) are excluded and state names come from the states lookup."
+ },
+ {
+  "id": "K03",
+  "question": "Which CNAE 2.0 classes (5-digit cnae_class) had more than 100,000 job records active on December 31, 2025? For each, show the class code, the number of active job records, and the average nominal average monthly pay in reais excluding records with zero pay; order by number of active records descending, ties by class code ascending, and return at most 30 rows.\nNote: Records with avg_monthly_pay = 0 are counted in the job total but excluded from the pay average."
+ },
+ {
+  "id": "K04",
+  "question": "Among job records active on December 31, 2025, what is the higher-education pay premium in each region? For each of the five regions, show the average nominal average monthly pay of workers with a college degree or more (education_code 9, 10 or 11), the same average for workers whose highest level is secondary complete (education_code 7), and the ratio of the first to the second; order by region name.\nNote: Records with avg_monthly_pay = 0 are excluded from both averages, regions come from joining state_code to the states lookup, and records with state_code 99 are dropped."
+ },
+ {
+  "id": "K05",
+  "question": "Which are the 10 foreign nationalities with the most job records active on December 31, 2025? Show the nationality code, the number of active job records, and the average nominal average monthly pay of those records excluding zero-pay records; order by the number of records descending, ties by nationality code ascending.\nNote: Foreign means nationality_code not in (10, 20) and not -1 (ignored); only records with active_dec31 = 1 count."
+ },
+ {
+  "id": "K07",
+  "question": "Summing the jobs declared by establishments in the 2025 RAIS register by IBGE economic subsector, how many active jobs (active_jobs), CLT jobs (clt_jobs) and statutory civil-servant jobs (statutory_jobs) does each subsector report, and what percentage of the active jobs is statutory? Order by subsector code.\nNote: Ignored subsectors (codes 98 and 99) are excluded and the percentage is 100 * SUM(statutory_jobs) / SUM(active_jobs)."
+ },
+ {
+  "id": "K08",
+  "question": "Among hires in October 2026, what were the average declared monthly hiring wage and the average contracted weekly hours for part-time hires versus non-part-time hires? Show one row per part-time status.\nNote: Only hires (net_change = 1) with wage greater than 0 count, and records with part_time_flag = 9 (not identified) are excluded."
+ },
+ {
+  "id": "K10",
+  "question": "How many movements were deleted in October 2026 in each CNAE section, and what was the net job balance of the deleted records (hires minus separations, i.e., SUM(net_change))? Show the section letter and name, the number of deletions, and the net balance, ordered by number of deletions descending with ties broken by section letter.\nNote: Every deleted record (deletion_flag = 1) counts as one deletion, and hires and separations among them both enter the net balance via net_change."
+ },
+ {
+  "id": "K11",
+  "question": "In the 2025 register, consider only establishments that were in activity during the year. For each IBGE economic subsector, compute the jobs active on December 31 in all such establishments and the jobs active on December 31 in establishments whose size class is 7 (100 to 249 employees), 8 (250 to 499), 9 (500 to 999) or 10 (1000 or more). Then compute the latter as a percentage of the former. Keep only subsectors with at least 50,000 active jobs in in-activity establishments. Show the subsector code, total active jobs, active jobs in establishments with 100 or more employees, and the percentage share. Order by the share from highest to lowest, breaking ties by subsector code from lowest to highest.\nNote: Uses the activity flag and sums declared December 31 jobs; avoids constant indicator columns."
+ },
+ {
+  "id": "K13",
+  "question": "Among October 2026 movement records that represent hires, use only hires with a declared monthly wage greater than zero. Consider the five informed race or color groups: 1 white, 2 black, 3 brown (pardo), 4 asian and 5 indigenous. For each group, compute the average hiring wage of women (sex category 3) and of men (sex category 1), the number of women and men hires used in those averages, and the women's average divided by the men's average. Keep only groups with at least 1,000 women hires and at least 1,000 men hires with a recorded wage. Show the race or color code with its meaning, the women-hire count, the men-hire count, the two average wages in reais, and the ratio. Order by the ratio from highest to lowest, breaking ties by race or color code from lowest to highest; return at most 10 rows.\nNote: Uses only regular hires and excludes unidentified sex and uninformed race categories; zero wages are excluded from every average."
+ }
+]

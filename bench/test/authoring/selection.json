@@ -1,0 +1,146 @@
+[
+ {
+  "id": "AE1",
+  "kept": true,
+  "reason": null,
+  "agreement": "same"
+ },
+ {
+  "id": "AE2",
+  "kept": true,
+  "reason": null,
+  "agreement": "same"
+ },
+ {
+  "id": "AE3",
+  "kept": true,
+  "reason": null,
+  "agreement": "same"
+ },
+ {
+  "id": "AE4",
+  "kept": false,
+  "reason": "spare: the quota of its author and persona was already filled",
+  "agreement": "same"
+ },
+ {
+  "id": "AS1",
+  "kept": true,
+  "reason": null,
+  "agreement": "same"
+ },
+ {
+  "id": "AS2",
+  "kept": true,
+  "reason": null,
+  "agreement": "same"
+ },
+ {
+  "id": "AS3",
+  "kept": true,
+  "reason": null,
+  "agreement": "same"
+ },
+ {
+  "id": "AS4",
+  "kept": false,
+  "reason": "spare: the quota of its author and persona was already filled",
+  "agreement": "same"
+ },
+ {
+  "id": "AJ1",
+  "kept": true,
+  "reason": null,
+  "agreement": "same"
+ },
+ {
+  "id": "AJ2",
+  "kept": true,
+  "reason": null,
+  "agreement": "same"
+ },
+ {
+  "id": "AJ3",
+  "kept": true,
+  "reason": null,
+  "agreement": "same"
+ },
+ {
+  "id": "AJ4",
+  "kept": false,
+  "reason": "spare: the quota of its author and persona was already filled",
+  "agreement": "same"
+ },
+ {
+  "id": "KE1",
+  "kept": true,
+  "reason": null,
+  "agreement": "same"
+ },
+ {
+  "id": "KE2",
+  "kept": true,
+  "reason": null,
+  "agreement": "same"
+ },
+ {
+  "id": "KE3",
+  "kept": true,
+  "reason": null,
+  "agreement": "same"
+ },
+ {
+  "id": "KE4",
+  "kept": false,
+  "reason": "spare: the quota of its author and persona was already filled",
+  "agreement": "same"
+ },
+ {
+  "id": "KS1",
+  "kept": true,
+  "reason": null,
+  "agreement": "same"
+ },
+ {
+  "id": "KS2",
+  "kept": true,
+  "reason": null,
+  "agreement": "same"
+ },
+ {
+  "id": "KS3",
+  "kept": true,
+  "reason": null,
+  "agreement": "same"
+ },
+ {
+  "id": "KS4",
+  "kept": false,
+  "reason": "spare: the quota of its author and persona was already filled",
+  "agreement": "same"
+ },
+ {
+  "id": "KJ1",
+  "kept": true,
+  "reason": null,
+  "agreement": "same"
+ },
+ {
+  "id": "KJ2",
+  "kept": true,
+  "reason": null,
+  "agreement": "same"
+ },
+ {
+  "id": "KJ3",
+  "kept": true,
+  "reason": null,
+  "agreement": "same"
+ },
+ {
+  "id": "KJ4",
+  "kept": false,
+  "reason": "spare: the quota of its author and persona was already filled",
+  "agreement": "same"
+ }
+]

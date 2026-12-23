@@ -1,0 +1,40 @@
+[
+ {
+  "table": "rais_establishments",
+  "question": "For each establishment size class in the 2025 RAIS register, how many establishments are there and what percentage of them participates in the worker food program (pat_flag = 1)? Show all size classes ordered by size-class code.",
+  "note": "The percentage denominator is all establishments of the size class, whatever their activity or negative-RAIS status.",
+  "operation": "conditional share",
+  "id": "K06",
+  "question_author": "kimi-k3",
+  "dropped_because": "pat_flag is 9 (not identified) in every row of the public file, so every percentage is 0."
+ },
+ {
+  "table": "caged_movements",
+  "question": "Among hires in October 2026, what share in each CNAE section were first-job hires (movement_type_code 10)? Show the section letter and name, the total number of hires, and the first-job share in percent, ordered by the share descending with ties broken by section letter.",
+  "note": "The denominator is all hires (net_change = 1) of the section, including hires of unknown type (codes 97 and 99); section names come from the cnae_sections lookup.",
+  "operation": "conditional share",
+  "id": "K09",
+  "question_author": "kimi-k3",
+  "dropped_because": "movement type 10 (first job) does not occur in the month; hires are almost all type 97 (unknown), so every share is 0."
+ },
+ {
+  "table": "rais_establishments",
+  "question": "In the 2025 register, for each state identify the municipality with the most establishments. Report the two-digit state code, the six-digit municipality code, the number of establishments in that municipality, the total number of establishments in the state, and the leading municipality's percentage share of the state's establishments. If several municipalities tie within a state, choose the lowest municipality code. Order the rows by the leading municipality's share from highest to lowest, breaking ties by state code from lowest to highest.",
+  "note": "Every establishment row counts; the question is about concentration of establishments, not employment or wages.",
+  "operation": "top-1 within group with tie-break, share of group total, ordered result",
+  "id": "K12",
+  "question_author": "kimi-k3",
+  "replacement": true,
+  "dropped_because": "spare: both models agreed, but the quota of two establishment questions was already filled by K07 and K11."
+ },
+ {
+  "table": "caged_movements",
+  "question": "Using only October 2026 movement records, group them by the establishment's size class at the start of January, keeping only the regular classes 1 (zero employees) through 10 (1000 or more employees). For each kept class, report the size-class code with its meaning, the number of hires, the number of separations, the net job balance (hires minus separations), and the average declared monthly hiring wage in reais, with zero-wage hires left out of that average while all hires still count in the hire total. Keep only classes with at least 1,000 hires in the month. Order by the net job balance from highest to lowest, breaking ties by size-class code from lowest to highest.",
+  "note": "Does not use hire sub-types; separations are counted only to compute the monthly balance.",
+  "operation": "conditional hire and separation sums, net balance, zero-excluded average, threshold, ordered result",
+  "id": "K14",
+  "question_author": "kimi-k3",
+  "replacement": true,
+  "dropped_because": "the author query returned no rows and the annotator did not finish; the question does not fit the data."
+ }
+]

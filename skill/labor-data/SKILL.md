@@ -1,8 +1,8 @@
 ---
 name: labor-data
 display_name: Brazilian Labor Market Data
-description: "Answer questions about jobs, workers, pay, establishments, hires and separations in Brazil from public RAIS and CAGED microdata, with SQL and a Python cross-check."
-version: 0.3.1
+description: "Answer questions about jobs, workers, pay, establishments, hires and separations in Brazil from public RAIS and CAGED microdata with SQL, and draw a chart with its data file when asked."
+version: 0.4.0
 metadata:
   sparkaceharness-executor: operations.json
   sparkaceharness-route-words: "rais caged"
@@ -32,14 +32,14 @@ Stock of jobs, worker profile, yearly pay: `rais_jobs`. Count of workplaces: `ra
 1. Pick the table. If unsure, call `skills_op_labor_data_tables({})`. The tools are already loaded: call them directly.
 2. Read the columns and codes: `skills_op_labor_data_columns({"table":"<table>"})`. Add `"search":"<words>"` to see fewer columns. Do this before the first query on a table. Column names and code numbers must come from this result, not from guessing.
 3. Compute with SQL: `skills_op_labor_data_query({"sql":"<one SELECT>"})`. The result is in `table_markdown`, with the meaning of each code beside it. If the result has `notes`, read them: they point to a likely mistake. Fix the SQL and run again unless the question really asks for it.
-4. Confirm with the Python path: `skills_op_labor_data_tabulate({...})` with the same table, filters and groups. The two results must show the same numbers.
-5. Write the answer.
+4. Write the answer. One query that answers the question is enough: do not run it a second time to confirm.
+5. Only if the user asks for a chart, graph or plot, follow "Charts" below.
 
 ## Answer format
 
 The answer is in English. It has two parts in this order, and nothing else:
 
-1. First, at most three sentences. Say how you got the answer (table and period, filters, calculation, and that the Python check matched), then the answer itself with its key numbers.
+1. First, at most three sentences. Say how you got the answer (table and period, filters, calculation), then the answer itself with its key numbers.
 2. Last, the result table: copy `table_markdown` from the final query result exactly, every row and every digit.
 
 Stop after the table. No text after it, no headings, no bullet lists, no notes.
@@ -48,7 +48,7 @@ Use only numbers that a tool returned. For a total, use `totals` from the result
 Example of the shape (placeholders, not real data):
 
 ```
-I used <table> (<period>), kept <filter>, and counted rows by <group>; the Python check returned the same numbers. <Group A> has the most with <n>, and <group B> the fewest with <m>, out of <total>.
+I used <table> (<period>), kept <filter>, and counted rows by <group>. <Group A> has the most with <n>, and <group B> the fewest with <m>, out of <total>.
 
 | <group> | <label> | n |
 |---|---|---:|
@@ -109,20 +109,23 @@ FROM caged_movements GROUP BY <group> ORDER BY balance DESC
 ```
 Difference between two groups: compute both in one row with `AVG(<pay>) FILTER (WHERE <column> = <code>)` and subtract.
 
-## Python cross-check
+## Charts
 
-`tabulate` takes names, not SQL. Python checks each name and builds the same calculation.
+Use this only when the user asks for a chart, graph or plot. Numbers are still computed by SQL; Python only draws.
 
 ```
-skills_op_labor_data_tabulate({"table":"<table>","measure":"count","group_by":["<group>"],"where":["<column> = <code>"]})
-skills_op_labor_data_tabulate({"table":"<table>","measure":"avg","column":"<pay>","group_by":["<group>"],"where":["<pay> > 0"]})
+skills_op_labor_data_chart({"sql":"<one SELECT>","image":"work/<name>.png","data":"work/<name>.csv","kind":"bar","title":"<title>"})
 ```
 
-It returns `table_markdown` with each group, its value, `percent_of_total` (for count) and the meaning of each code. `measure` is one of count, sum, avg, median, min, max. Each `where` item is one column, one operator (`=`, `!=`, `>`, `>=`, `<`, `<=`, `in`, `between`) and a value.
+- The SELECT returns 1 to 40 rows: first the group (it labels each bar or point), then one to three computed numbers.
+- `kind` is `bar` to compare groups, or `line` for an ordered sequence such as age or month.
+- The call saves two files: the picture and a CSV with exactly the rows that were drawn. Always give both paths.
+- Then publish both: `artifact({"paths":["work/<name>.png","work/<name>.csv"]})`.
+- Then write at most three sentences: how the numbers were computed, what the chart shows, and that the CSV holds the data behind it. Add the result table only if it has 10 rows or fewer.
 
 ## Saving a result
 
-Add `"output":"work/<name>.json"` to query or tabulate to save the full table in the workspace. The table still comes back in the call.
+Add `"output":"work/<name>.json"` to query to save the full table in the workspace. The table still comes back in the call.
 
 ## Limits to state in the answer
 

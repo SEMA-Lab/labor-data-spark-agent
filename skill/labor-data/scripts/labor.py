@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
-"""labor-data skill: read-only questions over the public labor parquet tables (DuckDB + Python).
+"""labor-data skill: read-only questions over the public labor parquet tables.
 
-Two ways to the same number:
-  query    -> one SQL SELECT written by the model, run by DuckDB.
-  tabulate -> a structured request (table, group_by, where, measure); Python validates every name
-              against the dictionary and builds the relation with the DuckDB Python API.
+  query -> one SQL SELECT written by the model, run by DuckDB. Every answer comes from here.
+  chart -> only when a chart is asked: runs the SELECT, draws the picture in Python (Pillow) and
+           saves beside it a CSV with exactly the rows that were drawn.
 """
+import csv
 import json
 import os
 import re
@@ -250,65 +250,106 @@ def query(sql, output=None, include_zero_pay=False):
     return pack(columns, rows, started, output, code_labels=code_labels, **extra)
 
 
-CONDITION = re.compile(r"^\s*([a-z_][a-z0-9_]*)\s*(=|!=|<>|>=|<=|>|<|in|not in|between)\s*(.+?)\s*$", re.I)
-LITERAL = r"(?:-?\d+(?:\.\d+)?|'[^']*')"
-VALUE = {"list": re.compile(rf"^\(\s*{LITERAL}(?:\s*,\s*{LITERAL})*\s*\)$"),
-         "between": re.compile(rf"^{LITERAL}\s+and\s+{LITERAL}$", re.I), "one": re.compile(rf"^{LITERAL}$")}
-MEASURES = {"count": "COUNT(*)", "sum": "SUM({c})", "avg": "AVG({c})", "median": "MEDIAN({c})", "min": "MIN({c})", "max": "MAX({c})"}
+PALETTE = ["#2f6db3", "#d9822b", "#4b9b6e"]
 
 
-def tabulate(table, measure="count", column=None, group_by=None, where=None, top=None, output=None, include_zero_pay=False):
-    """Python path: checks every name against the dictionary, then builds the relation step by step."""
-    if table not in TABLES or table in LOOKUPS:
-        raise ValueError("Unknown table " + str(table) + ". Tables: " + ", ".join(t for t in TABLES if t not in LOOKUPS) + ".")
-    names = {c["name"]: c for c in TABLES[table]["columns"]}
+def chart(sql, image, data, kind="bar", title=None, include_zero_pay=False):
+    """A chart of one SELECT: the first column names each mark, the computed number columns are the series."""
+    from PIL import Image, ImageDraw, ImageFont
+    result = query(sql, output=data, include_zero_pay=include_zero_pay)
+    columns, rows = result["columns"], result["sheets"][0]["rows"]
+    if not 1 <= len(rows) <= 40:
+        raise ValueError(f"A chart needs 1 to 40 rows and this result has {len(rows)}. Aggregate more, or add ORDER BY and LIMIT.")
+    series = [i for i, name in enumerate(columns) if i > 0 and not re.search(r"_(code|flag|month)$", name)
+              and all(isinstance(r[i], (int, float)) and not isinstance(r[i], bool) for r in rows)][:3]
+    if not series:
+        raise ValueError("Nothing to draw: after the first column the SELECT must return at least one computed number column (a count, a sum, an average).")
+    used = {t for t in TABLES if re.search(r"\b" + t + r"\b", sql.lower())}
+    code_labels = labels(used, columns, rows)
+    meaning = code_labels.get(columns[0], {})
+    names = [str(r[0]) + (" " + meaning[str(r[0])] if str(r[0]) in meaning else "") for r in rows]
+    # The CSV holds exactly the rows of the picture, with the meaning of each code beside it.
+    header, body = [], []
+    for index, name in enumerate(columns):
+        header.append(name)
+        if name in code_labels:
+            header.append(name + "_meaning")
+    for row in rows:
+        line = []
+        for index, name in enumerate(columns):
+            line.append(row[index])
+            if name in code_labels:
+                line.append(code_labels[name].get(str(row[index]), "other or unknown code"))
+        body.append(line)
+    Path(data).parent.mkdir(parents=True, exist_ok=True)
+    with open(data, "w", encoding="utf-8-sig", newline="") as stream:
+        csv.writer(stream).writerows([header] + body)
 
-    def known(name):
-        if name not in names:
-            raise ValueError(f"{table} has no column {name}. Columns: " + ", ".join(names) + ".")
-        return name
-
-    groups = [known(g) for g in (group_by or [])]
-    conditions = []
-    for item in where or []:
-        match = CONDITION.match(item)
-        if not match:
-            raise ValueError(f"Cannot read the condition “{item}”. Write one column, one operator and a value, for example \"age >= 18\" or \"sex_code = 2\" or \"state_code in (33, 35)\".")
-        name, operator, value = known(match.group(1).lower()), match.group(2).lower(), match.group(3)
-        kind = "list" if operator in ("in", "not in") else "between" if operator == "between" else "one"
-        if not VALUE[kind].match(value):
-            raise ValueError(f"Cannot read the value in “{item}”. Use numbers, or text in single quotes.")
-        conditions.append(f"{name} {operator} {value}")
-    if measure not in MEASURES:
-        raise ValueError("measure is one of: " + ", ".join(MEASURES) + ".")
-    if measure != "count":
-        if not column:
-            raise ValueError(f"measure {measure} needs column, the numeric column to aggregate.")
-        if names[known(column)]["type"] == "VARCHAR":
-            raise ValueError(f"{column} is text; {measure} needs a numeric column.")
-    if measure in ("avg", "median", "min") and column in MONEY and not include_zero_pay and not any(re.match(rf"{column} > ?0", c) for c in conditions):
-        raise ValueError(f"{column} is 0 when no pay was recorded. Add \"{column} > 0\" to where and run again. Only if the question asks to keep zero pay, pass include_zero_pay: true.")
-    expression = MEASURES[measure].format(c=column)
-    value_name = "rows" if measure == "count" else f"{measure}_{column}"
-
-    con = connect()
-    started = time.time()
-    relation = con.table(table)
-    for condition in conditions:
-        relation = relation.filter(condition)
-    select = ", ".join(groups + [f"{expression} AS {value_name}", "COUNT(*) AS rows_used"] if measure != "count" else groups + [f"{expression} AS {value_name}"])
-    relation = relation.aggregate(select, ", ".join(groups)) if groups else relation.aggregate(select)
-    if groups:
-        relation = relation.order(f"{value_name} DESC NULLS LAST, " + ", ".join(groups))
-    columns, rows = list(relation.columns), timed(con, relation.fetchall)
-    extra = {"engine": "python-duckdb-relation", "table": table, "where": conditions, "groups_total": len(rows)}
-    if measure == "count" and groups:
-        index = columns.index(value_name)
-        total = sum(row[index] or 0 for row in rows)
-        columns.append("percent_of_total")
-        rows = [list(row) + [round(100.0 * float(row[index] or 0) / float(total), 2) if total else None] for row in rows]
-        extra["total"] = plain(total)
-    code_labels = {g: names[g].get("codes") or EXTRA[g] for g in groups if names[g].get("codes") or g in EXTRA}
-    if top:
-        rows = rows[:top]
-    return pack(columns, rows, started, output, code_labels=code_labels, **extra)
+    font, small, big = ImageFont.load_default(15), ImageFont.load_default(13), ImageFont.load_default(19)
+    probe = ImageDraw.Draw(Image.new("RGB", (10, 10)))
+    width_of = lambda text, f: probe.textlength(text, font=f)
+    values = [float(r[i]) for r in rows for i in series]
+    low, high = min(0.0, min(values)), max(0.0, max(values))
+    span = (high - low) or 1.0
+    show = lambda v: cell("value", float(v) if isinstance(v, float) else v)
+    top = 70 + 24 * (len(series) > 1)
+    if kind == "line":
+        width, height, left, right, bottom = 1100, 560, 100, 60, 70
+        picture = Image.new("RGB", (width, height), "white"); draw = ImageDraw.Draw(picture)
+        plot_w, plot_h = width - left - right, height - top - bottom
+        y_of = lambda v: top + plot_h - (v - low) / span * plot_h
+        x_of = lambda n: left + (plot_w * n / (len(rows) - 1) if len(rows) > 1 else plot_w / 2)
+        # Round steps on the value axis: 1, 2 or 5 times a power of ten.
+        raw = span / 5
+        power = 10 ** len(str(int(raw))) / 10 if raw >= 1 else 10 ** -len(str(int(1 / raw)))
+        unit = next(m * power for m in (1, 2, 5, 10) if m * power >= raw)
+        high = low + unit * -(-span // unit)
+        span = high - low
+        for step in range(int(round(span / unit)) + 1):
+            v = low + unit * step
+            draw.line([(left, y_of(v)), (width - right, y_of(v))], fill="#dddddd")
+            draw.text((left - 8 - width_of(show(round(v, 2)), small), y_of(v) - 8), show(round(v, 2)), fill="#444444", font=small)
+        for k, i in enumerate(series):
+            points = [(x_of(n), y_of(float(r[i]))) for n, r in enumerate(rows)]
+            if len(points) > 1:
+                draw.line(points, fill=PALETTE[k], width=3)
+            for x, y in points:
+                draw.ellipse([x - 4, y - 4, x + 4, y + 4], fill=PALETTE[k])
+        for n, name in enumerate(names):
+            text = name if len(name) <= 18 else name[:17] + "…"
+            x = min(max(4, x_of(n) - width_of(text, small) / 2), width - 4 - width_of(text, small))
+            draw.text((x, top + plot_h + 10 + 16 * (n % 2)), text, fill="#222222", font=small)
+    else:
+        bar, gap = 18, 12
+        group = bar * len(series) + gap
+        label_w = int(min(360, max(width_of(n, font) for n in names))) + 20
+        value_w = int(max(width_of(show(v), small) for r in rows for v in [r[i] for i in series])) + 16
+        width, left, bottom = 1100, label_w, 30
+        height = top + group * len(rows) + bottom
+        picture = Image.new("RGB", (width, height), "white"); draw = ImageDraw.Draw(picture)
+        plot_w = width - left - value_w - 20
+        x_of = lambda v: left + (v - low) / span * plot_w
+        for n, (name, row) in enumerate(zip(names, rows)):
+            y = top + n * group
+            while width_of(name, font) > label_w - 14:
+                name = name[:-2] + "…"
+            draw.text((left - 10 - width_of(name, font), y + (group - gap) / 2 - 9), name, fill="#222222", font=font)
+            for k, i in enumerate(series):
+                v = float(row[i])
+                x0, x1 = sorted((x_of(0.0), x_of(v)))
+                draw.rectangle([x0, y + k * bar, max(x1, x0 + 1), y + (k + 1) * bar - 2], fill=PALETTE[k])
+                draw.text((x1 + 6, y + k * bar), show(row[i]), fill="#444444", font=small)
+        draw.line([(x_of(0.0), top - 4), (x_of(0.0), height - bottom + 4)], fill="#888888")
+    draw.text((20, 16), title or (", ".join(columns[i] for i in series) + " by " + columns[0]), fill="#111111", font=big)
+    if len(series) > 1:
+        x = 20
+        for k, i in enumerate(series):
+            draw.rectangle([x, 50, x + 14, 64], fill=PALETTE[k])
+            draw.text((x + 20, 48), columns[i], fill="#222222", font=small)
+            x += 40 + int(width_of(columns[i], small))
+    Path(image).parent.mkdir(parents=True, exist_ok=True)
+    picture.save(image, "PNG")
+    out = {key: result[key] for key in ("columns", "row_count", "elapsed_seconds", "engine", "sql", "notes", "table_markdown", "totals") if key in result}
+    out.update(chart=Path(image).as_posix(), csv=Path(data).as_posix(), kind=kind, series=[columns[i] for i in series],
+               answer_format="Publish both files with artifact. Then write at most 3 sentences: how the numbers were computed, what the chart shows, and that the CSV has the data behind it.")
+    return out
