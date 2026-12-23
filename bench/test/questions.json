@@ -49,7 +49,7 @@
  },
  {
   "id": "KS1",
-  "question": "How common are apprenticeship contracts at each age? Considering only job records active on December 31, 2025, group the records by the worker's age band. For each age band show the number of active job records, the number of those held under an apprenticeship contract (contract type 55), and the apprentices' share of the band's active records. Keep the age band recorded as ignored (code 99) as its own row. Show the age-band code, the age-band label, the two counts, and the share. One row per age band, ordered by the age-band code from smallest to largest."
+  "question": "For jobs active on the reference date, report the total number of active job records, the number under apprenticeship contracts, and the percentage that apprenticeships represent in each age group. Include records with an unknown age group as a separate row. Show one row per age group with its code, label, both counts, and the percentage, sorted by age group code in ascending order."
  },
  {
   "id": "KS2",

@@ -5,17 +5,17 @@
  "timeout": 18,
  "in_format": 0,
  "approvals": {
-  "allow: shell command that stays in the workspace": 322,
+  "allow: shell command that stays in the workspace": 318,
   "deny: a script that cannot be read": 4,
-  "deny: a place outside the workspace": 36,
-  "deny: output sent to a file": 2,
+  "deny: a place outside the workspace": 35,
+  "deny: output sent to a file": 1,
   "deny: read outside the workspace": 20,
   "deny: not a read and not a shell command": 11,
-  "deny: a program that is not allowed": 5,
+  "deny: a program that is not allowed": 3,
   "allow: read inside the workspace": 7,
   "deny: script: a place outside the workspace": 8,
   "deny: script: code that writes, deletes or starts programs": 3,
-  "deny: a command that writes or deletes": 7,
+  "deny: a command that writes or deletes": 5,
   "deny: a script that is not Python": 2
  },
  "rows": [
@@ -322,29 +322,22 @@
   {
    "id": "KS1",
    "outcome": "timeout",
-   "seconds": 300.6,
-   "shell_calls": 27,
-   "shell_completed": 20,
+   "seconds": 300.7,
+   "shell_calls": 15,
+   "shell_completed": 15,
    "tools": {
-    "ls": 3,
-    "find": 1,
-    "read": 6,
-    "bash": 27,
-    "skills_list": 1,
-    "skills_load": 2,
-    "skills_op_edge_tables_calculate": 2,
-    "skills_op_edge_tables_inspect": 1
+    "ls": 2,
+    "read": 1,
+    "bash": 15,
+    "write": 5,
+    "edit": 1
    },
-   "in_outputs": 0.306,
+   "in_outputs": 0.444,
    "in_answer": 0,
    "correct": false,
    "in_format": false,
    "approvals": {
-    "allow: shell command that stays in the workspace": 19,
-    "deny: a program that is not allowed": 2,
-    "deny: a place outside the workspace": 1,
-    "deny: a command that writes or deletes": 2,
-    "deny: output sent to a file": 1
+    "allow: shell command that stays in the workspace": 15
    },
    "answer": ""
   },

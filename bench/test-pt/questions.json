@@ -49,7 +49,7 @@
  },
  {
   "id": "KS1",
-  "question": "Quão comuns são os contratos de aprendizagem em cada idade? Considerando apenas os vínculos ativos em 31 de dezembro de 2025, agrupe os vínculos pela faixa etária do trabalhador. Para cada faixa etária mostre o número de vínculos ativos, o número deles sob contrato de aprendizagem (tipo de vínculo 55) e a participação dos aprendizes nos vínculos ativos da faixa. Mantenha a faixa etária registrada como ignorada (código 99) como linha própria. Mostre o código da faixa etária, o rótulo da faixa etária, as duas contagens e a participação. Uma linha por faixa etária, ordenada pelo código da faixa etária do menor para o maior."
+  "question": "Para os vínculos ativos na data de referência, informe o número total de vínculos ativos, o número deles com contrato de aprendizagem e o percentual que os aprendizes representam em cada faixa etária. Inclua os registros com faixa etária desconhecida como uma linha separada. Mostre uma linha por faixa etária com o código, o rótulo, as duas contagens e o percentual, em ordem crescente do código da faixa etária."
  },
  {
   "id": "KS2",

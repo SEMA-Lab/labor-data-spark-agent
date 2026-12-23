@@ -25313,27 +25313,27 @@
    {
     "tool": "query",
     "arguments": {
-     "sql": "SELECT\n    age_band_code,\n    CASE age_band_code\n        WHEN 1 THEN '10 to 14'\n        WHEN 2 THEN '15 to 17'\n        WHEN 3 THEN '18 to 24'\n        WHEN 4 THEN '25 to 29'\n        WHEN 5 THEN '30 to 39'\n        WHEN 6 THEN '40 to 49'\n        WHEN 7 THEN '50 to 64'\n        WHEN 8 THEN '65 or more'\n        WHEN 99 THEN 'ignored'\n    END AS age_band_label,\n    COUNT(*) AS active_job_records,\n    SUM(CASE WHEN contract_type_code = 55 THEN 1 ELSE 0 END) AS apprentice_records,\n    SUM(CASE WHEN contract_type_code = 55 THEN 1 ELSE 0 END) / COUNT(*) AS apprentice_share\nFROM rais_jobs\nWHERE active_dec31 = 1\nGROUP BY age_band_code\nORDER BY age_band_code;"
+     "sql": "SELECT\n  age_band_code,\n  CASE age_band_code\n    WHEN 1 THEN '10 to 14'\n    WHEN 2 THEN '15 to 17'\n    WHEN 3 THEN '18 to 24'\n    WHEN 4 THEN '25 to 29'\n    WHEN 5 THEN '30 to 39'\n    WHEN 6 THEN '40 to 49'\n    WHEN 7 THEN '50 to 64'\n    WHEN 8 THEN '65 or more'\n    WHEN 99 THEN 'ignored'\n    ELSE 'unknown'\n  END AS age_band_label,\n  COUNT(*) AS active_jobs,\n  SUM(CASE WHEN contract_type_code = 55 THEN 1 ELSE 0 END) AS apprentice_jobs,\n  100.0 * SUM(CASE WHEN contract_type_code = 55 THEN 1 ELSE 0 END) / COUNT(*) AS apprenticeship_pct\nFROM rais_jobs\nWHERE active_dec31 = 1\nGROUP BY age_band_code\nORDER BY age_band_code;"
     },
     "error": null
    },
    {
     "tool": "submit",
     "arguments": {
-     "answer": "Filtered rais_jobs to active_dec31 = 1, grouped by age_band_code (keeping code 99 'ignored'), counted all active records and those with contract_type_code = 55 (apprentice), and computed the share as apprentices / active records. Apprenticeships are concentrated among the young: 10–14 share ≈ 0.978 (10,635 of 10,869), 15–17 ≈ 0.619 (271,512 of 438,852), 18–24 ≈ 0.0496 (378,152 of 7,626,069), and near zero in older bands; the 299 ignored-age-band records include no apprentices.",
-     "sql": "SELECT\n    age_band_code,\n    CASE age_band_code\n        WHEN 1 THEN '10 to 14'\n        WHEN 2 THEN '15 to 17'\n        WHEN 3 THEN '18 to 24'\n        WHEN 4 THEN '25 to 29'\n        WHEN 5 THEN '30 to 39'\n        WHEN 6 THEN '40 to 49'\n        WHEN 7 THEN '50 to 64'\n        WHEN 8 THEN '65 or more'\n        WHEN 99 THEN 'ignored'\n    END AS age_band_label,\n    COUNT(*) AS active_job_records,\n    SUM(CASE WHEN contract_type_code = 55 THEN 1 ELSE 0 END) AS apprentice_records,\n    SUM(CASE WHEN contract_type_code = 55 THEN 1 ELSE 0 END) / COUNT(*) AS apprentice_share\nFROM rais_jobs\nWHERE active_dec31 = 1\nGROUP BY age_band_code\nORDER BY age_band_code;"
+     "sql": "SELECT\n  age_band_code,\n  CASE age_band_code\n    WHEN 1 THEN '10 to 14'\n    WHEN 2 THEN '15 to 17'\n    WHEN 3 THEN '18 to 24'\n    WHEN 4 THEN '25 to 29'\n    WHEN 5 THEN '30 to 39'\n    WHEN 6 THEN '40 to 49'\n    WHEN 7 THEN '50 to 64'\n    WHEN 8 THEN '65 or more'\n    WHEN 99 THEN 'ignored'\n    ELSE 'unknown'\n  END AS age_band_label,\n  COUNT(*) AS active_jobs,\n  SUM(CASE WHEN contract_type_code = 55 THEN 1 ELSE 0 END) AS apprentice_jobs,\n  100.0 * SUM(CASE WHEN contract_type_code = 55 THEN 1 ELSE 0 END) / COUNT(*) AS apprenticeship_pct\nFROM rais_jobs\nWHERE active_dec31 = 1\nGROUP BY age_band_code\nORDER BY age_band_code;",
+     "answer": "Filtered rais_jobs to jobs active on December 31 (active_dec31 = 1), counted records and apprenticeship contracts (contract_type_code = 55 'apprentice') per age_band_code, and computed the percentage as 100 * apprentices / active jobs. The result has 9 rows sorted by age band code, including code 99 'ignored' as its own row; apprenticeships dominate the youngest bands (97.85% of active jobs aged 10–14, 61.87% aged 15–17) and are negligible above age 24."
     },
     "error": null
    }
   ],
-  "sql": "SELECT\n    age_band_code,\n    CASE age_band_code\n        WHEN 1 THEN '10 to 14'\n        WHEN 2 THEN '15 to 17'\n        WHEN 3 THEN '18 to 24'\n        WHEN 4 THEN '25 to 29'\n        WHEN 5 THEN '30 to 39'\n        WHEN 6 THEN '40 to 49'\n        WHEN 7 THEN '50 to 64'\n        WHEN 8 THEN '65 or more'\n        WHEN 99 THEN 'ignored'\n    END AS age_band_label,\n    COUNT(*) AS active_job_records,\n    SUM(CASE WHEN contract_type_code = 55 THEN 1 ELSE 0 END) AS apprentice_records,\n    SUM(CASE WHEN contract_type_code = 55 THEN 1 ELSE 0 END) / COUNT(*) AS apprentice_share\nFROM rais_jobs\nWHERE active_dec31 = 1\nGROUP BY age_band_code\nORDER BY age_band_code;",
-  "answer": "Filtered rais_jobs to active_dec31 = 1, grouped by age_band_code (keeping code 99 'ignored'), counted all active records and those with contract_type_code = 55 (apprentice), and computed the share as apprentices / active records. Apprenticeships are concentrated among the young: 10–14 share ≈ 0.978 (10,635 of 10,869), 15–17 ≈ 0.619 (271,512 of 438,852), 18–24 ≈ 0.0496 (378,152 of 7,626,069), and near zero in older bands; the 299 ignored-age-band records include no apprentices.",
+  "sql": "SELECT\n  age_band_code,\n  CASE age_band_code\n    WHEN 1 THEN '10 to 14'\n    WHEN 2 THEN '15 to 17'\n    WHEN 3 THEN '18 to 24'\n    WHEN 4 THEN '25 to 29'\n    WHEN 5 THEN '30 to 39'\n    WHEN 6 THEN '40 to 49'\n    WHEN 7 THEN '50 to 64'\n    WHEN 8 THEN '65 or more'\n    WHEN 99 THEN 'ignored'\n    ELSE 'unknown'\n  END AS age_band_label,\n  COUNT(*) AS active_jobs,\n  SUM(CASE WHEN contract_type_code = 55 THEN 1 ELSE 0 END) AS apprentice_jobs,\n  100.0 * SUM(CASE WHEN contract_type_code = 55 THEN 1 ELSE 0 END) / COUNT(*) AS apprenticeship_pct\nFROM rais_jobs\nWHERE active_dec31 = 1\nGROUP BY age_band_code\nORDER BY age_band_code;",
+  "answer": "Filtered rais_jobs to jobs active on December 31 (active_dec31 = 1), counted records and apprenticeship contracts (contract_type_code = 55 'apprentice') per age_band_code, and computed the percentage as 100 * apprentices / active jobs. The result has 9 rows sorted by age band code, including code 99 'ignored' as its own row; apprenticeships dominate the youngest bands (97.85% of active jobs aged 10–14, 61.87% aged 15–17) and are negligible above age 24.",
   "columns": [
    "age_band_code",
    "age_band_label",
-   "active_job_records",
-   "apprentice_records",
-   "apprentice_share"
+   "active_jobs",
+   "apprentice_jobs",
+   "apprenticeship_pct"
   ],
   "rows": [
    [
@@ -25341,56 +25341,56 @@
     "10 to 14",
     10869,
     10635,
-    0.978471
+    97.847088
    ],
    [
     2,
     "15 to 17",
     438852,
     271512,
-    0.618687
+    61.868694
    ],
    [
     3,
     "18 to 24",
     7626069,
     378152,
-    0.049587
+    4.958675
    ],
    [
     4,
     "25 to 29",
     7710031,
     2672,
-    0.000347
+    0.034656
    ],
    [
     5,
     "30 to 39",
     15868702,
     737,
-    4.6e-05
+    0.004644
    ],
    [
     6,
     "40 to 49",
     15438627,
     303,
-    2e-05
+    0.001963
    ],
    [
     7,
     "50 to 64",
     12011520,
     142,
-    1.2e-05
+    0.001182
    ],
    [
     8,
     "65 or more",
     1586801,
     11,
-    7e-06
+    0.000693
    ],
    [
     99,
@@ -25401,7 +25401,7 @@
    ]
   ],
   "error": null,
-  "seconds": 22.5
+  "seconds": 30.3
  },
  {
   "id": "KS1",
@@ -25423,34 +25423,27 @@
    {
     "tool": "query",
     "arguments": {
-     "sql": "SELECT DISTINCT age_band_code FROM rais_jobs WHERE active_dec31 = 1 ORDER BY age_band_code"
-    },
-    "error": null
-   },
-   {
-    "tool": "query",
-    "arguments": {
-     "sql": "SELECT\n  age_band_code,\n  CASE age_band_code\n    WHEN 1 THEN '10 to 14'\n    WHEN 2 THEN '15 to 17'\n    WHEN 3 THEN '18 to 24'\n    WHEN 4 THEN '25 to 29'\n    WHEN 5 THEN '30 to 39'\n    WHEN 6 THEN '40 to 49'\n    WHEN 7 THEN '50 to 64'\n    WHEN 8 THEN '65 or more'\n    WHEN 99 THEN 'ignored'\n  END AS age_band_label,\n  COUNT(*) AS active_records,\n  SUM(CASE WHEN contract_type_code = 55 THEN 1 ELSE 0 END) AS apprentice_records,\n  SUM(CASE WHEN contract_type_code = 55 THEN 1 ELSE 0 END) * 1.0 / COUNT(*) AS apprentice_share\nFROM rais_jobs\nWHERE active_dec31 = 1\nGROUP BY age_band_code\nORDER BY age_band_code"
+     "sql": "SELECT\n  age_band_code,\n  CASE age_band_code\n    WHEN 1 THEN '10 to 14'\n    WHEN 2 THEN '15 to 17'\n    WHEN 3 THEN '18 to 24'\n    WHEN 4 THEN '25 to 29'\n    WHEN 5 THEN '30 to 39'\n    WHEN 6 THEN '40 to 49'\n    WHEN 7 THEN '50 to 64'\n    WHEN 8 THEN '65 or more'\n    WHEN 99 THEN 'ignored'\n  END AS age_band_label,\n  COUNT(*) AS active_jobs,\n  SUM(CASE WHEN contract_type_code = 55 THEN 1 ELSE 0 END) AS apprenticeship_jobs,\n  100.0 * SUM(CASE WHEN contract_type_code = 55 THEN 1 ELSE 0 END) / COUNT(*) AS apprenticeship_pct\nFROM rais_jobs\nWHERE active_dec31 = 1\nGROUP BY age_band_code\nORDER BY age_band_code ASC"
     },
     "error": null
    },
    {
     "tool": "submit",
     "arguments": {
-     "answer": "Filtered rais_jobs to records with active_dec31 = 1, grouped by age_band_code, counted all records and those with contract_type_code = 55 (apprentice), and computed the share as apprentices / active records. Labels come from the documented age-band code list, with code 99 kept as \"ignored\". Apprenticeships are almost all in the 14–24 bands (about 97.8% of the 10–14 band and 61.9% of the 15–17 band, dropping to ~5% at 18–24 and near zero above 25).",
-     "sql": "SELECT\n  age_band_code,\n  CASE age_band_code\n    WHEN 1 THEN '10 to 14'\n    WHEN 2 THEN '15 to 17'\n    WHEN 3 THEN '18 to 24'\n    WHEN 4 THEN '25 to 29'\n    WHEN 5 THEN '30 to 39'\n    WHEN 6 THEN '40 to 49'\n    WHEN 7 THEN '50 to 64'\n    WHEN 8 THEN '65 or more'\n    WHEN 99 THEN 'ignored'\n  END AS age_band_label,\n  COUNT(*) AS active_records,\n  SUM(CASE WHEN contract_type_code = 55 THEN 1 ELSE 0 END) AS apprentice_records,\n  SUM(CASE WHEN contract_type_code = 55 THEN 1 ELSE 0 END) * 1.0 / COUNT(*) AS apprentice_share\nFROM rais_jobs\nWHERE active_dec31 = 1\nGROUP BY age_band_code\nORDER BY age_band_code"
+     "answer": "From rais_jobs filtered to jobs active on December 31 (active_dec31 = 1), I grouped by age_band_code, counted all active records, counted those with contract_type_code = 55 (apprentice), and computed apprenticeship_jobs / active_jobs * 100 without rounding. The result has 9 rows, one per age band including code 99 (ignored, 299 active records, 0 apprenticeships), sorted ascending by code; apprenticeships are ~97.85% of jobs in the 10–14 band and ~61.87% in the 15–17 band, and near zero in older bands.",
+     "sql": "SELECT\n  age_band_code,\n  CASE age_band_code\n    WHEN 1 THEN '10 to 14'\n    WHEN 2 THEN '15 to 17'\n    WHEN 3 THEN '18 to 24'\n    WHEN 4 THEN '25 to 29'\n    WHEN 5 THEN '30 to 39'\n    WHEN 6 THEN '40 to 49'\n    WHEN 7 THEN '50 to 64'\n    WHEN 8 THEN '65 or more'\n    WHEN 99 THEN 'ignored'\n  END AS age_band_label,\n  COUNT(*) AS active_jobs,\n  SUM(CASE WHEN contract_type_code = 55 THEN 1 ELSE 0 END) AS apprenticeship_jobs,\n  100.0 * SUM(CASE WHEN contract_type_code = 55 THEN 1 ELSE 0 END) / COUNT(*) AS apprenticeship_pct\nFROM rais_jobs\nWHERE active_dec31 = 1\nGROUP BY age_band_code\nORDER BY age_band_code ASC"
     },
     "error": null
    }
   ],
-  "sql": "SELECT\n  age_band_code,\n  CASE age_band_code\n    WHEN 1 THEN '10 to 14'\n    WHEN 2 THEN '15 to 17'\n    WHEN 3 THEN '18 to 24'\n    WHEN 4 THEN '25 to 29'\n    WHEN 5 THEN '30 to 39'\n    WHEN 6 THEN '40 to 49'\n    WHEN 7 THEN '50 to 64'\n    WHEN 8 THEN '65 or more'\n    WHEN 99 THEN 'ignored'\n  END AS age_band_label,\n  COUNT(*) AS active_records,\n  SUM(CASE WHEN contract_type_code = 55 THEN 1 ELSE 0 END) AS apprentice_records,\n  SUM(CASE WHEN contract_type_code = 55 THEN 1 ELSE 0 END) * 1.0 / COUNT(*) AS apprentice_share\nFROM rais_jobs\nWHERE active_dec31 = 1\nGROUP BY age_band_code\nORDER BY age_band_code",
-  "answer": "Filtered rais_jobs to records with active_dec31 = 1, grouped by age_band_code, counted all records and those with contract_type_code = 55 (apprentice), and computed the share as apprentices / active records. Labels come from the documented age-band code list, with code 99 kept as \"ignored\". Apprenticeships are almost all in the 14–24 bands (about 97.8% of the 10–14 band and 61.9% of the 15–17 band, dropping to ~5% at 18–24 and near zero above 25).",
+  "sql": "SELECT\n  age_band_code,\n  CASE age_band_code\n    WHEN 1 THEN '10 to 14'\n    WHEN 2 THEN '15 to 17'\n    WHEN 3 THEN '18 to 24'\n    WHEN 4 THEN '25 to 29'\n    WHEN 5 THEN '30 to 39'\n    WHEN 6 THEN '40 to 49'\n    WHEN 7 THEN '50 to 64'\n    WHEN 8 THEN '65 or more'\n    WHEN 99 THEN 'ignored'\n  END AS age_band_label,\n  COUNT(*) AS active_jobs,\n  SUM(CASE WHEN contract_type_code = 55 THEN 1 ELSE 0 END) AS apprenticeship_jobs,\n  100.0 * SUM(CASE WHEN contract_type_code = 55 THEN 1 ELSE 0 END) / COUNT(*) AS apprenticeship_pct\nFROM rais_jobs\nWHERE active_dec31 = 1\nGROUP BY age_band_code\nORDER BY age_band_code ASC",
+  "answer": "From rais_jobs filtered to jobs active on December 31 (active_dec31 = 1), I grouped by age_band_code, counted all active records, counted those with contract_type_code = 55 (apprentice), and computed apprenticeship_jobs / active_jobs * 100 without rounding. The result has 9 rows, one per age band including code 99 (ignored, 299 active records, 0 apprenticeships), sorted ascending by code; apprenticeships are ~97.85% of jobs in the 10–14 band and ~61.87% in the 15–17 band, and near zero in older bands.",
   "columns": [
    "age_band_code",
    "age_band_label",
-   "active_records",
-   "apprentice_records",
-   "apprentice_share"
+   "active_jobs",
+   "apprenticeship_jobs",
+   "apprenticeship_pct"
   ],
   "rows": [
    [
@@ -25458,56 +25451,56 @@
     "10 to 14",
     10869,
     10635,
-    0.978471
+    97.847088
    ],
    [
     2,
     "15 to 17",
     438852,
     271512,
-    0.618687
+    61.868694
    ],
    [
     3,
     "18 to 24",
     7626069,
     378152,
-    0.049587
+    4.958675
    ],
    [
     4,
     "25 to 29",
     7710031,
     2672,
-    0.000347
+    0.034656
    ],
    [
     5,
     "30 to 39",
     15868702,
     737,
-    4.6e-05
+    0.004644
    ],
    [
     6,
     "40 to 49",
     15438627,
     303,
-    2e-05
+    0.001963
    ],
    [
     7,
     "50 to 64",
     12011520,
     142,
-    1.2e-05
+    0.001182
    ],
    [
     8,
     "65 or more",
     1586801,
     11,
-    7e-06
+    0.000693
    ],
    [
     99,
@@ -25518,7 +25511,7 @@
    ]
   ],
   "error": null,
-  "seconds": 34.5
+  "seconds": 27.7
  },
  {
   "id": "KS1",
@@ -25540,27 +25533,34 @@
    {
     "tool": "query",
     "arguments": {
-     "sql": "SELECT\n  age_band_code,\n  CASE age_band_code\n    WHEN 1 THEN '10 to 14'\n    WHEN 2 THEN '15 to 17'\n    WHEN 3 THEN '18 to 24'\n    WHEN 4 THEN '25 to 29'\n    WHEN 5 THEN '30 to 39'\n    WHEN 6 THEN '40 to 49'\n    WHEN 7 THEN '50 to 64'\n    WHEN 8 THEN '65 or more'\n    WHEN 99 THEN 'ignored'\n  END AS age_band_label,\n  COUNT(*) AS active_job_records,\n  COUNT(*) FILTER (WHERE contract_type_code = 55) AS apprenticeship_records,\n  COUNT(*) FILTER (WHERE contract_type_code = 55) * 1.0 / COUNT(*) AS apprentice_share\nFROM rais_jobs\nWHERE active_dec31 = 1\nGROUP BY age_band_code\nORDER BY age_band_code;"
+     "sql": "SELECT DISTINCT age_band_code FROM rais_jobs WHERE active_dec31 = 1 ORDER BY age_band_code;"
+    },
+    "error": null
+   },
+   {
+    "tool": "query",
+    "arguments": {
+     "sql": "SELECT\n  age_band_code,\n  CASE age_band_code\n    WHEN 1 THEN '10 to 14'\n    WHEN 2 THEN '15 to 17'\n    WHEN 3 THEN '18 to 24'\n    WHEN 4 THEN '25 to 29'\n    WHEN 5 THEN '30 to 39'\n    WHEN 6 THEN '40 to 49'\n    WHEN 7 THEN '50 to 64'\n    WHEN 8 THEN '65 or more'\n    WHEN 99 THEN 'ignored'\n  END AS age_band_label,\n  COUNT(*) AS active_jobs,\n  SUM(CASE WHEN contract_type_code = 55 THEN 1 ELSE 0 END) AS apprenticeship_jobs,\n  100.0 * SUM(CASE WHEN contract_type_code = 55 THEN 1 ELSE 0 END) / COUNT(*) AS apprenticeship_pct\nFROM rais_jobs\nWHERE active_dec31 = 1\nGROUP BY age_band_code\nORDER BY age_band_code;"
     },
     "error": null
    },
    {
     "tool": "submit",
     "arguments": {
-     "answer": "Filtered rais_jobs to records active on December 31, 2025 (active_dec31 = 1), grouped by age_band_code (labels mapped from the documented code list, keeping 99 'ignored'), counted all active records and those with contract_type_code = 55 (apprentice), and computed the share as apprentices divided by active records. Apprenticeships dominate the youngest bands (10-14: 10,635 of 10,869 ≈ 0.9785; 15-17: ≈ 0.6187) and become negligible from age 25 up; the 299 active records with ignored age band have zero apprentices.",
-     "sql": "SELECT\n  age_band_code,\n  CASE age_band_code\n    WHEN 1 THEN '10 to 14'\n    WHEN 2 THEN '15 to 17'\n    WHEN 3 THEN '18 to 24'\n    WHEN 4 THEN '25 to 29'\n    WHEN 5 THEN '30 to 39'\n    WHEN 6 THEN '40 to 49'\n    WHEN 7 THEN '50 to 64'\n    WHEN 8 THEN '65 or more'\n    WHEN 99 THEN 'ignored'\n  END AS age_band_label,\n  COUNT(*) AS active_job_records,\n  COUNT(*) FILTER (WHERE contract_type_code = 55) AS apprenticeship_records,\n  COUNT(*) FILTER (WHERE contract_type_code = 55) * 1.0 / COUNT(*) AS apprentice_share\nFROM rais_jobs\nWHERE active_dec31 = 1\nGROUP BY age_band_code\nORDER BY age_band_code;"
+     "answer": "Filtered rais_jobs to active_dec31 = 1 (jobs active on the reference date, December 31), grouped by age_band_code, counted all records, counted apprenticeship contracts (contract_type_code = 55), and computed the percentage as 100 * apprentices / total. The 9 rows show apprenticeships concentrated in the youngest bands (97.85% of the 10–14 group, 61.87% of 15–17, 4.96% of 18–24, near zero above 25), with the 299 unknown-age (code 99, \"ignored\") records included as a separate row.",
+     "sql": "SELECT\n  age_band_code,\n  CASE age_band_code\n    WHEN 1 THEN '10 to 14'\n    WHEN 2 THEN '15 to 17'\n    WHEN 3 THEN '18 to 24'\n    WHEN 4 THEN '25 to 29'\n    WHEN 5 THEN '30 to 39'\n    WHEN 6 THEN '40 to 49'\n    WHEN 7 THEN '50 to 64'\n    WHEN 8 THEN '65 or more'\n    WHEN 99 THEN 'ignored'\n  END AS age_band_label,\n  COUNT(*) AS active_jobs,\n  SUM(CASE WHEN contract_type_code = 55 THEN 1 ELSE 0 END) AS apprenticeship_jobs,\n  100.0 * SUM(CASE WHEN contract_type_code = 55 THEN 1 ELSE 0 END) / COUNT(*) AS apprenticeship_pct\nFROM rais_jobs\nWHERE active_dec31 = 1\nGROUP BY age_band_code\nORDER BY age_band_code;"
     },
     "error": null
    }
   ],
-  "sql": "SELECT\n  age_band_code,\n  CASE age_band_code\n    WHEN 1 THEN '10 to 14'\n    WHEN 2 THEN '15 to 17'\n    WHEN 3 THEN '18 to 24'\n    WHEN 4 THEN '25 to 29'\n    WHEN 5 THEN '30 to 39'\n    WHEN 6 THEN '40 to 49'\n    WHEN 7 THEN '50 to 64'\n    WHEN 8 THEN '65 or more'\n    WHEN 99 THEN 'ignored'\n  END AS age_band_label,\n  COUNT(*) AS active_job_records,\n  COUNT(*) FILTER (WHERE contract_type_code = 55) AS apprenticeship_records,\n  COUNT(*) FILTER (WHERE contract_type_code = 55) * 1.0 / COUNT(*) AS apprentice_share\nFROM rais_jobs\nWHERE active_dec31 = 1\nGROUP BY age_band_code\nORDER BY age_band_code;",
-  "answer": "Filtered rais_jobs to records active on December 31, 2025 (active_dec31 = 1), grouped by age_band_code (labels mapped from the documented code list, keeping 99 'ignored'), counted all active records and those with contract_type_code = 55 (apprentice), and computed the share as apprentices divided by active records. Apprenticeships dominate the youngest bands (10-14: 10,635 of 10,869 ≈ 0.9785; 15-17: ≈ 0.6187) and become negligible from age 25 up; the 299 active records with ignored age band have zero apprentices.",
+  "sql": "SELECT\n  age_band_code,\n  CASE age_band_code\n    WHEN 1 THEN '10 to 14'\n    WHEN 2 THEN '15 to 17'\n    WHEN 3 THEN '18 to 24'\n    WHEN 4 THEN '25 to 29'\n    WHEN 5 THEN '30 to 39'\n    WHEN 6 THEN '40 to 49'\n    WHEN 7 THEN '50 to 64'\n    WHEN 8 THEN '65 or more'\n    WHEN 99 THEN 'ignored'\n  END AS age_band_label,\n  COUNT(*) AS active_jobs,\n  SUM(CASE WHEN contract_type_code = 55 THEN 1 ELSE 0 END) AS apprenticeship_jobs,\n  100.0 * SUM(CASE WHEN contract_type_code = 55 THEN 1 ELSE 0 END) / COUNT(*) AS apprenticeship_pct\nFROM rais_jobs\nWHERE active_dec31 = 1\nGROUP BY age_band_code\nORDER BY age_band_code;",
+  "answer": "Filtered rais_jobs to active_dec31 = 1 (jobs active on the reference date, December 31), grouped by age_band_code, counted all records, counted apprenticeship contracts (contract_type_code = 55), and computed the percentage as 100 * apprentices / total. The 9 rows show apprenticeships concentrated in the youngest bands (97.85% of the 10–14 group, 61.87% of 15–17, 4.96% of 18–24, near zero above 25), with the 299 unknown-age (code 99, \"ignored\") records included as a separate row.",
   "columns": [
    "age_band_code",
    "age_band_label",
-   "active_job_records",
-   "apprenticeship_records",
-   "apprentice_share"
+   "active_jobs",
+   "apprenticeship_jobs",
+   "apprenticeship_pct"
   ],
   "rows": [
    [
@@ -25568,56 +25568,56 @@
     "10 to 14",
     10869,
     10635,
-    0.978471
+    97.847088
    ],
    [
     2,
     "15 to 17",
     438852,
     271512,
-    0.618687
+    61.868694
    ],
    [
     3,
     "18 to 24",
     7626069,
     378152,
-    0.049587
+    4.958675
    ],
    [
     4,
     "25 to 29",
     7710031,
     2672,
-    0.000347
+    0.034656
    ],
    [
     5,
     "30 to 39",
     15868702,
     737,
-    4.6e-05
+    0.004644
    ],
    [
     6,
     "40 to 49",
     15438627,
     303,
-    2e-05
+    0.001963
    ],
    [
     7,
     "50 to 64",
     12011520,
     142,
-    1.2e-05
+    0.001182
    ],
    [
     8,
     "65 or more",
     1586801,
     11,
-    7e-06
+    0.000693
    ],
    [
     99,
@@ -25628,7 +25628,7 @@
    ]
   ],
   "error": null,
-  "seconds": 51.9
+  "seconds": 34.5
  },
  {
   "id": "KS1",
@@ -25650,27 +25650,27 @@
    {
     "tool": "query",
     "arguments": {
-     "sql": "SELECT\n    age_band_code,\n    CASE age_band_code\n        WHEN 1 THEN '10 to 14'\n        WHEN 2 THEN '15 to 17'\n        WHEN 3 THEN '18 to 24'\n        WHEN 4 THEN '25 to 29'\n        WHEN 5 THEN '30 to 39'\n        WHEN 6 THEN '40 to 49'\n        WHEN 7 THEN '50 to 64'\n        WHEN 8 THEN '65 or more'\n        WHEN 99 THEN 'ignored'\n    END AS age_band_label,\n    COUNT(*) AS active_records,\n    SUM(CASE WHEN contract_type_code = 55 THEN 1 ELSE 0 END) AS apprentice_records,\n    SUM(CASE WHEN contract_type_code = 55 THEN 1 ELSE 0 END) * 1.0 / COUNT(*) AS apprentice_share\nFROM rais_jobs\nWHERE active_dec31 = 1\nGROUP BY age_band_code\nORDER BY age_band_code;"
+     "sql": "SELECT\n  age_band_code,\n  CASE age_band_code\n    WHEN 1 THEN '10 to 14'\n    WHEN 2 THEN '15 to 17'\n    WHEN 3 THEN '18 to 24'\n    WHEN 4 THEN '25 to 29'\n    WHEN 5 THEN '30 to 39'\n    WHEN 6 THEN '40 to 49'\n    WHEN 7 THEN '50 to 64'\n    WHEN 8 THEN '65 or more'\n    WHEN 99 THEN 'ignored'\n  END AS age_band_label,\n  COUNT(*) AS active_jobs,\n  SUM(CASE WHEN contract_type_code = 55 THEN 1 ELSE 0 END) AS apprenticeship_jobs,\n  100.0 * SUM(CASE WHEN contract_type_code = 55 THEN 1 ELSE 0 END) / COUNT(*) AS apprenticeship_pct\nFROM rais_jobs\nWHERE active_dec31 = 1\nGROUP BY age_band_code\nORDER BY age_band_code;"
     },
     "error": null
    },
    {
     "tool": "submit",
     "arguments": {
-     "answer": "Filtered rais_jobs to records with active_dec31 = 1, grouped by age_band_code, counted all records and those with contract_type_code = 55 (apprentice), and computed the share as apprentices/total, keeping code 99 as its own row and ordering by code. Apprenticeship contracts dominate the 10–14 band (10,635 of 10,869, share ≈ 0.978) and the 15–17 band (271,512 of 438,852, share ≈ 0.619), then drop sharply with age (≈ 0.0496 for 18–24 and near zero from 25 onward), with 299 active records of ignored age band containing no apprentices.",
-     "sql": "SELECT\n    age_band_code,\n    CASE age_band_code\n        WHEN 1 THEN '10 to 14'\n        WHEN 2 THEN '15 to 17'\n        WHEN 3 THEN '18 to 24'\n        WHEN 4 THEN '25 to 29'\n        WHEN 5 THEN '30 to 39'\n        WHEN 6 THEN '40 to 49'\n        WHEN 7 THEN '50 to 64'\n        WHEN 8 THEN '65 or more'\n        WHEN 99 THEN 'ignored'\n    END AS age_band_label,\n    COUNT(*) AS active_records,\n    SUM(CASE WHEN contract_type_code = 55 THEN 1 ELSE 0 END) AS apprentice_records,\n    SUM(CASE WHEN contract_type_code = 55 THEN 1 ELSE 0 END) * 1.0 / COUNT(*) AS apprentice_share\nFROM rais_jobs\nWHERE active_dec31 = 1\nGROUP BY age_band_code\nORDER BY age_band_code;"
+     "sql": "SELECT\n  age_band_code,\n  CASE age_band_code\n    WHEN 1 THEN '10 to 14'\n    WHEN 2 THEN '15 to 17'\n    WHEN 3 THEN '18 to 24'\n    WHEN 4 THEN '25 to 29'\n    WHEN 5 THEN '30 to 39'\n    WHEN 6 THEN '40 to 49'\n    WHEN 7 THEN '50 to 64'\n    WHEN 8 THEN '65 or more'\n    WHEN 99 THEN 'ignored'\n  END AS age_band_label,\n  COUNT(*) AS active_jobs,\n  SUM(CASE WHEN contract_type_code = 55 THEN 1 ELSE 0 END) AS apprenticeship_jobs,\n  100.0 * SUM(CASE WHEN contract_type_code = 55 THEN 1 ELSE 0 END) / COUNT(*) AS apprenticeship_pct\nFROM rais_jobs\nWHERE active_dec31 = 1\nGROUP BY age_band_code\nORDER BY age_band_code;",
+     "answer": "Filtered rais_jobs to jobs active on the reference date (active_dec31 = 1) and grouped by age_band_code, counting all records and those with contract_type_code = 55 (apprentice), then computed the apprenticeship percentage per group. The unknown age group (code 99, 299 records, 0 apprenticeships) appears as its own row. Apprenticeships concentrate in the youngest bands: 97.85% of active jobs aged 10–14 and 61.87% of those aged 15–17, falling to 4.96% for ages 18–24 and near zero above that, consistent with legal age limits for apprenticeship contracts."
     },
     "error": null
    }
   ],
-  "sql": "SELECT\n    age_band_code,\n    CASE age_band_code\n        WHEN 1 THEN '10 to 14'\n        WHEN 2 THEN '15 to 17'\n        WHEN 3 THEN '18 to 24'\n        WHEN 4 THEN '25 to 29'\n        WHEN 5 THEN '30 to 39'\n        WHEN 6 THEN '40 to 49'\n        WHEN 7 THEN '50 to 64'\n        WHEN 8 THEN '65 or more'\n        WHEN 99 THEN 'ignored'\n    END AS age_band_label,\n    COUNT(*) AS active_records,\n    SUM(CASE WHEN contract_type_code = 55 THEN 1 ELSE 0 END) AS apprentice_records,\n    SUM(CASE WHEN contract_type_code = 55 THEN 1 ELSE 0 END) * 1.0 / COUNT(*) AS apprentice_share\nFROM rais_jobs\nWHERE active_dec31 = 1\nGROUP BY age_band_code\nORDER BY age_band_code;",
-  "answer": "Filtered rais_jobs to records with active_dec31 = 1, grouped by age_band_code, counted all records and those with contract_type_code = 55 (apprentice), and computed the share as apprentices/total, keeping code 99 as its own row and ordering by code. Apprenticeship contracts dominate the 10–14 band (10,635 of 10,869, share ≈ 0.978) and the 15–17 band (271,512 of 438,852, share ≈ 0.619), then drop sharply with age (≈ 0.0496 for 18–24 and near zero from 25 onward), with 299 active records of ignored age band containing no apprentices.",
+  "sql": "SELECT\n  age_band_code,\n  CASE age_band_code\n    WHEN 1 THEN '10 to 14'\n    WHEN 2 THEN '15 to 17'\n    WHEN 3 THEN '18 to 24'\n    WHEN 4 THEN '25 to 29'\n    WHEN 5 THEN '30 to 39'\n    WHEN 6 THEN '40 to 49'\n    WHEN 7 THEN '50 to 64'\n    WHEN 8 THEN '65 or more'\n    WHEN 99 THEN 'ignored'\n  END AS age_band_label,\n  COUNT(*) AS active_jobs,\n  SUM(CASE WHEN contract_type_code = 55 THEN 1 ELSE 0 END) AS apprenticeship_jobs,\n  100.0 * SUM(CASE WHEN contract_type_code = 55 THEN 1 ELSE 0 END) / COUNT(*) AS apprenticeship_pct\nFROM rais_jobs\nWHERE active_dec31 = 1\nGROUP BY age_band_code\nORDER BY age_band_code;",
+  "answer": "Filtered rais_jobs to jobs active on the reference date (active_dec31 = 1) and grouped by age_band_code, counting all records and those with contract_type_code = 55 (apprentice), then computed the apprenticeship percentage per group. The unknown age group (code 99, 299 records, 0 apprenticeships) appears as its own row. Apprenticeships concentrate in the youngest bands: 97.85% of active jobs aged 10–14 and 61.87% of those aged 15–17, falling to 4.96% for ages 18–24 and near zero above that, consistent with legal age limits for apprenticeship contracts.",
   "columns": [
    "age_band_code",
    "age_band_label",
-   "active_records",
-   "apprentice_records",
-   "apprentice_share"
+   "active_jobs",
+   "apprenticeship_jobs",
+   "apprenticeship_pct"
   ],
   "rows": [
    [
@@ -25678,56 +25678,56 @@
     "10 to 14",
     10869,
     10635,
-    0.978471
+    97.847088
    ],
    [
     2,
     "15 to 17",
     438852,
     271512,
-    0.618687
+    61.868694
    ],
    [
     3,
     "18 to 24",
     7626069,
     378152,
-    0.049587
+    4.958675
    ],
    [
     4,
     "25 to 29",
     7710031,
     2672,
-    0.000347
+    0.034656
    ],
    [
     5,
     "30 to 39",
     15868702,
     737,
-    4.6e-05
+    0.004644
    ],
    [
     6,
     "40 to 49",
     15438627,
     303,
-    2e-05
+    0.001963
    ],
    [
     7,
     "50 to 64",
     12011520,
     142,
-    1.2e-05
+    0.001182
    ],
    [
     8,
     "65 or more",
     1586801,
     11,
-    7e-06
+    0.000693
    ],
    [
     99,
@@ -25738,7 +25738,7 @@
    ]
   ],
   "error": null,
-  "seconds": 36.1
+  "seconds": 29.5
  },
  {
   "id": "KS1",
@@ -25760,27 +25760,27 @@
    {
     "tool": "query",
     "arguments": {
-     "sql": "SELECT\n    age_band_code,\n    CASE age_band_code\n        WHEN 1 THEN '10 to 14'\n        WHEN 2 THEN '15 to 17'\n        WHEN 3 THEN '18 to 24'\n        WHEN 4 THEN '25 to 29'\n        WHEN 5 THEN '30 to 39'\n        WHEN 6 THEN '40 to 49'\n        WHEN 7 THEN '50 to 64'\n        WHEN 8 THEN '65 or more'\n        WHEN 99 THEN 'ignored'\n    END AS age_band_label,\n    COUNT(*) AS active_records,\n    SUM(CASE WHEN contract_type_code = 55 THEN 1 ELSE 0 END) AS apprentice_records,\n    SUM(CASE WHEN contract_type_code = 55 THEN 1 ELSE 0 END) * 1.0 / COUNT(*) AS apprentice_share\nFROM rais_jobs\nWHERE active_dec31 = 1\nGROUP BY age_band_code\nORDER BY age_band_code"
+     "sql": "SELECT\n    age_band_code,\n    CASE age_band_code\n        WHEN 1 THEN '10 to 14'\n        WHEN 2 THEN '15 to 17'\n        WHEN 3 THEN '18 to 24'\n        WHEN 4 THEN '25 to 29'\n        WHEN 5 THEN '30 to 39'\n        WHEN 6 THEN '40 to 49'\n        WHEN 7 THEN '50 to 64'\n        WHEN 8 THEN '65 or more'\n        WHEN 99 THEN 'ignored'\n    END AS age_band_label,\n    COUNT(*) AS active_jobs,\n    COUNT(*) FILTER (contract_type_code = 55) AS apprenticeship_jobs,\n    100.0 * COUNT(*) FILTER (contract_type_code = 55) / COUNT(*) AS apprenticeship_pct\nFROM rais_jobs\nWHERE active_dec31 = 1\nGROUP BY age_band_code\nORDER BY age_band_code;"
     },
     "error": null
    },
    {
     "tool": "submit",
     "arguments": {
-     "sql": "SELECT\n    age_band_code,\n    CASE age_band_code\n        WHEN 1 THEN '10 to 14'\n        WHEN 2 THEN '15 to 17'\n        WHEN 3 THEN '18 to 24'\n        WHEN 4 THEN '25 to 29'\n        WHEN 5 THEN '30 to 39'\n        WHEN 6 THEN '40 to 49'\n        WHEN 7 THEN '50 to 64'\n        WHEN 8 THEN '65 or more'\n        WHEN 99 THEN 'ignored'\n    END AS age_band_label,\n    COUNT(*) AS active_records,\n    SUM(CASE WHEN contract_type_code = 55 THEN 1 ELSE 0 END) AS apprentice_records,\n    SUM(CASE WHEN contract_type_code = 55 THEN 1 ELSE 0 END) * 1.0 / COUNT(*) AS apprentice_share\nFROM rais_jobs\nWHERE active_dec31 = 1\nGROUP BY age_band_code\nORDER BY age_band_code",
-     "answer": "Filtered rais_jobs to jobs active on Dec 31, 2025 (active_dec31 = 1), grouped by age_band_code, counted all active records and those with contract_type_code = 55 (apprentice), and computed the share as apprentices divided by active records, keeping code 99 (ignored) as its own row. Apprenticeships are overwhelmingly concentrated in the youngest bands: about 97.8% of active records at ages 10–14 (10,635 of 10,869) and 61.9% at ages 15–17 (271,512 of 438,852), falling to 5.0% at ages 18–24 and under 0.04% in all older bands; the 299 ignored-band records include no apprentices."
+     "answer": "Filtered rais_jobs to active_dec31 = 1 (jobs active on the reference date) and grouped by age_band_code, counting all records and those with contract_type_code = 55 (apprentice), computing the apprenticeship share as a percentage. The result has one row per age band (code, label, active job count, apprenticeship count, percentage), including the unknown/ignored band (code 99), sorted ascending by code.",
+     "sql": "SELECT\n    age_band_code,\n    CASE age_band_code\n        WHEN 1 THEN '10 to 14'\n        WHEN 2 THEN '15 to 17'\n        WHEN 3 THEN '18 to 24'\n        WHEN 4 THEN '25 to 29'\n        WHEN 5 THEN '30 to 39'\n        WHEN 6 THEN '40 to 49'\n        WHEN 7 THEN '50 to 64'\n        WHEN 8 THEN '65 or more'\n        WHEN 99 THEN 'ignored'\n    END AS age_band_label,\n    COUNT(*) AS active_jobs,\n    COUNT(*) FILTER (contract_type_code = 55) AS apprenticeship_jobs,\n    100.0 * COUNT(*) FILTER (contract_type_code = 55) / COUNT(*) AS apprenticeship_pct\nFROM rais_jobs\nWHERE active_dec31 = 1\nGROUP BY age_band_code\nORDER BY age_band_code;"
     },
     "error": null
    }
   ],
-  "sql": "SELECT\n    age_band_code,\n    CASE age_band_code\n        WHEN 1 THEN '10 to 14'\n        WHEN 2 THEN '15 to 17'\n        WHEN 3 THEN '18 to 24'\n        WHEN 4 THEN '25 to 29'\n        WHEN 5 THEN '30 to 39'\n        WHEN 6 THEN '40 to 49'\n        WHEN 7 THEN '50 to 64'\n        WHEN 8 THEN '65 or more'\n        WHEN 99 THEN 'ignored'\n    END AS age_band_label,\n    COUNT(*) AS active_records,\n    SUM(CASE WHEN contract_type_code = 55 THEN 1 ELSE 0 END) AS apprentice_records,\n    SUM(CASE WHEN contract_type_code = 55 THEN 1 ELSE 0 END) * 1.0 / COUNT(*) AS apprentice_share\nFROM rais_jobs\nWHERE active_dec31 = 1\nGROUP BY age_band_code\nORDER BY age_band_code",
-  "answer": "Filtered rais_jobs to jobs active on Dec 31, 2025 (active_dec31 = 1), grouped by age_band_code, counted all active records and those with contract_type_code = 55 (apprentice), and computed the share as apprentices divided by active records, keeping code 99 (ignored) as its own row. Apprenticeships are overwhelmingly concentrated in the youngest bands: about 97.8% of active records at ages 10–14 (10,635 of 10,869) and 61.9% at ages 15–17 (271,512 of 438,852), falling to 5.0% at ages 18–24 and under 0.04% in all older bands; the 299 ignored-band records include no apprentices.",
+  "sql": "SELECT\n    age_band_code,\n    CASE age_band_code\n        WHEN 1 THEN '10 to 14'\n        WHEN 2 THEN '15 to 17'\n        WHEN 3 THEN '18 to 24'\n        WHEN 4 THEN '25 to 29'\n        WHEN 5 THEN '30 to 39'\n        WHEN 6 THEN '40 to 49'\n        WHEN 7 THEN '50 to 64'\n        WHEN 8 THEN '65 or more'\n        WHEN 99 THEN 'ignored'\n    END AS age_band_label,\n    COUNT(*) AS active_jobs,\n    COUNT(*) FILTER (contract_type_code = 55) AS apprenticeship_jobs,\n    100.0 * COUNT(*) FILTER (contract_type_code = 55) / COUNT(*) AS apprenticeship_pct\nFROM rais_jobs\nWHERE active_dec31 = 1\nGROUP BY age_band_code\nORDER BY age_band_code;",
+  "answer": "Filtered rais_jobs to active_dec31 = 1 (jobs active on the reference date) and grouped by age_band_code, counting all records and those with contract_type_code = 55 (apprentice), computing the apprenticeship share as a percentage. The result has one row per age band (code, label, active job count, apprenticeship count, percentage), including the unknown/ignored band (code 99), sorted ascending by code.",
   "columns": [
    "age_band_code",
    "age_band_label",
-   "active_records",
-   "apprentice_records",
-   "apprentice_share"
+   "active_jobs",
+   "apprenticeship_jobs",
+   "apprenticeship_pct"
   ],
   "rows": [
    [
@@ -25788,56 +25788,56 @@
     "10 to 14",
     10869,
     10635,
-    0.978471
+    97.847088
    ],
    [
     2,
     "15 to 17",
     438852,
     271512,
-    0.618687
+    61.868694
    ],
    [
     3,
     "18 to 24",
     7626069,
     378152,
-    0.049587
+    4.958675
    ],
    [
     4,
     "25 to 29",
     7710031,
     2672,
-    0.000347
+    0.034656
    ],
    [
     5,
     "30 to 39",
     15868702,
     737,
-    4.6e-05
+    0.004644
    ],
    [
     6,
     "40 to 49",
     15438627,
     303,
-    2e-05
+    0.001963
    ],
    [
     7,
     "50 to 64",
     12011520,
     142,
-    1.2e-05
+    0.001182
    ],
    [
     8,
     "65 or more",
     1586801,
     11,
-    7e-06
+    0.000693
    ],
    [
     99,
@@ -25848,7 +25848,7 @@
    ]
   ],
   "error": null,
-  "seconds": 30.6
+  "seconds": 29.1
  },
  {
   "id": "KS1",
@@ -25870,27 +25870,34 @@
    {
     "tool": "query",
     "arguments": {
-     "sql": "SELECT\n    age_band_code,\n    CASE age_band_code\n        WHEN 1 THEN '10 to 14'\n        WHEN 2 THEN '15 to 17'\n        WHEN 3 THEN '18 to 24'\n        WHEN 4 THEN '25 to 29'\n        WHEN 5 THEN '30 to 39'\n        WHEN 6 THEN '40 to 49'\n        WHEN 7 THEN '50 to 64'\n        WHEN 8 THEN '65 or more'\n        WHEN 99 THEN 'ignored'\n    END AS age_band_label,\n    COUNT(*) AS active_jobs,\n    SUM(CASE WHEN contract_type_code = 55 THEN 1 ELSE 0 END) AS apprentice_jobs,\n    SUM(CASE WHEN contract_type_code = 55 THEN 1 ELSE 0 END) * 1.0 / COUNT(*) AS apprentice_share\nFROM rais_jobs\nWHERE active_dec31 = 1\nGROUP BY age_band_code\nORDER BY age_band_code;"
+     "sql": "SELECT age_band_code, COUNT(*) AS n\nFROM rais_jobs\nWHERE active_dec31 = 1\nGROUP BY age_band_code\nORDER BY age_band_code"
+    },
+    "error": null
+   },
+   {
+    "tool": "query",
+    "arguments": {
+     "sql": "SELECT\n    age_band_code,\n    CASE age_band_code\n        WHEN 1 THEN '10 to 14'\n        WHEN 2 THEN '15 to 17'\n        WHEN 3 THEN '18 to 24'\n        WHEN 4 THEN '25 to 29'\n        WHEN 5 THEN '30 to 39'\n        WHEN 6 THEN '40 to 49'\n        WHEN 7 THEN '50 to 64'\n        WHEN 8 THEN '65 or more'\n        WHEN 99 THEN 'ignored'\n    END AS age_band_label,\n    COUNT(*) AS active_jobs,\n    COUNT(*) FILTER (contract_type_code = 55) AS apprentice_jobs,\n    COUNT(*) FILTER (contract_type_code = 55) * 100.0 / COUNT(*) AS apprenticeship_pct\nFROM rais_jobs\nWHERE active_dec31 = 1\nGROUP BY age_band_code\nORDER BY age_band_code"
     },
     "error": null
    },
    {
     "tool": "submit",
     "arguments": {
-     "sql": "SELECT\n    age_band_code,\n    CASE age_band_code\n        WHEN 1 THEN '10 to 14'\n        WHEN 2 THEN '15 to 17'\n        WHEN 3 THEN '18 to 24'\n        WHEN 4 THEN '25 to 29'\n        WHEN 5 THEN '30 to 39'\n        WHEN 6 THEN '40 to 49'\n        WHEN 7 THEN '50 to 64'\n        WHEN 8 THEN '65 or more'\n        WHEN 99 THEN 'ignored'\n    END AS age_band_label,\n    COUNT(*) AS active_jobs,\n    SUM(CASE WHEN contract_type_code = 55 THEN 1 ELSE 0 END) AS apprentice_jobs,\n    SUM(CASE WHEN contract_type_code = 55 THEN 1 ELSE 0 END) * 1.0 / COUNT(*) AS apprentice_share\nFROM rais_jobs\nWHERE active_dec31 = 1\nGROUP BY age_band_code\nORDER BY age_band_code;",
-     "answer": "Filtered rais_jobs to records active on December 31, 2025 (active_dec31 = 1), grouped by age_band_code, and counted all active records and those with contract_type_code = 55 (apprentice), computing the share as apprentice_jobs / active_jobs; code 99 (ignored) is kept as its own row. Apprenticeships dominate the youngest bands: 97.8% of active records at ages 10–14 (10,635 of 10,869) and 61.9% at ages 15–17 (271,512 of 438,852), then 5.0% at 18–24, becoming negligible (well under 0.1%) from age 25 onward, with 299 active records in the ignored band (0 apprentices)."
+     "answer": "Filtered rais_jobs to jobs active on the reference date (active_dec31 = 1), grouped by age_band_code (code 99 \"ignored\" kept as the unknown group), counted all jobs and apprenticeship contracts (contract_type_code = 55), and computed apprentices as a percentage of active jobs per band, sorted by code. Apprenticeships are 97.85% of jobs at ages 10–14, 61.87% at 15–17, 4.96% at 18–24, and near zero in older bands, including a separate row for the 299 records with unknown age band.",
+     "sql": "SELECT\n    age_band_code,\n    CASE age_band_code\n        WHEN 1 THEN '10 to 14'\n        WHEN 2 THEN '15 to 17'\n        WHEN 3 THEN '18 to 24'\n        WHEN 4 THEN '25 to 29'\n        WHEN 5 THEN '30 to 39'\n        WHEN 6 THEN '40 to 49'\n        WHEN 7 THEN '50 to 64'\n        WHEN 8 THEN '65 or more'\n        WHEN 99 THEN 'ignored'\n    END AS age_band_label,\n    COUNT(*) AS active_jobs,\n    COUNT(*) FILTER (contract_type_code = 55) AS apprentice_jobs,\n    COUNT(*) FILTER (contract_type_code = 55) * 100.0 / COUNT(*) AS apprenticeship_pct\nFROM rais_jobs\nWHERE active_dec31 = 1\nGROUP BY age_band_code\nORDER BY age_band_code"
     },
     "error": null
    }
   ],
-  "sql": "SELECT\n    age_band_code,\n    CASE age_band_code\n        WHEN 1 THEN '10 to 14'\n        WHEN 2 THEN '15 to 17'\n        WHEN 3 THEN '18 to 24'\n        WHEN 4 THEN '25 to 29'\n        WHEN 5 THEN '30 to 39'\n        WHEN 6 THEN '40 to 49'\n        WHEN 7 THEN '50 to 64'\n        WHEN 8 THEN '65 or more'\n        WHEN 99 THEN 'ignored'\n    END AS age_band_label,\n    COUNT(*) AS active_jobs,\n    SUM(CASE WHEN contract_type_code = 55 THEN 1 ELSE 0 END) AS apprentice_jobs,\n    SUM(CASE WHEN contract_type_code = 55 THEN 1 ELSE 0 END) * 1.0 / COUNT(*) AS apprentice_share\nFROM rais_jobs\nWHERE active_dec31 = 1\nGROUP BY age_band_code\nORDER BY age_band_code;",
-  "answer": "Filtered rais_jobs to records active on December 31, 2025 (active_dec31 = 1), grouped by age_band_code, and counted all active records and those with contract_type_code = 55 (apprentice), computing the share as apprentice_jobs / active_jobs; code 99 (ignored) is kept as its own row. Apprenticeships dominate the youngest bands: 97.8% of active records at ages 10–14 (10,635 of 10,869) and 61.9% at ages 15–17 (271,512 of 438,852), then 5.0% at 18–24, becoming negligible (well under 0.1%) from age 25 onward, with 299 active records in the ignored band (0 apprentices).",
+  "sql": "SELECT\n    age_band_code,\n    CASE age_band_code\n        WHEN 1 THEN '10 to 14'\n        WHEN 2 THEN '15 to 17'\n        WHEN 3 THEN '18 to 24'\n        WHEN 4 THEN '25 to 29'\n        WHEN 5 THEN '30 to 39'\n        WHEN 6 THEN '40 to 49'\n        WHEN 7 THEN '50 to 64'\n        WHEN 8 THEN '65 or more'\n        WHEN 99 THEN 'ignored'\n    END AS age_band_label,\n    COUNT(*) AS active_jobs,\n    COUNT(*) FILTER (contract_type_code = 55) AS apprentice_jobs,\n    COUNT(*) FILTER (contract_type_code = 55) * 100.0 / COUNT(*) AS apprenticeship_pct\nFROM rais_jobs\nWHERE active_dec31 = 1\nGROUP BY age_band_code\nORDER BY age_band_code",
+  "answer": "Filtered rais_jobs to jobs active on the reference date (active_dec31 = 1), grouped by age_band_code (code 99 \"ignored\" kept as the unknown group), counted all jobs and apprenticeship contracts (contract_type_code = 55), and computed apprentices as a percentage of active jobs per band, sorted by code. Apprenticeships are 97.85% of jobs at ages 10–14, 61.87% at 15–17, 4.96% at 18–24, and near zero in older bands, including a separate row for the 299 records with unknown age band.",
   "columns": [
    "age_band_code",
    "age_band_label",
    "active_jobs",
    "apprentice_jobs",
-   "apprentice_share"
+   "apprenticeship_pct"
   ],
   "rows": [
    [
@@ -25898,56 +25905,56 @@
     "10 to 14",
     10869,
     10635,
-    0.978471
+    97.847088
    ],
    [
     2,
     "15 to 17",
     438852,
     271512,
-    0.618687
+    61.868694
    ],
    [
     3,
     "18 to 24",
     7626069,
     378152,
-    0.049587
+    4.958675
    ],
    [
     4,
     "25 to 29",
     7710031,
     2672,
-    0.000347
+    0.034656
    ],
    [
     5,
     "30 to 39",
     15868702,
     737,
-    4.6e-05
+    0.004644
    ],
    [
     6,
     "40 to 49",
     15438627,
     303,
-    2e-05
+    0.001963
    ],
    [
     7,
     "50 to 64",
     12011520,
     142,
-    1.2e-05
+    0.001182
    ],
    [
     8,
     "65 or more",
     1586801,
     11,
-    7e-06
+    0.000693
    ],
    [
     99,
@@ -25958,7 +25965,7 @@
    ]
   ],
   "error": null,
-  "seconds": 40.7
+  "seconds": 30.9
  },
  {
   "id": "KS1",
@@ -25980,34 +25987,27 @@
    {
     "tool": "query",
     "arguments": {
-     "sql": "SELECT DISTINCT age_band_code FROM rais_jobs ORDER BY age_band_code"
-    },
-    "error": null
-   },
-   {
-    "tool": "query",
-    "arguments": {
-     "sql": "SELECT\n  age_band_code,\n  CASE age_band_code\n    WHEN 1 THEN '10 to 14'\n    WHEN 2 THEN '15 to 17'\n    WHEN 3 THEN '18 to 24'\n    WHEN 4 THEN '25 to 29'\n    WHEN 5 THEN '30 to 39'\n    WHEN 6 THEN '40 to 49'\n    WHEN 7 THEN '50 to 64'\n    WHEN 8 THEN '65 or more'\n    WHEN 99 THEN 'ignored'\n  END AS age_band_label,\n  COUNT(*) AS active_jobs,\n  COUNT(*) FILTER (contract_type_code = 55) AS apprentice_jobs,\n  COUNT(*) FILTER (contract_type_code = 55) * 1.0 / COUNT(*) AS apprentice_share\nFROM rais_jobs\nWHERE active_dec31 = 1\nGROUP BY age_band_code\nORDER BY age_band_code"
+     "sql": "SELECT\n    age_band_code,\n    CASE age_band_code\n        WHEN 1 THEN '10 to 14'\n        WHEN 2 THEN '15 to 17'\n        WHEN 3 THEN '18 to 24'\n        WHEN 4 THEN '25 to 29'\n        WHEN 5 THEN '30 to 39'\n        WHEN 6 THEN '40 to 49'\n        WHEN 7 THEN '50 to 64'\n        WHEN 8 THEN '65 or more'\n        WHEN 99 THEN 'ignored'\n    END AS age_band_label,\n    COUNT(*) AS active_jobs,\n    COUNT(*) FILTER (contract_type_code = 55) AS apprenticeship_jobs,\n    100.0 * COUNT(*) FILTER (contract_type_code = 55) / COUNT(*) AS apprenticeship_pct\nFROM rais_jobs\nWHERE active_dec31 = 1\nGROUP BY age_band_code\nORDER BY age_band_code"
     },
     "error": null
    },
    {
     "tool": "submit",
     "arguments": {
-     "answer": "Filtered rais_jobs to jobs active on December 31, 2025 (active_dec31 = 1), grouped by age_band_code, counted all records and those with contract_type_code = 55 (apprentice), and computed the share as apprentices/total; labels were mapped from the documented codes. Apprenticeships are concentrated in the youngest bands: 97.8% of active jobs at ages 10–14 and 61.9% at 15–17, about 5.0% at 18–24, and near zero at older ages, with the 299 ignored (99) records having no apprentices.",
-     "sql": "SELECT\n  age_band_code,\n  CASE age_band_code\n    WHEN 1 THEN '10 to 14'\n    WHEN 2 THEN '15 to 17'\n    WHEN 3 THEN '18 to 24'\n    WHEN 4 THEN '25 to 29'\n    WHEN 5 THEN '30 to 39'\n    WHEN 6 THEN '40 to 49'\n    WHEN 7 THEN '50 to 64'\n    WHEN 8 THEN '65 or more'\n    WHEN 99 THEN 'ignored'\n  END AS age_band_label,\n  COUNT(*) AS active_jobs,\n  COUNT(*) FILTER (contract_type_code = 55) AS apprentice_jobs,\n  COUNT(*) FILTER (contract_type_code = 55) * 1.0 / COUNT(*) AS apprentice_share\nFROM rais_jobs\nWHERE active_dec31 = 1\nGROUP BY age_band_code\nORDER BY age_band_code"
+     "sql": "SELECT\n    age_band_code,\n    CASE age_band_code\n        WHEN 1 THEN '10 to 14'\n        WHEN 2 THEN '15 to 17'\n        WHEN 3 THEN '18 to 24'\n        WHEN 4 THEN '25 to 29'\n        WHEN 5 THEN '30 to 39'\n        WHEN 6 THEN '40 to 49'\n        WHEN 7 THEN '50 to 64'\n        WHEN 8 THEN '65 or more'\n        WHEN 99 THEN 'ignored'\n    END AS age_band_label,\n    COUNT(*) AS active_jobs,\n    COUNT(*) FILTER (contract_type_code = 55) AS apprenticeship_jobs,\n    100.0 * COUNT(*) FILTER (contract_type_code = 55) / COUNT(*) AS apprenticeship_pct\nFROM rais_jobs\nWHERE active_dec31 = 1\nGROUP BY age_band_code\nORDER BY age_band_code",
+     "answer": "From rais_jobs filtered to jobs active on the reference date (active_dec31 = 1), I grouped by age_band_code, counted all active records, counted apprenticeship contracts (contract_type_code = 55), and computed the percentage. Result: apprenticeships dominate the 10-14 band (10,635 of 10,869 active jobs, 97.85%) and the 15-17 band (271,512 of 438,852, 61.87%), then drop sharply (18-24: 4.96%; 25-29: 0.035%; older bands near zero). The unknown age group (code 99, 'ignored') appears as its own row with 299 active jobs and 0 apprenticeships (0.0%). Rows are sorted by age group code ascending."
     },
     "error": null
    }
   ],
-  "sql": "SELECT\n  age_band_code,\n  CASE age_band_code\n    WHEN 1 THEN '10 to 14'\n    WHEN 2 THEN '15 to 17'\n    WHEN 3 THEN '18 to 24'\n    WHEN 4 THEN '25 to 29'\n    WHEN 5 THEN '30 to 39'\n    WHEN 6 THEN '40 to 49'\n    WHEN 7 THEN '50 to 64'\n    WHEN 8 THEN '65 or more'\n    WHEN 99 THEN 'ignored'\n  END AS age_band_label,\n  COUNT(*) AS active_jobs,\n  COUNT(*) FILTER (contract_type_code = 55) AS apprentice_jobs,\n  COUNT(*) FILTER (contract_type_code = 55) * 1.0 / COUNT(*) AS apprentice_share\nFROM rais_jobs\nWHERE active_dec31 = 1\nGROUP BY age_band_code\nORDER BY age_band_code",
-  "answer": "Filtered rais_jobs to jobs active on December 31, 2025 (active_dec31 = 1), grouped by age_band_code, counted all records and those with contract_type_code = 55 (apprentice), and computed the share as apprentices/total; labels were mapped from the documented codes. Apprenticeships are concentrated in the youngest bands: 97.8% of active jobs at ages 10–14 and 61.9% at 15–17, about 5.0% at 18–24, and near zero at older ages, with the 299 ignored (99) records having no apprentices.",
+  "sql": "SELECT\n    age_band_code,\n    CASE age_band_code\n        WHEN 1 THEN '10 to 14'\n        WHEN 2 THEN '15 to 17'\n        WHEN 3 THEN '18 to 24'\n        WHEN 4 THEN '25 to 29'\n        WHEN 5 THEN '30 to 39'\n        WHEN 6 THEN '40 to 49'\n        WHEN 7 THEN '50 to 64'\n        WHEN 8 THEN '65 or more'\n        WHEN 99 THEN 'ignored'\n    END AS age_band_label,\n    COUNT(*) AS active_jobs,\n    COUNT(*) FILTER (contract_type_code = 55) AS apprenticeship_jobs,\n    100.0 * COUNT(*) FILTER (contract_type_code = 55) / COUNT(*) AS apprenticeship_pct\nFROM rais_jobs\nWHERE active_dec31 = 1\nGROUP BY age_band_code\nORDER BY age_band_code",
+  "answer": "From rais_jobs filtered to jobs active on the reference date (active_dec31 = 1), I grouped by age_band_code, counted all active records, counted apprenticeship contracts (contract_type_code = 55), and computed the percentage. Result: apprenticeships dominate the 10-14 band (10,635 of 10,869 active jobs, 97.85%) and the 15-17 band (271,512 of 438,852, 61.87%), then drop sharply (18-24: 4.96%; 25-29: 0.035%; older bands near zero). The unknown age group (code 99, 'ignored') appears as its own row with 299 active jobs and 0 apprenticeships (0.0%). Rows are sorted by age group code ascending.",
   "columns": [
    "age_band_code",
    "age_band_label",
    "active_jobs",
-   "apprentice_jobs",
-   "apprentice_share"
+   "apprenticeship_jobs",
+   "apprenticeship_pct"
   ],
   "rows": [
    [
@@ -26015,56 +26015,56 @@
     "10 to 14",
     10869,
     10635,
-    0.978471
+    97.847088
    ],
    [
     2,
     "15 to 17",
     438852,
     271512,
-    0.618687
+    61.868694
    ],
    [
     3,
     "18 to 24",
     7626069,
     378152,
-    0.049587
+    4.958675
    ],
    [
     4,
     "25 to 29",
     7710031,
     2672,
-    0.000347
+    0.034656
    ],
    [
     5,
     "30 to 39",
     15868702,
     737,
-    4.6e-05
+    0.004644
    ],
    [
     6,
     "40 to 49",
     15438627,
     303,
-    2e-05
+    0.001963
    ],
    [
     7,
     "50 to 64",
     12011520,
     142,
-    1.2e-05
+    0.001182
    ],
    [
     8,
     "65 or more",
     1586801,
     11,
-    7e-06
+    0.000693
    ],
    [
     99,
@@ -26075,7 +26075,7 @@
    ]
   ],
   "error": null,
-  "seconds": 38.1
+  "seconds": 28.4
  },
  {
   "id": "KS1",
@@ -26097,27 +26097,41 @@
    {
     "tool": "query",
     "arguments": {
-     "sql": "SELECT\n    age_band_code,\n    CASE age_band_code\n        WHEN 1 THEN '10 to 14'\n        WHEN 2 THEN '15 to 17'\n        WHEN 3 THEN '18 to 24'\n        WHEN 4 THEN '25 to 29'\n        WHEN 5 THEN '30 to 39'\n        WHEN 6 THEN '40 to 49'\n        WHEN 7 THEN '50 to 64'\n        WHEN 8 THEN '65 or more'\n        WHEN 99 THEN 'ignored'\n    END AS age_band_label,\n    COUNT(*) AS active_records,\n    SUM(CASE WHEN contract_type_code = 55 THEN 1 ELSE 0 END) AS apprenticeship_records,\n    SUM(CASE WHEN contract_type_code = 55 THEN 1 ELSE 0 END) / COUNT(*) AS apprentice_share\nFROM rais_jobs\nWHERE active_dec31 = 1\nGROUP BY age_band_code\nORDER BY age_band_code;"
+     "sql": "SELECT age_band_code, COUNT(*) AS n FROM rais_jobs WHERE active_dec31 = 1 GROUP BY age_band_code ORDER BY age_band_code"
+    },
+    "error": null
+   },
+   {
+    "tool": "query",
+    "arguments": {
+     "sql": "SELECT COUNT(*) AS total_active, COUNT(*) FILTER (contract_type_code = 55) AS apprentices FROM rais_jobs WHERE active_dec31 = 1"
+    },
+    "error": null
+   },
+   {
+    "tool": "query",
+    "arguments": {
+     "sql": "SELECT\n    age_band_code,\n    CASE age_band_code\n        WHEN 1 THEN '10 to 14'\n        WHEN 2 THEN '15 to 17'\n        WHEN 3 THEN '18 to 24'\n        WHEN 4 THEN '25 to 29'\n        WHEN 5 THEN '30 to 39'\n        WHEN 6 THEN '40 to 49'\n        WHEN 7 THEN '50 to 64'\n        WHEN 8 THEN '65 or more'\n        WHEN 99 THEN 'ignored'\n    END AS age_band_label,\n    COUNT(*) AS active_jobs,\n    COUNT(*) FILTER (contract_type_code = 55) AS apprenticeship_jobs,\n    100.0 * COUNT(*) FILTER (contract_type_code = 55) / COUNT(*) AS apprenticeship_pct\nFROM rais_jobs\nWHERE active_dec31 = 1\nGROUP BY age_band_code\nORDER BY age_band_code ASC"
     },
     "error": null
    },
    {
     "tool": "submit",
     "arguments": {
-     "sql": "SELECT\n    age_band_code,\n    CASE age_band_code\n        WHEN 1 THEN '10 to 14'\n        WHEN 2 THEN '15 to 17'\n        WHEN 3 THEN '18 to 24'\n        WHEN 4 THEN '25 to 29'\n        WHEN 5 THEN '30 to 39'\n        WHEN 6 THEN '40 to 49'\n        WHEN 7 THEN '50 to 64'\n        WHEN 8 THEN '65 or more'\n        WHEN 99 THEN 'ignored'\n    END AS age_band_label,\n    COUNT(*) AS active_records,\n    SUM(CASE WHEN contract_type_code = 55 THEN 1 ELSE 0 END) AS apprenticeship_records,\n    SUM(CASE WHEN contract_type_code = 55 THEN 1 ELSE 0 END) / COUNT(*) AS apprentice_share\nFROM rais_jobs\nWHERE active_dec31 = 1\nGROUP BY age_band_code\nORDER BY age_band_code;",
-     "answer": "Filtered rais_jobs to active_dec31 = 1 (jobs active on December 31, 2025) and grouped by age_band_code, counting all records, those with contract_type_code = 55 (apprentice), and computing the share as apprentices/active. Apprenticeships dominate the youngest bands — 97.8% of active records at ages 10–14 (10,635 of 10,869) and 61.9% at ages 15–17 (271,512 of 438,852) — then drop to about 5.0% at 18–24 and become negligible at 25+; the ignored band (99) has 299 active records with 0 apprentices."
+     "answer": "Filtered rais_jobs to jobs active on the reference date (active_dec31 = 1), grouped by age_band_code (including code 99 for unknown age), counted all records and those with apprenticeship contracts (contract_type_code = 55), and computed the apprenticeship share as 100 * apprentices / total per band. Apprenticeships are concentrated in the youngest bands: 97.85% of jobs aged 10-14 and 61.87% of jobs aged 15-17, versus under 5% in the 18-24 band and near zero in older bands; the 299 unknown-age (code 99) active records include no apprenticeships.",
+     "sql": "SELECT\n    age_band_code,\n    CASE age_band_code\n        WHEN 1 THEN '10 to 14'\n        WHEN 2 THEN '15 to 17'\n        WHEN 3 THEN '18 to 24'\n        WHEN 4 THEN '25 to 29'\n        WHEN 5 THEN '30 to 39'\n        WHEN 6 THEN '40 to 49'\n        WHEN 7 THEN '50 to 64'\n        WHEN 8 THEN '65 or more'\n        WHEN 99 THEN 'ignored'\n    END AS age_band_label,\n    COUNT(*) AS active_jobs,\n    COUNT(*) FILTER (contract_type_code = 55) AS apprenticeship_jobs,\n    100.0 * COUNT(*) FILTER (contract_type_code = 55) / COUNT(*) AS apprenticeship_pct\nFROM rais_jobs\nWHERE active_dec31 = 1\nGROUP BY age_band_code\nORDER BY age_band_code ASC"
     },
     "error": null
    }
   ],
-  "sql": "SELECT\n    age_band_code,\n    CASE age_band_code\n        WHEN 1 THEN '10 to 14'\n        WHEN 2 THEN '15 to 17'\n        WHEN 3 THEN '18 to 24'\n        WHEN 4 THEN '25 to 29'\n        WHEN 5 THEN '30 to 39'\n        WHEN 6 THEN '40 to 49'\n        WHEN 7 THEN '50 to 64'\n        WHEN 8 THEN '65 or more'\n        WHEN 99 THEN 'ignored'\n    END AS age_band_label,\n    COUNT(*) AS active_records,\n    SUM(CASE WHEN contract_type_code = 55 THEN 1 ELSE 0 END) AS apprenticeship_records,\n    SUM(CASE WHEN contract_type_code = 55 THEN 1 ELSE 0 END) / COUNT(*) AS apprentice_share\nFROM rais_jobs\nWHERE active_dec31 = 1\nGROUP BY age_band_code\nORDER BY age_band_code;",
-  "answer": "Filtered rais_jobs to active_dec31 = 1 (jobs active on December 31, 2025) and grouped by age_band_code, counting all records, those with contract_type_code = 55 (apprentice), and computing the share as apprentices/active. Apprenticeships dominate the youngest bands — 97.8% of active records at ages 10–14 (10,635 of 10,869) and 61.9% at ages 15–17 (271,512 of 438,852) — then drop to about 5.0% at 18–24 and become negligible at 25+; the ignored band (99) has 299 active records with 0 apprentices.",
+  "sql": "SELECT\n    age_band_code,\n    CASE age_band_code\n        WHEN 1 THEN '10 to 14'\n        WHEN 2 THEN '15 to 17'\n        WHEN 3 THEN '18 to 24'\n        WHEN 4 THEN '25 to 29'\n        WHEN 5 THEN '30 to 39'\n        WHEN 6 THEN '40 to 49'\n        WHEN 7 THEN '50 to 64'\n        WHEN 8 THEN '65 or more'\n        WHEN 99 THEN 'ignored'\n    END AS age_band_label,\n    COUNT(*) AS active_jobs,\n    COUNT(*) FILTER (contract_type_code = 55) AS apprenticeship_jobs,\n    100.0 * COUNT(*) FILTER (contract_type_code = 55) / COUNT(*) AS apprenticeship_pct\nFROM rais_jobs\nWHERE active_dec31 = 1\nGROUP BY age_band_code\nORDER BY age_band_code ASC",
+  "answer": "Filtered rais_jobs to jobs active on the reference date (active_dec31 = 1), grouped by age_band_code (including code 99 for unknown age), counted all records and those with apprenticeship contracts (contract_type_code = 55), and computed the apprenticeship share as 100 * apprentices / total per band. Apprenticeships are concentrated in the youngest bands: 97.85% of jobs aged 10-14 and 61.87% of jobs aged 15-17, versus under 5% in the 18-24 band and near zero in older bands; the 299 unknown-age (code 99) active records include no apprenticeships.",
   "columns": [
    "age_band_code",
    "age_band_label",
-   "active_records",
-   "apprenticeship_records",
-   "apprentice_share"
+   "active_jobs",
+   "apprenticeship_jobs",
+   "apprenticeship_pct"
   ],
   "rows": [
    [
@@ -26125,56 +26139,56 @@
     "10 to 14",
     10869,
     10635,
-    0.978471
+    97.847088
    ],
    [
     2,
     "15 to 17",
     438852,
     271512,
-    0.618687
+    61.868694
    ],
    [
     3,
     "18 to 24",
     7626069,
     378152,
-    0.049587
+    4.958675
    ],
    [
     4,
     "25 to 29",
     7710031,
     2672,
-    0.000347
+    0.034656
    ],
    [
     5,
     "30 to 39",
     15868702,
     737,
-    4.6e-05
+    0.004644
    ],
    [
     6,
     "40 to 49",
     15438627,
     303,
-    2e-05
+    0.001963
    ],
    [
     7,
     "50 to 64",
     12011520,
     142,
-    1.2e-05
+    0.001182
    ],
    [
     8,
     "65 or more",
     1586801,
     11,
-    7e-06
+    0.000693
    ],
    [
     99,
@@ -26185,7 +26199,7 @@
    ]
   ],
   "error": null,
-  "seconds": 25.7
+  "seconds": 38.5
  },
  {
   "id": "KS1",
@@ -26207,27 +26221,27 @@
    {
     "tool": "query",
     "arguments": {
-     "sql": "SELECT\n  age_band_code,\n  CASE age_band_code\n    WHEN 1 THEN '10 to 14'\n    WHEN 2 THEN '15 to 17'\n    WHEN 3 THEN '18 to 24'\n    WHEN 4 THEN '25 to 29'\n    WHEN 5 THEN '30 to 39'\n    WHEN 6 THEN '40 to 49'\n    WHEN 7 THEN '50 to 64'\n    WHEN 8 THEN '65 or more'\n    WHEN 99 THEN 'ignored'\n  END AS age_band_label,\n  COUNT(*) AS active_jobs,\n  SUM(CASE WHEN contract_type_code = 55 THEN 1 ELSE 0 END) AS apprentice_jobs,\n  SUM(CASE WHEN contract_type_code = 55 THEN 1 ELSE 0 END) / COUNT(*) AS apprentice_share\nFROM rais_jobs\nWHERE active_dec31 = 1\nGROUP BY age_band_code\nORDER BY age_band_code;"
+     "sql": "SELECT\n  age_band_code,\n  CASE age_band_code\n    WHEN 1 THEN '10 to 14'\n    WHEN 2 THEN '15 to 17'\n    WHEN 3 THEN '18 to 24'\n    WHEN 4 THEN '25 to 29'\n    WHEN 5 THEN '30 to 39'\n    WHEN 6 THEN '40 to 49'\n    WHEN 7 THEN '50 to 64'\n    WHEN 8 THEN '65 or more'\n    WHEN 99 THEN 'ignored'\n    ELSE 'other'\n  END AS age_band_label,\n  COUNT(*) AS active_jobs,\n  SUM(CASE WHEN contract_type_code = 55 THEN 1 ELSE 0 END) AS apprenticeship_jobs,\n  100.0 * SUM(CASE WHEN contract_type_code = 55 THEN 1 ELSE 0 END) / COUNT(*) AS apprenticeship_pct\nFROM rais_jobs\nWHERE active_dec31 = 1\nGROUP BY age_band_code\nORDER BY age_band_code"
     },
     "error": null
    },
    {
     "tool": "submit",
     "arguments": {
-     "answer": "Filtered rais_jobs to records active on December 31, 2025 (active_dec31 = 1), grouped by age_band_code, counted all records and those with contract_type_code = 55 (apprentice), and computed the share. Apprenticeships are overwhelmingly found among the young: 97.85% of active records for ages 10-14, 61.87% for 15-17, 4.96% for 18-24, and near zero at older ages; the ignored band (99) has 299 active records and no apprentices.",
-     "sql": "SELECT\n  age_band_code,\n  CASE age_band_code\n    WHEN 1 THEN '10 to 14'\n    WHEN 2 THEN '15 to 17'\n    WHEN 3 THEN '18 to 24'\n    WHEN 4 THEN '25 to 29'\n    WHEN 5 THEN '30 to 39'\n    WHEN 6 THEN '40 to 49'\n    WHEN 7 THEN '50 to 64'\n    WHEN 8 THEN '65 or more'\n    WHEN 99 THEN 'ignored'\n  END AS age_band_label,\n  COUNT(*) AS active_jobs,\n  SUM(CASE WHEN contract_type_code = 55 THEN 1 ELSE 0 END) AS apprentice_jobs,\n  SUM(CASE WHEN contract_type_code = 55 THEN 1 ELSE 0 END) / COUNT(*) AS apprentice_share\nFROM rais_jobs\nWHERE active_dec31 = 1\nGROUP BY age_band_code\nORDER BY age_band_code;"
+     "answer": "Filtered rais_jobs to jobs active on December 31 (active_dec31 = 1), grouped by age_band_code, counted all active jobs and those with contract_type_code = 55 (apprentice), and computed apprenticeships as a percentage of active jobs per band (unrounded). Results: 10–14: 10,869 active / 10,635 apprentices (97.85%); 15–17: 438,852 / 271,512 (61.87%); 18–24: 7,626,069 / 378,152 (4.96%); older bands near 0%; the unknown band (99, \"ignored\") is included as a separate row with 299 active jobs and 0 apprenticeships.",
+     "sql": "SELECT\n  age_band_code,\n  CASE age_band_code\n    WHEN 1 THEN '10 to 14'\n    WHEN 2 THEN '15 to 17'\n    WHEN 3 THEN '18 to 24'\n    WHEN 4 THEN '25 to 29'\n    WHEN 5 THEN '30 to 39'\n    WHEN 6 THEN '40 to 49'\n    WHEN 7 THEN '50 to 64'\n    WHEN 8 THEN '65 or more'\n    WHEN 99 THEN 'ignored'\n    ELSE 'other'\n  END AS age_band_label,\n  COUNT(*) AS active_jobs,\n  SUM(CASE WHEN contract_type_code = 55 THEN 1 ELSE 0 END) AS apprenticeship_jobs,\n  100.0 * SUM(CASE WHEN contract_type_code = 55 THEN 1 ELSE 0 END) / COUNT(*) AS apprenticeship_pct\nFROM rais_jobs\nWHERE active_dec31 = 1\nGROUP BY age_band_code\nORDER BY age_band_code"
     },
     "error": null
    }
   ],
-  "sql": "SELECT\n  age_band_code,\n  CASE age_band_code\n    WHEN 1 THEN '10 to 14'\n    WHEN 2 THEN '15 to 17'\n    WHEN 3 THEN '18 to 24'\n    WHEN 4 THEN '25 to 29'\n    WHEN 5 THEN '30 to 39'\n    WHEN 6 THEN '40 to 49'\n    WHEN 7 THEN '50 to 64'\n    WHEN 8 THEN '65 or more'\n    WHEN 99 THEN 'ignored'\n  END AS age_band_label,\n  COUNT(*) AS active_jobs,\n  SUM(CASE WHEN contract_type_code = 55 THEN 1 ELSE 0 END) AS apprentice_jobs,\n  SUM(CASE WHEN contract_type_code = 55 THEN 1 ELSE 0 END) / COUNT(*) AS apprentice_share\nFROM rais_jobs\nWHERE active_dec31 = 1\nGROUP BY age_band_code\nORDER BY age_band_code;",
-  "answer": "Filtered rais_jobs to records active on December 31, 2025 (active_dec31 = 1), grouped by age_band_code, counted all records and those with contract_type_code = 55 (apprentice), and computed the share. Apprenticeships are overwhelmingly found among the young: 97.85% of active records for ages 10-14, 61.87% for 15-17, 4.96% for 18-24, and near zero at older ages; the ignored band (99) has 299 active records and no apprentices.",
+  "sql": "SELECT\n  age_band_code,\n  CASE age_band_code\n    WHEN 1 THEN '10 to 14'\n    WHEN 2 THEN '15 to 17'\n    WHEN 3 THEN '18 to 24'\n    WHEN 4 THEN '25 to 29'\n    WHEN 5 THEN '30 to 39'\n    WHEN 6 THEN '40 to 49'\n    WHEN 7 THEN '50 to 64'\n    WHEN 8 THEN '65 or more'\n    WHEN 99 THEN 'ignored'\n    ELSE 'other'\n  END AS age_band_label,\n  COUNT(*) AS active_jobs,\n  SUM(CASE WHEN contract_type_code = 55 THEN 1 ELSE 0 END) AS apprenticeship_jobs,\n  100.0 * SUM(CASE WHEN contract_type_code = 55 THEN 1 ELSE 0 END) / COUNT(*) AS apprenticeship_pct\nFROM rais_jobs\nWHERE active_dec31 = 1\nGROUP BY age_band_code\nORDER BY age_band_code",
+  "answer": "Filtered rais_jobs to jobs active on December 31 (active_dec31 = 1), grouped by age_band_code, counted all active jobs and those with contract_type_code = 55 (apprentice), and computed apprenticeships as a percentage of active jobs per band (unrounded). Results: 10–14: 10,869 active / 10,635 apprentices (97.85%); 15–17: 438,852 / 271,512 (61.87%); 18–24: 7,626,069 / 378,152 (4.96%); older bands near 0%; the unknown band (99, \"ignored\") is included as a separate row with 299 active jobs and 0 apprenticeships.",
   "columns": [
    "age_band_code",
    "age_band_label",
    "active_jobs",
-   "apprentice_jobs",
-   "apprentice_share"
+   "apprenticeship_jobs",
+   "apprenticeship_pct"
   ],
   "rows": [
    [
@@ -26235,56 +26249,56 @@
     "10 to 14",
     10869,
     10635,
-    0.978471
+    97.847088
    ],
    [
     2,
     "15 to 17",
     438852,
     271512,
-    0.618687
+    61.868694
    ],
    [
     3,
     "18 to 24",
     7626069,
     378152,
-    0.049587
+    4.958675
    ],
    [
     4,
     "25 to 29",
     7710031,
     2672,
-    0.000347
+    0.034656
    ],
    [
     5,
     "30 to 39",
     15868702,
     737,
-    4.6e-05
+    0.004644
    ],
    [
     6,
     "40 to 49",
     15438627,
     303,
-    2e-05
+    0.001963
    ],
    [
     7,
     "50 to 64",
     12011520,
     142,
-    1.2e-05
+    0.001182
    ],
    [
     8,
     "65 or more",
     1586801,
     11,
-    7e-06
+    0.000693
    ],
    [
     99,
@@ -26295,7 +26309,7 @@
    ]
   ],
   "error": null,
-  "seconds": 24.0
+  "seconds": 29.9
  },
  {
   "id": "KS1",
@@ -26317,27 +26331,27 @@
    {
     "tool": "query",
     "arguments": {
-     "sql": "SELECT\n  age_band_code,\n  CASE age_band_code\n    WHEN 1 THEN '10 to 14'\n    WHEN 2 THEN '15 to 17'\n    WHEN 3 THEN '18 to 24'\n    WHEN 4 THEN '25 to 29'\n    WHEN 5 THEN '30 to 39'\n    WHEN 6 THEN '40 to 49'\n    WHEN 7 THEN '50 to 64'\n    WHEN 8 THEN '65 or more'\n    WHEN 99 THEN 'ignored'\n  END AS age_band_label,\n  COUNT(*) AS active_records,\n  SUM(CASE WHEN contract_type_code = 55 THEN 1 ELSE 0 END) AS apprentice_records,\n  SUM(CASE WHEN contract_type_code = 55 THEN 1 ELSE 0 END) * 1.0 / COUNT(*) AS apprentice_share\nFROM rais_jobs\nWHERE active_dec31 = 1\nGROUP BY age_band_code\nORDER BY age_band_code;"
+     "sql": "SELECT\n  age_band_code,\n  CASE age_band_code\n    WHEN 1 THEN '10 to 14'\n    WHEN 2 THEN '15 to 17'\n    WHEN 3 THEN '18 to 24'\n    WHEN 4 THEN '25 to 29'\n    WHEN 5 THEN '30 to 39'\n    WHEN 6 THEN '40 to 49'\n    WHEN 7 THEN '50 to 64'\n    WHEN 8 THEN '65 or more'\n    WHEN 99 THEN 'ignored'\n    ELSE 'unknown'\n  END AS age_band_label,\n  COUNT(*) AS active_jobs,\n  COUNT(*) FILTER (WHERE contract_type_code = 55) AS apprenticeship_jobs,\n  100.0 * COUNT(*) FILTER (WHERE contract_type_code = 55) / COUNT(*) AS apprenticeship_pct\nFROM rais_jobs\nWHERE active_dec31 = 1\nGROUP BY age_band_code\nORDER BY age_band_code;"
     },
     "error": null
    },
    {
     "tool": "submit",
     "arguments": {
-     "answer": "I filtered rais_jobs to records with active_dec31 = 1, grouped by age_band_code (keeping code 99 'ignored' as its own row), counted all active records and those with contract_type_code = 55, and computed the apprentice share as apprentices divided by active records. Apprenticeships are concentrated in the young bands: about 97.8% of the 10–14 band and 61.9% of the 15–17 band, falling to ~5.0% at ages 18–24 and near zero from 25 onward; the 299 records with ignored age band contain no apprentices.",
-     "sql": "SELECT\n  age_band_code,\n  CASE age_band_code\n    WHEN 1 THEN '10 to 14'\n    WHEN 2 THEN '15 to 17'\n    WHEN 3 THEN '18 to 24'\n    WHEN 4 THEN '25 to 29'\n    WHEN 5 THEN '30 to 39'\n    WHEN 6 THEN '40 to 49'\n    WHEN 7 THEN '50 to 64'\n    WHEN 8 THEN '65 or more'\n    WHEN 99 THEN 'ignored'\n  END AS age_band_label,\n  COUNT(*) AS active_records,\n  SUM(CASE WHEN contract_type_code = 55 THEN 1 ELSE 0 END) AS apprentice_records,\n  SUM(CASE WHEN contract_type_code = 55 THEN 1 ELSE 0 END) * 1.0 / COUNT(*) AS apprentice_share\nFROM rais_jobs\nWHERE active_dec31 = 1\nGROUP BY age_band_code\nORDER BY age_band_code;"
+     "answer": "Filtered rais_jobs to jobs active on December 31 (active_dec31 = 1), grouped by age_band_code (including 99 = ignored as its own row), counted all active records and apprenticeship contracts (contract_type_code = 55), and computed apprentices as a percentage of active jobs per group. Apprenticeships are ~97.85% of active jobs aged 10-14 and ~61.87% aged 15-17, then drop sharply (4.96% at 18-24, near zero for older bands); the ignored group has 299 active jobs, none apprentices.",
+     "sql": "SELECT\n  age_band_code,\n  CASE age_band_code\n    WHEN 1 THEN '10 to 14'\n    WHEN 2 THEN '15 to 17'\n    WHEN 3 THEN '18 to 24'\n    WHEN 4 THEN '25 to 29'\n    WHEN 5 THEN '30 to 39'\n    WHEN 6 THEN '40 to 49'\n    WHEN 7 THEN '50 to 64'\n    WHEN 8 THEN '65 or more'\n    WHEN 99 THEN 'ignored'\n    ELSE 'unknown'\n  END AS age_band_label,\n  COUNT(*) AS active_jobs,\n  COUNT(*) FILTER (WHERE contract_type_code = 55) AS apprenticeship_jobs,\n  100.0 * COUNT(*) FILTER (WHERE contract_type_code = 55) / COUNT(*) AS apprenticeship_pct\nFROM rais_jobs\nWHERE active_dec31 = 1\nGROUP BY age_band_code\nORDER BY age_band_code;"
     },
     "error": null
    }
   ],
-  "sql": "SELECT\n  age_band_code,\n  CASE age_band_code\n    WHEN 1 THEN '10 to 14'\n    WHEN 2 THEN '15 to 17'\n    WHEN 3 THEN '18 to 24'\n    WHEN 4 THEN '25 to 29'\n    WHEN 5 THEN '30 to 39'\n    WHEN 6 THEN '40 to 49'\n    WHEN 7 THEN '50 to 64'\n    WHEN 8 THEN '65 or more'\n    WHEN 99 THEN 'ignored'\n  END AS age_band_label,\n  COUNT(*) AS active_records,\n  SUM(CASE WHEN contract_type_code = 55 THEN 1 ELSE 0 END) AS apprentice_records,\n  SUM(CASE WHEN contract_type_code = 55 THEN 1 ELSE 0 END) * 1.0 / COUNT(*) AS apprentice_share\nFROM rais_jobs\nWHERE active_dec31 = 1\nGROUP BY age_band_code\nORDER BY age_band_code;",
-  "answer": "I filtered rais_jobs to records with active_dec31 = 1, grouped by age_band_code (keeping code 99 'ignored' as its own row), counted all active records and those with contract_type_code = 55, and computed the apprentice share as apprentices divided by active records. Apprenticeships are concentrated in the young bands: about 97.8% of the 10–14 band and 61.9% of the 15–17 band, falling to ~5.0% at ages 18–24 and near zero from 25 onward; the 299 records with ignored age band contain no apprentices.",
+  "sql": "SELECT\n  age_band_code,\n  CASE age_band_code\n    WHEN 1 THEN '10 to 14'\n    WHEN 2 THEN '15 to 17'\n    WHEN 3 THEN '18 to 24'\n    WHEN 4 THEN '25 to 29'\n    WHEN 5 THEN '30 to 39'\n    WHEN 6 THEN '40 to 49'\n    WHEN 7 THEN '50 to 64'\n    WHEN 8 THEN '65 or more'\n    WHEN 99 THEN 'ignored'\n    ELSE 'unknown'\n  END AS age_band_label,\n  COUNT(*) AS active_jobs,\n  COUNT(*) FILTER (WHERE contract_type_code = 55) AS apprenticeship_jobs,\n  100.0 * COUNT(*) FILTER (WHERE contract_type_code = 55) / COUNT(*) AS apprenticeship_pct\nFROM rais_jobs\nWHERE active_dec31 = 1\nGROUP BY age_band_code\nORDER BY age_band_code;",
+  "answer": "Filtered rais_jobs to jobs active on December 31 (active_dec31 = 1), grouped by age_band_code (including 99 = ignored as its own row), counted all active records and apprenticeship contracts (contract_type_code = 55), and computed apprentices as a percentage of active jobs per group. Apprenticeships are ~97.85% of active jobs aged 10-14 and ~61.87% aged 15-17, then drop sharply (4.96% at 18-24, near zero for older bands); the ignored group has 299 active jobs, none apprentices.",
   "columns": [
    "age_band_code",
    "age_band_label",
-   "active_records",
-   "apprentice_records",
-   "apprentice_share"
+   "active_jobs",
+   "apprenticeship_jobs",
+   "apprenticeship_pct"
   ],
   "rows": [
    [
@@ -26345,56 +26359,56 @@
     "10 to 14",
     10869,
     10635,
-    0.978471
+    97.847088
    ],
    [
     2,
     "15 to 17",
     438852,
     271512,
-    0.618687
+    61.868694
    ],
    [
     3,
     "18 to 24",
     7626069,
     378152,
-    0.049587
+    4.958675
    ],
    [
     4,
     "25 to 29",
     7710031,
     2672,
-    0.000347
+    0.034656
    ],
    [
     5,
     "30 to 39",
     15868702,
     737,
-    4.6e-05
+    0.004644
    ],
    [
     6,
     "40 to 49",
     15438627,
     303,
-    2e-05
+    0.001963
    ],
    [
     7,
     "50 to 64",
     12011520,
     142,
-    1.2e-05
+    0.001182
    ],
    [
     8,
     "65 or more",
     1586801,
     11,
-    7e-06
+    0.000693
    ],
    [
     99,
@@ -26405,7 +26419,7 @@
    ]
   ],
   "error": null,
-  "seconds": 23.5
+  "seconds": 26.3
  },
  {
   "id": "KS2",

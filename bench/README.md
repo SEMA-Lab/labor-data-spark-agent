@@ -111,7 +111,7 @@ What this round gave (2026-12-22):
 | | `kimi-k3` | `glm-5.4` |
 |---|---|---|
 | Solutions completed | 180 of 180 | 178 of 180 |
-| Questions where all completed solutions gave the reference result | 17 of 18 | 14 of 18 |
+| Questions where all completed solutions gave the reference result | 17 of 18 | 15 of 18 |
 | Questions where the most frequent result is the reference result | 18 of 18 | 17 of 18 |
 
 The one disagreement is `KS2`. Its text asks to keep "not identified (code 9)" as its own row, and
@@ -259,15 +259,46 @@ $PY bench/score_open.py bench/test/questions.jsonl out/battery/noskill-open/rep-
 Spark-X2.6-1.7B (Q4_K_M) in SparkACEHarness on one RTX 3090, skill 0.4.0, 300 seconds per run.
 "Correct" is `final_match`: the last query of the run returns the reference result.
 
+### One question rewritten by hand (`KS1`, 2026-12-23)
+
+`KS1` is the one question whose text no longer comes from a model. `kimi-k3` wrote it with the
+filter, the date and the codes spelled out ("active on December 31, 2025", "contract type 55",
+"code 99"). The human author of this entry replaced it with a shorter text that leaves those to the
+reader: "For jobs active on the reference date, report the total number of active job records, the
+number under apprenticeship contracts, and the percentage that apprenticeships represent in each
+age group. Include records with an unknown age group as a separate row. ..." Everything was then
+run again for this question: 10 solutions by `kimi-k3` and 10 by `glm-5.4` (all 20 gave one result,
+the same nine rows as before, with the share as a percentage), the local model 10 times in English
+and 4 in Portuguese, the two tries without the skill, and Fable once.
+
+| `KS1` | Original text | Simplified text |
+|---|---|---|
+| Local model, skill, English, correct runs of 10 | 10 | 5 |
+| Local model, skill, Portuguese, correct runs of 4 | 4 | 3 |
+| Local model, no skill, English and Portuguese | timed out | timed out |
+| `glm-5.4`, solutions with the reference result, of 10 | 9 | 10 |
+| `kimi-k3`, the same | 10 | 10 |
+| Claude Fable 5.2, one run | correct | correct |
+
+The hosted models were not affected; the local model lost half of its correct runs in English when
+the text left more to work out. It found the date flag and the contract code in every run; the
+five wrong runs went astray after that: two took the percentage over the wrong total (the share
+of each band among all apprentices, or among all jobs), one counted every job as an apprentice,
+and two ended on a query of overall totals instead of the table by age group. All tables below use
+the simplified text. The original text is kept in `bench/test/questions.jsonl`
+(`question_original`), its solutions in `bench/test/authoring/solve-KS1-original-question.json`
+(`agnes-3.0-pro` was not run on the new text), and its runs in `runs/2026-12-23-battery/ks1-original-question.tar.gz`. It is one question
+and one rewrite: it shows a direction, not a size.
+
 ### All systems side by side
 
 | System | How it was run | Runs | Result equal to the reference | Questions always right / never right |
 |---|---|---|---|---|
-| Spark-X2.6-1.7B, local, skill, English | SparkACEHarness, 10 runs per question | 180 | 81 (45%) | 1 / 3 of 18 |
-| Spark-X2.6-1.7B, local, skill, Portuguese | SparkACEHarness, 4 runs per question | 72 | 21 (29%) | 1 / 7 of 18 |
+| Spark-X2.6-1.7B, local, skill, English | SparkACEHarness, 10 runs per question | 180 | 76 (42%) | 0 / 3 of 18 |
+| Spark-X2.6-1.7B, local, skill, Portuguese | SparkACEHarness, 4 runs per question | 72 | 20 (28%) | 0 / 7 of 18 |
 | Spark-X2.6-1.7B, local, no skill | paths and a filtered shell, 1 run per question and language | 36 | 0 | 0 / 18 of 18 |
 | Claude Fable 5.2, hosted | the skill's guide and tools through `bench/tool.py`, 1 run per question | 18 | 17 (94%) | |
-| `glm-5.4`, hosted | the skill's reader without its guide, 10 runs per question | 180 | 166 (92%; 2 runs gave no answer) | 14 / 0 of 18 |
+| `glm-5.4`, hosted | the skill's reader without its guide, 10 runs per question | 180 | 167 (93%; 2 runs gave no answer) | 15 / 0 of 18 |
 | `kimi-k3`, hosted | the same, 10 runs per question | 180 | 179 | 17 / 0 of 18 |
 
 The rows are not one ranking. `kimi-k3` wrote the reference (its most frequent result), so its
@@ -283,14 +314,14 @@ model with the skill in fewer than half, and without the skill in none.
 | | English, 10 repetitions | English, first 4 | Portuguese, 4 repetitions |
 |---|---|---|---|
 | Runs | 180 | 72 | 72 |
-| Correct | 81 (45%) | 29 (40%) | 21 (29%) |
-| Some query of the run correct | 88 | 31 | 28 |
-| Answer in the asked format | 22 (12%) | 10 (14%) | 28 (39%) |
+| Correct | 76 (42%) | 27 (38%) | 20 (28%) |
+| Some query of the run correct | 84 | 29 | 27 |
+| Answer in the asked format | 22 (12%) | 10 (14%) | 27 (38%) |
 | Timed out | 1 | 0 | 3 |
-| Median seconds per run | 44 | | 74.5 |
-| Queries per run (mean), of which failed | 3.9, 1.2 | | 7.0, 2.2 |
+| Median seconds per run | 46 | | 78 |
+| Queries per run (mean), of which failed | 4.0, 1.2 | | 7.1, 2.2 |
 
-Over the 17 questions where the two reference models agree: 77 of 170 in English, 21 of 68 in
+Over the 17 questions where the two reference models agree: 72 of 170 in English, 20 of 68 in
 Portuguese.
 
 Per question, runs with the correct final query:
@@ -309,23 +340,24 @@ Per question, runs with the correct final query:
 | KE1 | 3 | 3 | 1 |
 | KE2 | 6 | 1 | 2 |
 | KE3 | 2 | 1 | 2 |
-| KS1 | 10 | 4 | 4 |
+| KS1 (simplified text) | 5 | 2 | 3 |
 | KS2 | 4 | 3 | 0 |
 | KS3 | 8 | 3 | 2 |
 | KJ1 | 0 | 0 | 1 |
 | KJ2 | 5 | 1 | 1 |
 | KJ3 | 6 | 3 | 1 |
 
-By persona, English: sociologist 33 of 60, economist 29 of 60, journalist 19 of 60. By question
-author, English: `kimi-k3` 44 of 90, `agnes-3.0-pro` 37 of 90.
+By persona, English: economist 29 of 60, sociologist 28 of 60, journalist 19 of 60. By question
+author, English: `kimi-k3` 39 of 90, `agnes-3.0-pro` 37 of 90.
 
 How to read it:
 
-- The same model on the same question goes from 0 to 10 correct runs out of 10. One run per
-  question would have told little; three questions were never answered correctly in English.
-- In Portuguese the model was correct less often (21 against 29 in the same number of runs), took
+- The same model on the same question goes from 0 to 9 correct runs out of 10. One run per
+  question would have told little; three questions were never answered correctly in English and
+  none was answered correctly every time.
+- In Portuguese the model was correct less often (20 against 27 in the same number of runs), took
   longer, and ran almost twice as many queries, with twice as many failing. Question by question,
-  with 4 runs each, Portuguese is ahead in 4, behind in 8 and level in 6: the direction is
+  with 4 runs each, Portuguese is ahead in 5, behind in 8 and level in 5: the direction is
   consistent with the totals, the size of the gap is not established by 72 runs.
 - In Portuguese the answer followed the asked format three times as often. We did not look for
   the cause.
@@ -344,18 +376,18 @@ for establishments with no identified state.
 | Correct | 0 | 0 | 0 |
 | Timed out at 300 s | 115 | 17 | 18 |
 | Wrote an answer | 0 | 1 (wrong) | 0 |
-| Shell and read requests allowed | none asked were allowed | 358 | 329 |
-| Requests refused | all | 92 | 98 |
+| Shell and read requests allowed | none asked were allowed | 385 | 325 |
+| Requests refused | all | 104 | 92 |
 
 With the paths, the dictionary and a shell, the model does work on the data: it reads the
-dictionary, opens the parquet files with `duckdb` and runs 5 to 35 commands per question. It does
+dictionary, opens the parquet files with `duckdb` and runs 5 to 37 commands per question. It does
 not reach the aggregate query in five minutes. In 8 of the 36 runs at least a quarter of the
-numbers of the reference result showed up in the output of some command (the best was 39%), and no
+numbers of the reference result showed up in the output of some command (the best was 44%), and no
 run turned that into an answer. What was refused: reads and commands
 pointing outside the workspace (the user's home folder, the other workspace), output redirected
 to a file, `pip`, and scripts that wrote or deleted files.
 
-The filter had a hole, found when we read the 687 allowed requests of this pass: it knew
+The filter had a hole, found when we read the 687 requests allowed in this pass before `KS1` was run again: it knew
 `C:/...` and `/c/...` as places outside the workspace, but not a path that starts at the root
 with another name. About 20 allowed commands named `/tmp`, `/d` or `/`: most only changed
 directory to `/tmp` before running Python, and a few listed the temporary folder and the root of
@@ -366,7 +398,7 @@ at the environment variables (`eval/run_agent.mjs`); the runs were not repeated,
 that was too loose does not make the model's result worse. The lesson stands in "Limits": a text
 filter is not a sandbox.
 
-So on these 18 questions the skill is the difference between 0 and 45% for this model. The claim
+So on these 18 questions the skill is the difference between 0 and 42% for this model. The claim
 is narrow: one model size, a 300-second limit, two servers sharing the GPU in the open arm, and
 one run per question there.
 

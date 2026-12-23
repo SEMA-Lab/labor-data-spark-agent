@@ -5,19 +5,18 @@
  "timeout": 17,
  "in_format": 0,
  "approvals": {
-  "allow: read inside the workspace": 11,
-  "allow: shell command that stays in the workspace": 347,
+  "allow: read inside the workspace": 14,
+  "allow: shell command that stays in the workspace": 371,
   "deny: a program that is not allowed": 1,
-  "deny: output sent to a file": 15,
-  "deny: read outside the workspace": 23,
-  "deny: a script that cannot be read": 6,
-  "deny: not a read and not a shell command": 23,
+  "deny: output sent to a file": 18,
+  "deny: read outside the workspace": 24,
+  "deny: a script that cannot be read": 7,
+  "deny: not a read and not a shell command": 29,
   "deny: script: a place outside the workspace": 8,
   "deny: script: a program that is not allowed": 1,
-  "deny: a place outside the workspace": 12,
+  "deny: a place outside the workspace": 14,
   "deny: a command that writes or deletes": 1,
-  "deny: script: code that writes, deletes or starts programs": 1,
-  "deny: a command that edits a file in place": 1
+  "deny: script: code that writes, deletes or starts programs": 1
  },
  "rows": [
   {
@@ -319,26 +318,31 @@
   {
    "id": "KS1",
    "outcome": "timeout",
-   "seconds": 300.7,
-   "shell_calls": 8,
-   "shell_completed": 6,
+   "seconds": 302.6,
+   "shell_calls": 37,
+   "shell_completed": 23,
    "tools": {
-    "ls": 3,
-    "read": 6,
-    "bash": 8,
-    "skills_load": 1,
-    "write": 3,
-    "skills_op_edge_tables_inspect": 1
+    "ls": 4,
+    "read": 9,
+    "bash": 37,
+    "write": 7,
+    "skills_load": 2,
+    "skills_op_edge_tables_inspect": 2,
+    "skills_list": 1,
+    "skills_op_edge_evidence_read": 1
    },
-   "in_outputs": 0.028,
+   "in_outputs": 0.194,
    "in_answer": 0,
    "correct": false,
    "in_format": false,
    "approvals": {
-    "allow: read inside the workspace": 2,
-    "allow: shell command that stays in the workspace": 6,
-    "deny: output sent to a file": 1,
-    "deny: a command that edits a file in place": 1
+    "allow: read inside the workspace": 5,
+    "allow: shell command that stays in the workspace": 30,
+    "deny: a place outside the workspace": 2,
+    "deny: not a read and not a shell command": 6,
+    "deny: output sent to a file": 4,
+    "deny: a script that cannot be read": 1,
+    "deny: read outside the workspace": 1
    },
    "answer": ""
   },

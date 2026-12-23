@@ -241,6 +241,7 @@ by the same assistant that wrote the skill. `bench/` is a small answer to both p
 - 18 new questions, written by two hosted models that had no part in the skill (`kimi-k3` and
   `agnes-3.0-pro`, 9 each), each asked to write as an economist, a sociologist and a journalist
   (system prompts in `bench/personas/`). The question text is the only text a system receives.
+  One of the 18 (`KS1`) was later shortened by hand; the guide shows it before and after.
 - The reference of each question is the result `kimi-k3` reached most often in 10 solutions.
   `glm-5.4` solved each question 10 times without seeing it. Their most frequent results are the
   same in 17 of 18; the one difference (`KS2`) is an empty row for a code that does not occur.
@@ -252,9 +253,9 @@ Spark-X2.6-1.7B, runs with the final query equal to the reference result:
 
 | Arm | Runs | Correct | Answer in the asked format |
 |---|---|---|---|
-| Skill, English | 180 | 81 (45%) | 22 (12%) |
-| Skill, English, first 4 repetitions | 72 | 29 (40%) | 10 (14%) |
-| Skill and questions in Portuguese | 72 | 21 (29%) | 28 (39%) |
+| Skill, English | 180 | 76 (42%) | 22 (12%) |
+| Skill, English, first 4 repetitions | 72 | 27 (38%) | 10 (14%) |
+| Skill and questions in Portuguese | 72 | 20 (28%) | 27 (38%) |
 | No skill, every approval denied (stopped early) | 115 | 0, all timed out | 0 |
 | No skill; question gives the paths of the tables, the dictionary and a Python with duckdb; shell allowed inside the workspace | 18 | 0, 17 timed out | 0 |
 | The same in Portuguese | 18 | 0, all timed out | 0 |
@@ -265,11 +266,13 @@ under the table in `bench/README.md`):
 | System | Runs | Result equal to the reference |
 |---|---|---|
 | Claude Fable 5.2, with the skill's guide and tools | 18 | 17 (94%) |
-| `glm-5.4`, second annotator, without the guide | 180 | 166 (92%) |
+| `glm-5.4`, second annotator, without the guide | 180 | 167 (93%) |
 | `kimi-k3`, author of the reference | 180 | 179 |
 
-Per question the English arm goes from 0 to 10 correct runs out of 10, so one run per question
-would say little. The hosted comparison system (Claude Fable 5.2, one run, same tools) was correct
+Per question the English arm goes from 0 to 9 correct runs out of 10, so one run per question
+would say little. One question (`KS1`) was rewritten by hand in a shorter form that does not spell
+out the date and the codes: the hosted models still solved it every time, the local model went
+from 10 correct runs of 10 to 5. The hosted comparison system (Claude Fable 5.2, one run, same tools) was correct
 in 17 of 18. Tables per question, the steps and the limits are in `bench/README.md`.
 
 What this does not give: no labor economist, sociologist or journalist reviewed the questions; two
