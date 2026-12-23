@@ -259,6 +259,25 @@ $PY bench/score_open.py bench/test/questions.jsonl out/battery/noskill-open/rep-
 Spark-X2.6-1.7B (Q4_K_M) in SparkACEHarness on one RTX 3090, skill 0.4.0, 300 seconds per run.
 "Correct" is `final_match`: the last query of the run returns the reference result.
 
+### All systems side by side
+
+| System | How it was run | Runs | Result equal to the reference | Questions always right / never right |
+|---|---|---|---|---|
+| Spark-X2.6-1.7B, local, skill, English | SparkACEHarness, 10 runs per question | 180 | 81 (45%) | 1 / 3 of 18 |
+| Spark-X2.6-1.7B, local, skill, Portuguese | SparkACEHarness, 4 runs per question | 72 | 21 (29%) | 1 / 7 of 18 |
+| Spark-X2.6-1.7B, local, no skill | paths and a filtered shell, 1 run per question and language | 36 | 0 | 0 / 18 of 18 |
+| Claude Fable 5.2, hosted | the skill's guide and tools through `bench/tool.py`, 1 run per question | 18 | 17 (94%) | |
+| `glm-5.4`, hosted | the skill's reader without its guide, 10 runs per question | 180 | 166 (92%; 2 runs gave no answer) | 14 / 0 of 18 |
+| `kimi-k3`, hosted | the same, 10 runs per question | 180 | 179 | 17 / 0 of 18 |
+
+The rows are not one ranking. `kimi-k3` wrote the reference (its most frequent result), so its
+row only says that it agrees with itself in 179 of 180 solutions. `glm-5.4` and `kimi-k3` solved
+without the skill's guide and were not asked for the answer format; Fable had the guide; the local
+model ran through the harness under a 300-second limit. The hosted models are also many times
+larger than a 1.7B model that runs on one consumer GPU. What the table supports: on these
+questions the hosted models reach the reference result in nine runs out of ten or more, the local
+model with the skill in fewer than half, and without the skill in none.
+
 ### With the skill, English and Portuguese
 
 | | English, 10 repetitions | English, first 4 | Portuguese, 4 repetitions |

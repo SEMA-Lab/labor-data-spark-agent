@@ -259,6 +259,15 @@ Spark-X2.6-1.7B, runs with the final query equal to the reference result:
 | No skill; question gives the paths of the tables, the dictionary and a Python with duckdb; shell allowed inside the workspace | 18 | 0, 17 timed out | 0 |
 | The same in Portuguese | 18 | 0, all timed out | 0 |
 
+The same questions on the hosted models, for scale (they are not one ranking: see the notes
+under the table in `bench/README.md`):
+
+| System | Runs | Result equal to the reference |
+|---|---|---|
+| Claude Fable 5.2, with the skill's guide and tools | 18 | 17 (94%) |
+| `glm-5.4`, second annotator, without the guide | 180 | 166 (92%) |
+| `kimi-k3`, author of the reference | 180 | 179 |
+
 Per question the English arm goes from 0 to 10 correct runs out of 10, so one run per question
 would say little. The hosted comparison system (Claude Fable 5.2, one run, same tools) was correct
 in 17 of 18. Tables per question, the steps and the limits are in `bench/README.md`.
